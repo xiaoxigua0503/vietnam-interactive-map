@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Việt Nam 3D — Chạm vào một dải non sông</title>
+  <title>Chạm Việt — Khám phá văn hóa Việt Nam</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1420'/%3E%3Cpath fill='%23FFCD00' d='M32 12l4.7 14.4h15.1l-12.2 8.9 4.6 14.4L32 40.8l-12.2 8.9 4.6-14.4-12.2-8.9h15.1z'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,33 +19,150 @@
 <body>
   <div id="app"></div>
 
-  <header class="masthead">
-    <p class="eyebrow">Bản đồ 34 tỉnh, thành · 2025</p>
-    <h1>VIỆT&nbsp;NAM</h1>
-    <p class="sub">Chạm vào một dải non sông</p>
+  <header class="masthead ui-layer">
+    <span class="brand-mark"><img src="/public/images/logo.png" alt="Chạm Việt" /></span>
+    <div>
+      <p class="eyebrow" id="eyebrow">BẢN ĐỒ VĂN HÓA · VIỆT NAM</p>
+      <h1>Chạm Việt</h1>
+      <p class="sub" id="tagline">Chạm vào một dải non sông</p>
+    </div>
   </header>
 
-  <aside class="card" id="card" aria-live="polite">
+  <nav class="language-switch ui-layer" aria-label="Chọn ngôn ngữ">
+    <button type="button" data-language="vi" aria-pressed="true">VI</button>
+    <span aria-hidden="true"></span>
+    <button type="button" data-language="zh" aria-pressed="false">中文</button>
+  </nav>
+
+  <section class="wheel-panel ui-layer" id="wheel-panel" aria-label="Vòng quay tỉnh thành">
+    <button class="wheel-close story-close" id="wheel-close" data-modal-close type="button" aria-label="Đóng / 关闭">×</button>
+    <div class="panel-scroll wheel-scroll" tabindex="0" role="region" aria-labelledby="wheel-title">
+    <header class="wheel-header">
+      <div>
+        <p class="wheel-kicker" id="wheel-kicker">HÀNH TRÌNH CỦA BẠN</p>
+        <h2 id="wheel-title">Chọn một điểm chạm</h2>
+      </div>
+      <span class="wheel-count" id="wheel-count">34</span>
+    </header>
+    <p class="wheel-help" id="wheel-help">Chọn một tỉnh hoặc để vòng quay chọn ngẫu nhiên.</p>
+    <div class="journey-progress" id="journey-progress" role="progressbar" aria-label="Hành trình khám phá" aria-valuemin="0" aria-valuemax="34" aria-valuenow="0"><span></span></div>
+    <div class="roulette-wrap">
+      <div class="roulette-rotor"><svg class="roulette" id="roulette" viewBox="0 0 500 500" role="group" aria-label="Vòng quay 34 tỉnh thành"></svg></div>
+      <div class="wheel-pointer" aria-hidden="true"></div>
+      <button class="spin-button" id="spin-button" type="button" aria-label="Quay chọn ngẫu nhiên"><span aria-hidden="true">↻</span><span id="spin-label">Quay</span></button>
+      <article class="roulette-result" id="roulette-result" aria-live="polite" aria-hidden="true">
+        <canvas class="roulette-result-thumb" id="roulette-result-thumb" width="128" height="96" aria-hidden="true"></canvas>
+        <h3 id="roulette-result-name"></h3>
+        <p id="roulette-result-description"></p>
+      </article>
+    </div>
+    <p class="wheel-result" id="wheel-result" aria-live="polite"></p>
+    <p class="roulette-complete" id="roulette-complete" role="status" aria-live="polite" hidden>Đã khám phá đủ 34 tỉnh thành!</p>
+    <button class="roulette-reset" id="roulette-reset" type="button" hidden>Reset vòng quay</button>
+    </div>
+  </section>
+
+    <dialog id="roulette-dialog" class="roulette-dialog ui-layer" aria-label="Vòng quay tỉnh thành / 省市转盘"></dialog>
+
+  <nav class="exploration-actions ui-layer" aria-label="Khám phá">
+    <button class="roulette-launch" id="roulette-launch" type="button" aria-haspopup="dialog" aria-controls="roulette-dialog" aria-expanded="false"><span aria-hidden="true">↻</span><span id="roulette-launch-label">Quay tiếp</span><kbd>S</kbd></button>
+    <button class="quiz-launch" id="quiz-launch" type="button" aria-haspopup="dialog">✦ <span id="quiz-launch-label">Thử tài</span></button>
+    <button class="finale-launch" id="finale-launch" type="button" aria-label="Mở trống đồng Đông Sơn"><span aria-hidden="true">◉</span><span id="finale-launch-label">Trống đồng</span></button>
+  </nav>
+  <dialog class="quiz-dialog ui-layer" id="quiz-dialog" aria-labelledby="quiz-heading">
+    <button class="quiz-close" id="quiz-close" type="button" aria-label="Đóng quiz">×</button>
+    <div class="quiz-shell panel-scroll" tabindex="0" role="region" aria-labelledby="quiz-heading">
+      <p class="quiz-kicker" id="quiz-kicker">CHẠM VIỆT · THỬ TÀI ĐỊA LÝ</p>
+      <h2 id="quiz-heading">Bạn hiểu Việt Nam đến đâu?</h2>
+      <div class="quiz-progress" id="quiz-progress"></div>
+      <section id="quiz-content" aria-live="polite"></section>
+    </div>
+  </dialog>
+
+  <button class="back-button ui-layer" id="back-button" type="button" hidden>
+    <span aria-hidden="true">←</span>
+    <span id="back-label">Về quả địa cầu</span>
+  </button>
+
+  <section class="audio-controls ui-layer" aria-label="Điều khiển âm thanh">
+    <div class="audio-row">
+      <button class="audio-toggle is-muted" id="music-toggle" type="button" aria-pressed="false">
+        <span aria-hidden="true">♫</span><span id="music-label">Nhạc</span>
+      </button>
+      <input id="music-volume" type="range" min="0" max="100" value="28" aria-label="Âm lượng nhạc" />
+    </div>
+    <div class="audio-row">
+      <button class="audio-toggle" id="sfx-toggle" type="button" aria-pressed="true">
+        <span aria-hidden="true">♪</span><span id="sfx-label">Hiệu ứng</span>
+      </button>
+      <input id="sfx-volume" type="range" min="0" max="100" value="42" aria-label="Âm lượng hiệu ứng" />
+    </div>
+    <p class="audio-status" id="audio-status" aria-live="polite"></p>
+  </section>
+
+  <aside class="card ui-layer" id="card" aria-live="polite" aria-atomic="true">
     <p class="card-type" id="card-type"></p>
     <h2 class="card-name" id="card-name"></h2>
-    <div class="card-landmark">
-      <span class="card-landmark-icon">◆</span>
-      <div>
-        <p class="card-landmark-title" id="card-landmark"></p>
-        <p class="card-landmark-desc" id="card-desc"></p>
-      </div>
-    </div>
-    <div class="card-facts">
-      <span id="card-merged"></span>
-      <span id="card-stats"></span>
+    <p class="card-desc" id="card-desc"></p>
+    <section class="culture-highlight" aria-labelledby="culture-label">
+      <p class="culture-label" id="culture-label">NÉT VĂN HÓA NỔI BẬT</p>
+      <h3 class="card-highlight-title" id="card-highlight-title"></h3>
+      <p class="card-highlight-desc" id="card-highlight-desc"></p>
+    </section>
+    <div class="card-actions">
+      <a class="map-link" id="card-map" href="#" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">↗</span>
+        <span id="map-label">Mở địa điểm trên Google Maps</span>
+      </a>
+      <button class="story-action" id="explore-culture" type="button">Văn hóa</button>
+      <button class="story-action" id="discover-cuisine" type="button">Ẩm thực</button>
     </div>
   </aside>
 
-  <button id="train-btn" class="train-btn" type="button">🚂 Chuyến tàu Thống Nhất</button>
+  <dialog class="story-dialog ui-layer" id="story-dialog" aria-labelledby="story-title">
+    <div class="modal-toolbar story-dialog-tools">
+      <nav class="story-switch" aria-label="Nội dung tỉnh">
+        <button type="button" data-story-kind="culture" aria-pressed="true"><span>Văn hóa</span><kbd>C</kbd></button>
+        <button type="button" data-story-kind="cuisine" aria-pressed="false"><span>Ẩm thực</span><kbd>F</kbd></button>
+      </nav>
+      <div class="story-languages" aria-label="Story language">
+        <button type="button" data-story-language="vi" aria-pressed="true">VI</button>
+        <button type="button" data-story-language="zh" aria-pressed="false">中文</button>
+      </div>
+      <button class="story-close" id="story-close" type="button" aria-label="Đóng">×</button>
+    </div>
+    <div class="panel-scroll story-scroll" tabindex="0" role="region" aria-labelledby="story-title">
+      <div class="story-dialog-head">
+        <p class="story-eyebrow" id="story-eyebrow"></p>
+        <h2 id="story-title"></h2>
+      </div>
+    <span class="story-status" id="story-status"></span>
+    <section class="story-pane" id="culture-pane">
+      <div id="culture-cover"></div>
+      <h3 id="culture-heading"></h3>
+      <p class="story-copy" id="culture-intro"></p>
+      <h4 id="culture-importance-heading"></h4>
+      <p class="story-copy" id="culture-significance"></p>
+      <div id="culture-media"></div>
+      <ul class="story-sources" id="culture-sources"></ul>
+    </section>
+    <section class="story-pane" id="cuisine-pane" hidden>
+      <div id="food-hero"></div>
+      <h3 id="cuisine-heading"></h3>
+      <p class="story-copy" id="cuisine-story"></p>
+      <h4 id="ingredients-heading"></h4>
+      <ul class="food-ingredients" id="food-ingredients"></ul>
+      <h4 id="preparation-heading"></h4>
+      <p class="story-copy" id="cuisine-preparation"></p>
+      <div id="cuisine-media"></div>
+      <h4 id="local-connection-heading"></h4>
+      <p class="story-copy" id="cuisine-local"></p>
+      <ul class="story-sources" id="cuisine-sources"></ul>
+    </section>
+    </div>
+  </dialog>
 
-  <p class="hint" id="hint">Rê chuột qua từng tỉnh · kéo để xoay, lăn để thu phóng · nhấp để bay tới gần</p>
-
-  <a class="brand" href="https://holetex.com" target="_blank" rel="noopener">holetex<span>.com</span></a>
+  <p class="hint ui-layer" id="hint">Rê chuột để khám phá · kéo để xoay · lăn để thu phóng · chạm vào tỉnh để xem</p>
 
   <!-- Giao diện phim 55 ngày đêm (?film=1975) -->
   <div id="film-ui" hidden>

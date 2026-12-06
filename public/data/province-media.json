@@ -1,0 +1,1634 @@
+{
+  "ha-noi": {
+    "provinceName": "Hà Nội",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Hà Nội / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Hà Nội / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Hà Nội / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Hà Nội / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Hà Nội"
+  },
+  "cao-bang": {
+    "provinceName": "Cao Bằng",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Cao Bằng / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Cao Bằng / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Cao Bằng / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Cao Bằng / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Cao Bằng"
+  },
+  "tuyen-quang": {
+    "provinceName": "Tuyên Quang",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Tuyên Quang / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Tuyên Quang / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Tuyên Quang / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Tuyên Quang / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Tuyên Quang"
+  },
+  "dien-bien": {
+    "provinceName": "Điện Biên",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Điện Biên / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Điện Biên / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Điện Biên / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Điện Biên / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Điện Biên"
+  },
+  "lai-chau": {
+    "provinceName": "Lai Châu",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Lai Châu / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Lai Châu / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Lai Châu / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Lai Châu / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Lai Châu"
+  },
+  "son-la": {
+    "provinceName": "Sơn La",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Sơn La / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Sơn La / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Sơn La / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Sơn La / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Sơn La"
+  },
+  "lao-cai": {
+    "provinceName": "Lào Cai",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Lào Cai / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Lào Cai / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Lào Cai / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Lào Cai / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Lào Cai"
+  },
+  "thai-nguyen": {
+    "provinceName": "Thái Nguyên",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Thái Nguyên / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Thái Nguyên / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Thái Nguyên / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Thái Nguyên / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Thái Nguyên"
+  },
+  "lang-son": {
+    "provinceName": "Lạng Sơn",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Lạng Sơn / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Lạng Sơn / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Lạng Sơn / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Lạng Sơn / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Lạng Sơn"
+  },
+  "quang-ninh": {
+    "provinceName": "Quảng Ninh",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Quảng Ninh / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Quảng Ninh / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Quảng Ninh / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Quảng Ninh / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Quảng Ninh"
+  },
+  "bac-ninh": {
+    "provinceName": "Bắc Ninh",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Bắc Ninh / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Bắc Ninh / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Bắc Ninh / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Bắc Ninh / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Bắc Ninh"
+  },
+  "phu-tho": {
+    "provinceName": "Phú Thọ",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Phú Thọ / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Phú Thọ / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Phú Thọ / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Phú Thọ / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Phú Thọ"
+  },
+  "hai-phong": {
+    "provinceName": "Hải Phòng",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Hải Phòng / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Hải Phòng / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Hải Phòng / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Hải Phòng / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Hải Phòng"
+  },
+  "hung-yen": {
+    "provinceName": "Hưng Yên",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Hưng Yên / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Hưng Yên / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Hưng Yên / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Hưng Yên / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Hưng Yên"
+  },
+  "ninh-binh": {
+    "provinceName": "Ninh Bình",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Ninh Bình / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Ninh Bình / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Ninh Bình / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Ninh Bình / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Ninh Bình"
+  },
+  "thanh-hoa": {
+    "provinceName": "Thanh Hóa",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Thanh Hóa / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Thanh Hóa / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Thanh Hóa / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Thanh Hóa / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Thanh Hóa"
+  },
+  "nghe-an": {
+    "provinceName": "Nghệ An",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Nghệ An / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Nghệ An / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Nghệ An / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Nghệ An / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Nghệ An"
+  },
+  "ha-tinh": {
+    "provinceName": "Hà Tĩnh",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Hà Tĩnh / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Hà Tĩnh / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Hà Tĩnh / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Hà Tĩnh / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Hà Tĩnh"
+  },
+  "quang-tri": {
+    "provinceName": "Quảng Trị",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Quảng Trị / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Quảng Trị / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Quảng Trị / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Quảng Trị / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Quảng Trị"
+  },
+  "hue": {
+    "provinceName": "Huế",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Huế / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Huế / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Huế / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Huế / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Huế"
+  },
+  "da-nang": {
+    "provinceName": "Đà Nẵng",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Đà Nẵng / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Đà Nẵng / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Đà Nẵng / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Đà Nẵng / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Đà Nẵng"
+  },
+  "quang-ngai": {
+    "provinceName": "Quảng Ngãi",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Quảng Ngãi / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Quảng Ngãi / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Quảng Ngãi / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Quảng Ngãi / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Quảng Ngãi"
+  },
+  "gia-lai": {
+    "provinceName": "Gia Lai",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Gia Lai / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Gia Lai / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Gia Lai / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Gia Lai / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Gia Lai"
+  },
+  "khanh-hoa": {
+    "provinceName": "Khánh Hòa",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Khánh Hòa / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Khánh Hòa / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Khánh Hòa / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Khánh Hòa / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Khánh Hòa"
+  },
+  "lam-dong": {
+    "provinceName": "Lâm Đồng",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Lâm Đồng / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Lâm Đồng / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Lâm Đồng / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Lâm Đồng / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Lâm Đồng"
+  },
+  "dak-lak": {
+    "provinceName": "Đắk Lắk",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Đắk Lắk / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Đắk Lắk / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Đắk Lắk / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Đắk Lắk / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Đắk Lắk"
+  },
+  "ho-chi-minh-city": {
+    "provinceName": "Thành phố Hồ Chí Minh",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Thành phố Hồ Chí Minh / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Thành phố Hồ Chí Minh / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Thành phố Hồ Chí Minh / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Thành phố Hồ Chí Minh / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "TP. Hồ Chí Minh"
+  },
+  "dong-nai": {
+    "provinceName": "Đồng Nai",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Đồng Nai / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Đồng Nai / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Đồng Nai / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Đồng Nai / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Đồng Nai"
+  },
+  "tay-ninh": {
+    "provinceName": "Tây Ninh",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Tây Ninh / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Tây Ninh / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Tây Ninh / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Tây Ninh / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Tây Ninh"
+  },
+  "can-tho": {
+    "provinceName": "Cần Thơ",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Cần Thơ / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Cần Thơ / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Cần Thơ / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Cần Thơ / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Cần Thơ"
+  },
+  "vinh-long": {
+    "provinceName": "Vĩnh Long",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Vĩnh Long / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Vĩnh Long / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Vĩnh Long / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Vĩnh Long / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Vĩnh Long"
+  },
+  "dong-thap": {
+    "provinceName": "Đồng Tháp",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Đồng Tháp / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Đồng Tháp / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Đồng Tháp / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Đồng Tháp / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Đồng Tháp"
+  },
+  "ca-mau": {
+    "provinceName": "Cà Mau",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Cà Mau / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Cà Mau / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "Cà Mau / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "Cà Mau / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "Cà Mau"
+  },
+  "an-giang": {
+    "provinceName": "An Giang",
+    "cultureVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "An Giang / Story / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cultureImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "An Giang / Story / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cultureMedia": [],
+    "cuisineImage": {
+      "url": "./public/images/media-preview.png",
+      "alt": {
+        "vi": "Ảnh xem trước tạm thời — chưa phải tư liệu đã xác minh",
+        "zh": "临时预览图片 — 非已核验的文化或美食摄影"
+      },
+      "temporary": true,
+      "slotLabel": "An Giang / Cuisine / Cover",
+      "attribution": "",
+      "source": "",
+      "license": "",
+      "verified": false
+    },
+    "cuisineVideo": {
+      "provider": "youtube",
+      "url": "",
+      "title": "",
+      "slotLabel": "An Giang / Cuisine / Video 01",
+      "source": "",
+      "verified": false
+    },
+    "cuisineMedia": [],
+    "provinceId": "An Giang"
+  }
+}
