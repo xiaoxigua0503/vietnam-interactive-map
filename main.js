@@ -621,7 +621,7 @@ backgroundMusic.loop = true;
 backgroundMusic.preload = 'auto';
 backgroundMusic.src = BACKGROUND_MUSIC_URL;
 // Add an optional looped track at this path, or change it to your chosen asset.
-const QUIZ_MUSIC_URL = '/public/quizmusic.mp3';
+const QUIZ_MUSIC_URL = new URL('./public/quizmusic.mp3', import.meta.url).href;
 const quizMusic = new Audio();
 quizMusic.loop = true;
 quizMusic.preload = 'none';
