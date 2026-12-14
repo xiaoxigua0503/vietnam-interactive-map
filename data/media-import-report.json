@@ -1,0 +1,1001 @@
+{
+  "imageFolder": "https://drive.google.com/drive/folders/1WnTCXMJ9YeXObk-vqdbFWvhMSsScmZam",
+  "downloadedImages": 227,
+  "downloadedBytes": 22650380,
+  "provinces": [
+    {
+      "provinceId": "Gia Lai",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 3,
+      "culturePhotos": 4,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "TkCMSI5HTfM",
+          "originalUrl": "https://youtu.be/TkCMSI5HTfM?si=kOlOzpvuHg3TTm7z",
+          "title": "KHÔNG GIAN VĂN HÓA CỒNG CHIÊNG TÂY NGUYÊN – THANH ÂM CỦA ĐẠI NGÀN",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 4.772306,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=TkCMSI5HTfM",
+            "played": true,
+            "currentTime": 0.413216,
+            "readyState": 4
+          }
+        },
+        {
+          "id": "xN2fHYQmDRU",
+          "originalUrl": "https://youtu.be/xN2fHYQmDRU?si=jLXK7Lo3KuNhmEHi",
+          "title": "Chào mừng bạn đến Gia Lai | Welcome to Gia Lai (Viet Nam)",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 3.941198,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=xN2fHYQmDRU",
+            "played": true,
+            "currentTime": 0.342651,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Khánh Hòa",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 3,
+      "culturePhotos": 8,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "szlnQZyYyi0",
+          "originalUrl": "https://youtu.be/szlnQZyYyi0?si=X07zzQGokXMTWAlY",
+          "title": "This is Khanh Hoa 2026 | Cinematic travel video",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 2.696893,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=szlnQZyYyi0",
+            "played": true,
+            "currentTime": 0.451951,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Đắk Lắk",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 3,
+      "culturePhotos": 6,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "RC9dJ5nJVhM",
+          "originalUrl": "https://youtu.be/RC9dJ5nJVhM?si=VS378OzBqk8bF7Gk",
+          "title": "Flycam  Buôn Mê Thuộc -Daklak  [Flycam 4K]",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 3.224166,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=RC9dJ5nJVhM",
+            "played": true,
+            "currentTime": 0.403599,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Lâm Đồng",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 3,
+      "culturePhotos": 7,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "gOf4x40azk8",
+          "originalUrl": "https://youtu.be/gOf4x40azk8?si=Kw2kS18p7XSaEZza",
+          "title": "Khám phá đôi nét vẻ đẹp vùng đất Lâm Đồng",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 5.087806,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=gOf4x40azk8",
+            "played": true,
+            "currentTime": 0.49072,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Đồng Nai",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 3,
+      "culturePhotos": 4,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "eeFqJtKcjO0",
+          "originalUrl": "https://youtu.be/eeFqJtKcjO0?si=eqDiiKBG2Q2gi3qO",
+          "title": "Video cảnh đẹp Đồng Nai",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 16.753874,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=eeFqJtKcjO0",
+            "played": true,
+            "currentTime": 0.35514,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "TP. Hồ Chí Minh",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 4,
+      "culturePhotos": 6,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "lDcho0_T1t4",
+          "originalUrl": "https://youtu.be/lDcho0_T1t4?si=EWX0y3JIclFVWcJL",
+          "title": "TP Hồ Chí Minh 2025 [4K Cinematic] - Những Góc Quay Đẹp Nhất Thành Phố",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 4.901417,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=lDcho0_T1t4",
+            "played": true,
+            "currentTime": 0.358187,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Tây Ninh",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 3,
+      "culturePhotos": 4,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "1jsPaSMqrXI",
+          "originalUrl": "https://youtu.be/1jsPaSMqrXI?si=vLcPXwQNq-UO7skw",
+          "title": "NÚI BÀ ĐEN TÂY NINH - TOÀN CẢNH RỰC RỠ KHI LÊN ĐÈN",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 4.869145,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=1jsPaSMqrXI",
+            "played": true,
+            "currentTime": 0.366286,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Đồng Tháp",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 3,
+      "culturePhotos": 4,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "dvwH3EyrbZs",
+          "originalUrl": "https://youtu.be/dvwH3EyrbZs?si=xVIpDZpK7WRj9KYw",
+          "title": "Dong Thap – Land of Lotus in Vietnam Mekong Delta | Flycam Du Lịch Đồng Tháp | Traveller",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 3.296219,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=dvwH3EyrbZs",
+            "played": true,
+            "currentTime": 0.430286,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Vĩnh Long",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 2,
+      "culturePhotos": 5,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "GrCP9IIuXCM",
+          "originalUrl": "https://youtu.be/GrCP9IIuXCM?si=vgPxpAxYevsP_N1z",
+          "title": "Vĩnh Long - Viêt Nam musical flight 2 | 4K Flycam",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 2.896694,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=GrCP9IIuXCM",
+            "played": true,
+            "currentTime": 0.340023,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "An Giang",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 3,
+      "culturePhotos": 5,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "_EFAsYxgTLY",
+          "originalUrl": "https://youtu.be/_EFAsYxgTLY?si=GGCTkvD6jckgAYUa",
+          "title": "Cảnh đẹp miền Tây từ trên cao #2 | Beautiful Destinations An Giang, Vietnam",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 21.710757,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=_EFAsYxgTLY",
+            "played": true,
+            "currentTime": 0.378198,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Cần Thơ",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 3,
+      "culturePhotos": 5,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "NhJrf3F1hCI",
+          "originalUrl": "https://youtu.be/NhJrf3F1hCI?si=P7usHxq5SmZ8Ek2P",
+          "title": "Cần Thơ - Thành Phố Năng Động Và Phát Triển",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 3.813475,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=NhJrf3F1hCI",
+            "played": true,
+            "currentTime": 0.469169,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Cà Mau",
+      "documentSource": "https://docs.google.com/document/d/1WDEBrx12_SZIK95W_nsrWqQ8jMEGm_MYCHhZZSkQ2sY",
+      "cuisinePhotos": 3,
+      "culturePhotos": 4,
+      "cultureMode": "photos",
+      "videos": []
+    },
+    {
+      "provinceId": "Hà Nội",
+      "documentSource": "https://docs.google.com/document/d/1DpVlIVEIge9ouc3Ks4S2eaEt20Wx7Xavhm-Bnc5ep2Y",
+      "cuisinePhotos": 5,
+      "culturePhotos": 5,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "eXuROAW7BFY",
+          "originalUrl": "https://www.youtube.com/watch?v=eXuROAW7BFY",
+          "title": "VỀ LÀNG: Nghệ thuật khảm xà cừ",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 3.603016,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=eXuROAW7BFY",
+            "played": true,
+            "currentTime": 0.451353,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Cao Bằng",
+      "documentSource": "https://docs.google.com/document/d/1DpVlIVEIge9ouc3Ks4S2eaEt20Wx7Xavhm-Bnc5ep2Y",
+      "cuisinePhotos": 3,
+      "culturePhotos": 3,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "DWfgyO4q_m8",
+          "originalUrl": "https://www.youtube.com/watch?v=DWfgyO4q_m8",
+          "title": "VỀ QUÊ EM | Hát Then Đàn Tính Hay Nhất | CLB Duyệt Trung, Chu Trinh#ThenSinging#VietnamCulture",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 2.618549,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=DWfgyO4q_m8",
+            "played": true,
+            "currentTime": 0.505756,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Tuyên Quang",
+      "documentSource": "https://docs.google.com/document/d/1DpVlIVEIge9ouc3Ks4S2eaEt20Wx7Xavhm-Bnc5ep2Y",
+      "cuisinePhotos": 3,
+      "culturePhotos": 4,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "qg5o1EGLR_0",
+          "originalUrl": "https://www.youtube.com/watch?v=qg5o1EGLR_0",
+          "title": "Múa và hát Sình ca của người Cao Lan",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 2.230603,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=qg5o1EGLR_0",
+            "played": true,
+            "currentTime": 0.526464,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Điện Biên",
+      "documentSource": "https://docs.google.com/document/d/1DpVlIVEIge9ouc3Ks4S2eaEt20Wx7Xavhm-Bnc5ep2Y",
+      "cuisinePhotos": 3,
+      "culturePhotos": 3,
+      "cultureMode": "photos",
+      "videos": []
+    },
+    {
+      "provinceId": "Lai Châu",
+      "documentSource": "https://docs.google.com/document/d/1DpVlIVEIge9ouc3Ks4S2eaEt20Wx7Xavhm-Bnc5ep2Y",
+      "cuisinePhotos": 4,
+      "culturePhotos": 4,
+      "cultureMode": "photos",
+      "videos": []
+    },
+    {
+      "provinceId": "Sơn La",
+      "documentSource": "https://docs.google.com/document/d/1DpVlIVEIge9ouc3Ks4S2eaEt20Wx7Xavhm-Bnc5ep2Y",
+      "cuisinePhotos": 4,
+      "culturePhotos": 4,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "1WjjjdjTho8",
+          "originalUrl": "https://www.youtube.com/shorts/1WjjjdjTho8",
+          "title": "Một sáng tinh sương săn mây trên đỉnh Tà Xùa",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 1.608698,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=1WjjjdjTho8",
+            "played": true,
+            "currentTime": 0.514008,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Lào Cai",
+      "documentSource": "https://docs.google.com/document/d/1DpVlIVEIge9ouc3Ks4S2eaEt20Wx7Xavhm-Bnc5ep2Y",
+      "cuisinePhotos": 3,
+      "culturePhotos": 6,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "I5moghYzs5w",
+          "originalUrl": "https://www.youtube.com/watch?v=I5moghYzs5w",
+          "title": "Lào Cai From Above | 4K Flycam | Sun Media GL",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 0.786019,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=I5moghYzs5w",
+            "played": true,
+            "currentTime": 0.466378,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Thái Nguyên",
+      "documentSource": "https://docs.google.com/document/d/1DpVlIVEIge9ouc3Ks4S2eaEt20Wx7Xavhm-Bnc5ep2Y",
+      "cuisinePhotos": 3,
+      "culturePhotos": 2,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "NPDkeSmINYo",
+          "originalUrl": "https://www.youtube.com/watch?v=NPDkeSmINYo",
+          "title": "TRÀ TÂN CƯƠNG THÁI NGUYÊN| TVC TRÀ THÁI NGUYÊN",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 0.911794,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=NPDkeSmINYo",
+            "played": true,
+            "currentTime": 0.46064,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Lạng Sơn",
+      "documentSource": "https://docs.google.com/document/d/1DpVlIVEIge9ouc3Ks4S2eaEt20Wx7Xavhm-Bnc5ep2Y",
+      "cuisinePhotos": 5,
+      "culturePhotos": 4,
+      "cultureMode": "photos",
+      "videos": []
+    },
+    {
+      "provinceId": "Quảng Ninh",
+      "documentSource": "https://docs.google.com/document/d/1DpVlIVEIge9ouc3Ks4S2eaEt20Wx7Xavhm-Bnc5ep2Y",
+      "cuisinePhotos": 4,
+      "culturePhotos": 4,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "iTkYCuq1GJU",
+          "originalUrl": "https://www.youtube.com/watch?v=iTkYCuq1GJU",
+          "title": "Quảng Ninh - Tinh Hoa Di Sản, Thăng Hoa Cảm Xúc | Phim Landing Trên Máy Bay Vietnam Airlines",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 1.92966,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=iTkYCuq1GJU",
+            "played": true,
+            "currentTime": 0.372703,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Bắc Ninh",
+      "documentSource": "https://docs.google.com/document/d/1DpVlIVEIge9ouc3Ks4S2eaEt20Wx7Xavhm-Bnc5ep2Y",
+      "cuisinePhotos": 5,
+      "culturePhotos": 4,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "CL13X-8o4h0",
+          "originalUrl": "https://www.youtube.com/watch?v=CL13X-8o4h0",
+          "title": "BẮC BLING (BẮC NINH) | OFFICIAL MV | HOÀ MINZY ft NS XUÂN HINH x MASEW x TUẤN CRY",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 3.568057,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=CL13X-8o4h0",
+            "played": true,
+            "currentTime": 0.382604,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Phú Thọ",
+      "documentSource": "https://docs.google.com/document/d/1apmhipTfHk4AD0FfJF3otWdRsOg-wYudeA0n_89fpfw",
+      "cuisinePhotos": 2,
+      "culturePhotos": 3,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "b4BOvWkMnus",
+          "originalUrl": "https://www.youtube.com/watch?v=b4BOvWkMnus&list=RDb4BOvWkMnus&start_radio=1",
+          "title": "Hát Xoan Phú Thọ - Đố Chữ | Hát Hội",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 4.004211,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=b4BOvWkMnus",
+            "played": true,
+            "currentTime": 0.469127,
+            "readyState": 4
+          }
+        },
+        {
+          "id": "0X2LkyCQuhE",
+          "originalUrl": "https://www.youtube.com/watch?v=0X2LkyCQuhE&list=RD0X2LkyCQuhE&start_radio=1",
+          "title": "[Nghệ thuật Hát Xoan - Phú Thọ] PHƯƠNG MỸ CHI x DTAP | THỬ LÒNG QUÂN TỬ (ft RHYDER) Dance by B-Wild",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 1.62018,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=0X2LkyCQuhE",
+            "played": true,
+            "currentTime": 0.36788,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Hải Phòng",
+      "documentSource": "https://docs.google.com/document/d/1apmhipTfHk4AD0FfJF3otWdRsOg-wYudeA0n_89fpfw",
+      "cuisinePhotos": 0,
+      "culturePhotos": 0,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "Yc3InBP8RLg",
+          "originalUrl": "https://www.youtube.com/watch?v=Yc3InBP8RLg",
+          "title": "Hai Phong - Rhythm of Ancient Souls | Cinematic Travel Video",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 2.961834,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=Yc3InBP8RLg",
+            "played": true,
+            "currentTime": 0.35715,
+            "readyState": 4
+          }
+        },
+        {
+          "id": "Ss79ZvWtMMI",
+          "originalUrl": "https://www.youtube.com/watch?v=Ss79ZvWtMMI",
+          "title": "[FLYCAM] - ĐẢO CÁT BÀ - HẢI PHÒNG 2023 | CẢNH ĐẸP VIỆT NAM",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 0.824261,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=Ss79ZvWtMMI",
+            "played": true,
+            "currentTime": 0.444796,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Hưng Yên",
+      "documentSource": "https://docs.google.com/document/d/1apmhipTfHk4AD0FfJF3otWdRsOg-wYudeA0n_89fpfw",
+      "cuisinePhotos": 3,
+      "culturePhotos": 3,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "9jlaBm-L43w",
+          "originalUrl": "https://www.youtube.com/watch?v=9jlaBm-L43w",
+          "title": "Khám phá lễ hội Chùa Keo Hưng Yên",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 4.56325,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=9jlaBm-L43w",
+            "played": true,
+            "currentTime": 0.388065,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Ninh Bình",
+      "documentSource": "https://docs.google.com/document/d/1apmhipTfHk4AD0FfJF3otWdRsOg-wYudeA0n_89fpfw",
+      "cuisinePhotos": 2,
+      "culturePhotos": 3,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "aoUIUiNWY88",
+          "originalUrl": "https://www.youtube.com/watch?v=aoUIUiNWY88",
+          "title": "Trang An, Ninh Binh - The World natural and cultural heritage 🇻🇳",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 1.163999,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=aoUIUiNWY88",
+            "played": true,
+            "currentTime": 0.365586,
+            "readyState": 4
+          }
+        },
+        {
+          "id": "iCspAti-0T8",
+          "originalUrl": "https://www.youtube.com/watch?v=iCspAti-0T8",
+          "title": "Tràng An - Di Sản Văn Hóa và Thiên Nhiên Thế Giới - Tại Việt Nam",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 2.145764,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=iCspAti-0T8",
+            "played": true,
+            "currentTime": 0.417205,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Thanh Hóa",
+      "documentSource": "https://docs.google.com/document/d/1apmhipTfHk4AD0FfJF3otWdRsOg-wYudeA0n_89fpfw",
+      "cuisinePhotos": 3,
+      "culturePhotos": 3,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "9vMcRg1TfAA",
+          "originalUrl": "https://www.youtube.com/watch?v=9vMcRg1TfAA",
+          "title": "Pù Luông – Nơi Thiên Nhiên Và Văn Hóa Bản Địa Giao Hòa | Du lịch Thanh Hóa – Hương Sắc 4 Mùa",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 4.481933,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=9vMcRg1TfAA",
+            "played": true,
+            "currentTime": 0.338691,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Nghệ An",
+      "documentSource": "https://docs.google.com/document/d/1apmhipTfHk4AD0FfJF3otWdRsOg-wYudeA0n_89fpfw",
+      "cuisinePhotos": 2,
+      "culturePhotos": 1,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "rGAH3d4baW8",
+          "originalUrl": "https://www.youtube.com/watch?v=rGAH3d4baW8&list=RDrGAH3d4baW8&start_radio=1",
+          "title": "Dân ca Nghệ Tĩnh: Đất nước lời ru - Bảo Ngọc, Khánh An, Khánh Ngọc, Diễm My",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 2.649025,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=rGAH3d4baW8",
+            "played": true,
+            "currentTime": 0.315205,
+            "readyState": 4
+          }
+        },
+        {
+          "id": "WNvaEIJDNQ0",
+          "originalUrl": "https://www.youtube.com/watch?v=WNvaEIJDNQ0",
+          "title": "Video Tổng Hợp Các Địa Danh Của Nghệ An Siêu Đẹp - Flycam 4k Nếm TV",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 1.105406,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=WNvaEIJDNQ0",
+            "played": true,
+            "currentTime": 0.402409,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Hà Tĩnh",
+      "documentSource": "https://docs.google.com/document/d/1apmhipTfHk4AD0FfJF3otWdRsOg-wYudeA0n_89fpfw",
+      "cuisinePhotos": 2,
+      "culturePhotos": 2,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "GxlXHs5edkM",
+          "originalUrl": "https://www.youtube.com/watch?v=GxlXHs5edkM&t=189s",
+          "title": "Vũ Quang | Những cánh rừng nguyên sinh cuối cùng | Vườn quốc gia #rungnguyensinh #rừng  #rừngvũquang",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 3.119261,
+            "playableInEmbed": true
+          },
+          "embedStartSeconds": 0,
+          "suggestedStartSeconds": 189,
+          "playbackNote": "Starting the embed at 189 seconds repeatedly produced a black player in local Chromium checks. The app opens this video from the beginning and preserves the 3:09 suggestion in the presenter copy and original source link.",
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=GxlXHs5edkM",
+            "played": true,
+            "currentTime": 0.381734,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Quảng Trị",
+      "documentSource": "https://docs.google.com/document/d/1apmhipTfHk4AD0FfJF3otWdRsOg-wYudeA0n_89fpfw",
+      "cuisinePhotos": 2,
+      "culturePhotos": 2,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "ABGZj11HsPU",
+          "originalUrl": "https://www.youtube.com/watch?v=ABGZj11HsPU&t=7s",
+          "title": "Explore Phong Nha Ke Bang National Park | Du Lịch Quảng Bình | #HAYAdvisor",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 3.175453,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=ABGZj11HsPU&t=7s",
+            "played": true,
+            "currentTime": 7.318633,
+            "readyState": 4
+          }
+        },
+        {
+          "id": "od1RqQ8N4PI",
+          "originalUrl": "https://www.youtube.com/watch?v=od1RqQ8N4PI",
+          "title": "Quang Tri Flycam 2023 - Cinematic 4k DJI Air 2s | SMedia",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 4.214665,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=od1RqQ8N4PI",
+            "played": true,
+            "currentTime": 0.447055,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Huế",
+      "documentSource": "https://docs.google.com/document/d/1apmhipTfHk4AD0FfJF3otWdRsOg-wYudeA0n_89fpfw",
+      "cuisinePhotos": 2,
+      "culturePhotos": 0,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "cmeaceiyjWg",
+          "originalUrl": "https://www.youtube.com/watch?v=cmeaceiyjWg",
+          "title": "Huế 2026 – Nhìn Từ Trên Cao, Cố Đô Đẹp Như Thế Nào? | 4K Flycam",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 0.769641,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=cmeaceiyjWg",
+            "played": true,
+            "currentTime": 0.406177,
+            "readyState": 4
+          }
+        },
+        {
+          "id": "H9jnHww5fEs",
+          "originalUrl": "https://www.youtube.com/watch?v=H9jnHww5fEs&list=RDH9jnHww5fEs&start_radio=1",
+          "title": "Cố Đô Huế - Vùng Đất Di Sản - Flycam 4k",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 4.896515,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=H9jnHww5fEs",
+            "played": true,
+            "currentTime": 0.409196,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Đà Nẵng",
+      "documentSource": "https://docs.google.com/document/d/1apmhipTfHk4AD0FfJF3otWdRsOg-wYudeA0n_89fpfw",
+      "cuisinePhotos": 3,
+      "culturePhotos": 3,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "9nYDcx31DlU",
+          "originalUrl": "https://www.youtube.com/watch?v=9nYDcx31DlU",
+          "title": "PHỐ CỔ HỘI AN - Flycam 4K (Hoi An Ancient Town in Quang Nam )",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 3.857649,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=9nYDcx31DlU",
+            "played": true,
+            "currentTime": 0.376435,
+            "readyState": 4
+          }
+        },
+        {
+          "id": "6FSqD_En0Xo",
+          "originalUrl": "https://www.youtube.com/watch?v=6FSqD_En0Xo",
+          "title": "Đà Nẵng 2026 – Toàn Cảnh Thành Phố Biển Đẹp Nhất Việt Nam | Flycam 4K",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 3.430635,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=6FSqD_En0Xo",
+            "played": true,
+            "currentTime": 0.39365,
+            "readyState": 4
+          }
+        }
+      ]
+    },
+    {
+      "provinceId": "Quảng Ngãi",
+      "documentSource": "https://docs.google.com/document/d/1apmhipTfHk4AD0FfJF3otWdRsOg-wYudeA0n_89fpfw",
+      "cuisinePhotos": 2,
+      "culturePhotos": 1,
+      "cultureMode": "video",
+      "videos": [
+        {
+          "id": "Ja9lpbqKOrM",
+          "originalUrl": "https://www.youtube.com/watch?v=Ja9lpbqKOrM",
+          "title": "Khám Phá Quảng Ngãi: Thiên Nhiên Hoang Sơ và Những Cảnh Quan Hùng Vĩ",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 2.277848,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=Ja9lpbqKOrM",
+            "played": true,
+            "currentTime": 0.379172,
+            "readyState": 4
+          }
+        },
+        {
+          "id": "4Fbt_2EZs58",
+          "originalUrl": "https://www.youtube.com/watch?v=4Fbt_2EZs58",
+          "title": "Flycam Đảo Lý Sơn - Hòn đảo núi lửa giữa đại dương xanh",
+          "oembedOk": true,
+          "localPlayback": {
+            "played": true,
+            "currentTime": 20.645593,
+            "playableInEmbed": true
+          },
+          "appPlayback": {
+            "url": "https://www.youtube.com/watch?v=4Fbt_2EZs58",
+            "played": true,
+            "currentTime": 0.348953,
+            "readyState": 4
+          }
+        }
+      ]
+    }
+  ],
+  "checkedAt": "2026-12-14",
+  "localVideoCheck": {
+    "origin": "http://localhost:4173",
+    "tested": 39,
+    "played": 39,
+    "method": "Real Chromium YouTube iframe playback; video.currentTime > 0, paused = false; slow videos retried with 25 seconds."
+  },
+  "appVerification": {
+    "origin": "http://localhost:4174",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "provincesChecked": 34,
+    "imagesDecoded": 227,
+    "tabCount": 2,
+    "videosPlayed": 39,
+    "totalVideos": 39,
+    "method": "Actual app UI, official YouTube IFrame API playing event and advancing video.currentTime. Full desktop/mobile content run; Ha Tinh retried after removing the unstable embed start offset."
+  }
+}

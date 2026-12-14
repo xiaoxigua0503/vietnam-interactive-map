@@ -1,0 +1,1197 @@
+{
+  "date": "2026-12-14",
+  "method": "Public audio decoding; local faster-whisper base int8 full-audio VAD and three 22-second no-VAD windows; selected Vietnamese songs additionally checked with language=vi. Browser audio samples used where downloads unavailable. Language labels are screening results, not human verbatim transcription. No source video settings, URLs or audio changed.",
+  "limitations": "ASR can miss singing and hallucinate on music. Only coherent Vietnamese speech/singing supported by sampled audio is marked positive. Not-confirmed does not prove absence. Sample recordings can stall or reset and do not cover the whole source. Forced language probability=1 is not a confidence score.",
+  "counts": {
+    "not_confirmed": 25,
+    "vi_singing": 4,
+    "vi_speech": 8,
+    "english": 2
+  },
+  "videos": [
+    {
+      "province": "Hà Nội",
+      "title": "Nghệ thuật khảm trai Hà Nội",
+      "url": "https://www.youtube.com/watch?v=eXuROAW7BFY",
+      "id": "eXuROAW7BFY",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 91.6259375,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.6424408555030823,
+          "windows": [
+            8,
+            32.199999999999996,
+            66.24
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Cao Bằng",
+      "title": "Hát Then, đàn tính Cao Bằng",
+      "url": "https://www.youtube.com/watch?v=DWfgyO4q_m8",
+      "id": "DWfgyO4q_m8",
+      "primary": true,
+      "status": "vi_singing",
+      "result": "Có lời hát tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.2051984965801239,
+          "duration": 201.9671875,
+          "speechDuration": 2.624,
+          "method": "transcript"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 0.7994058132171631,
+          "windows": [
+            8,
+            70.69999999999999,
+            145.44
+          ],
+          "method": "windows"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 1,
+          "windows": [
+            8,
+            70.69999999999999,
+            145.44
+          ],
+          "method": "vi-windows"
+        }
+      ]
+    },
+    {
+      "province": "Tuyên Quang",
+      "title": "Múa và hát Sình ca của người Cao Lan",
+      "url": "https://www.youtube.com/watch?v=qg5o1EGLR_0",
+      "id": "qg5o1EGLR_0",
+      "primary": true,
+      "status": "vi_speech",
+      "result": "Có lời nói/thuyết minh tiếng Việt",
+      "coverage": "browser_audio_sample",
+      "note": "Đoạn phỏng vấn/giới thiệu có tiếng Việt; không kết luận toàn bộ phần hát Sình ca là tiếng Việt. Phân tích bản ghi âm lấy mẫu từ trình phát, không phải toàn bộ video; thời gian phát có thể ngắt/đặt lại.",
+      "analysis": [
+        {
+          "language": "vi",
+          "languageProbability": 0.8575704097747803,
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "method": "windows"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 1,
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "method": "vi-windows"
+        }
+      ]
+    },
+    {
+      "province": "Sơn La",
+      "title": "Săn mây Tà Xùa",
+      "url": "https://www.youtube.com/watch?v=1WjjjdjTho8",
+      "id": "1WjjjdjTho8",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 14.5356875,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.46251940727233887,
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Lào Cai",
+      "title": "Lào Cai nhìn từ trên cao",
+      "url": "https://www.youtube.com/watch?v=I5moghYzs5w",
+      "id": "I5moghYzs5w",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 149.0256875,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.41853466629981995,
+          "windows": [
+            8,
+            52.15,
+            107.28
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Thái Nguyên",
+      "title": "Trà Tân Cương Thái Nguyên",
+      "url": "https://www.youtube.com/watch?v=NPDkeSmINYo",
+      "id": "NPDkeSmINYo",
+      "primary": true,
+      "status": "vi_speech",
+      "result": "Có lời nói/thuyết minh tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "",
+      "analysis": [
+        {
+          "language": "vi",
+          "languageProbability": 0.9944090247154236,
+          "duration": 125.80575,
+          "speechDuration": 61.248,
+          "method": "transcript"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 0.9933214783668518,
+          "windows": [
+            8,
+            44.099999999999994,
+            90.72
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Quảng Ninh",
+      "title": "Quảng Ninh – sắc màu di sản",
+      "url": "https://www.youtube.com/watch?v=iTkYCuq1GJU",
+      "id": "iTkYCuq1GJU",
+      "primary": true,
+      "status": "vi_speech",
+      "result": "Có lời nói/thuyết minh tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "",
+      "analysis": [
+        {
+          "language": "vi",
+          "languageProbability": 0.9884187579154968,
+          "duration": 185.202375,
+          "speechDuration": 86.976,
+          "method": "transcript"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 0.9901646971702576,
+          "windows": [
+            8,
+            64.75,
+            133.2
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Bắc Ninh",
+      "title": "Bắc Bling – Bắc Ninh trong MV đương đại",
+      "url": "https://www.youtube.com/watch?v=CL13X-8o4h0",
+      "id": "CL13X-8o4h0",
+      "primary": true,
+      "status": "vi_singing",
+      "result": "Có lời hát tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "",
+      "analysis": [
+        {
+          "language": "zh",
+          "languageProbability": 0.20301203429698944,
+          "duration": 259.0418125,
+          "speechDuration": 3.2,
+          "method": "transcript"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 0.8023800849914551,
+          "windows": [
+            8,
+            90.64999999999999,
+            186.48
+          ],
+          "method": "windows"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 1,
+          "windows": [
+            8,
+            90.64999999999999,
+            186.48
+          ],
+          "method": "vi-windows"
+        }
+      ]
+    },
+    {
+      "province": "Phú Thọ",
+      "title": "Hát Xoan Phú Thọ – Đố Chữ",
+      "url": "https://www.youtube.com/watch?v=b4BOvWkMnus",
+      "id": "b4BOvWkMnus",
+      "primary": true,
+      "status": "vi_singing",
+      "result": "Có lời hát tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.6117517352104187,
+          "duration": 291.0389375,
+          "speechDuration": 1.024,
+          "method": "transcript"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 0.9242729544639587,
+          "windows": [
+            8,
+            101.85,
+            209.51999999999998
+          ],
+          "method": "windows"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 1,
+          "windows": [
+            8,
+            101.85,
+            209.51999999999998
+          ],
+          "method": "vi-windows"
+        }
+      ]
+    },
+    {
+      "province": "Phú Thọ",
+      "title": "Thử lòng quân tử – tiết mục nhảy đương đại",
+      "url": "https://www.youtube.com/watch?v=0X2LkyCQuhE",
+      "id": "0X2LkyCQuhE",
+      "primary": false,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Có âm nhạc/lời hát nhưng nhận dạng ngôn ngữ không đủ rõ; không tính vào nhóm tiếng Việt.",
+      "analysis": [
+        {
+          "language": "ro",
+          "languageProbability": 0.7487966418266296,
+          "duration": 210.00125,
+          "speechDuration": 5.504,
+          "method": "transcript"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 0.8176650404930115,
+          "windows": [
+            8,
+            73.5,
+            151.2
+          ],
+          "method": "windows"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 1,
+          "windows": [
+            8,
+            73.5,
+            151.2
+          ],
+          "method": "vi-windows"
+        }
+      ]
+    },
+    {
+      "province": "Hải Phòng",
+      "title": "Hải Phòng – nhịp sống và dấu ấn xưa",
+      "url": "https://www.youtube.com/watch?v=Yc3InBP8RLg",
+      "id": "Yc3InBP8RLg",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 168.8090625,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.34625136852264404,
+          "windows": [
+            8,
+            59.15,
+            121.67999999999999
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Hải Phòng",
+      "title": "Cát Bà nhìn từ trên cao",
+      "url": "https://www.youtube.com/watch?v=Ss79ZvWtMMI",
+      "id": "Ss79ZvWtMMI",
+      "primary": false,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "browser_audio_sample",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt. Phân tích bản ghi âm lấy mẫu từ trình phát, không phải toàn bộ video; thời gian phát có thể ngắt/đặt lại.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.2966374158859253,
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Hưng Yên",
+      "title": "Lễ hội Chùa Keo Hưng Yên",
+      "url": "https://www.youtube.com/watch?v=9jlaBm-L43w",
+      "id": "9jlaBm-L43w",
+      "primary": true,
+      "status": "vi_speech",
+      "result": "Có lời nói/thuyết minh tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "",
+      "analysis": [
+        {
+          "language": "vi",
+          "languageProbability": 0.9965161085128784,
+          "duration": 325.7295625,
+          "speechDuration": 39.168,
+          "method": "transcript"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 0.9136600494384766,
+          "windows": [
+            8,
+            114.1,
+            234.72
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Ninh Bình",
+      "title": "Tràng An – non nước Ninh Bình",
+      "url": "https://www.youtube.com/watch?v=aoUIUiNWY88",
+      "id": "aoUIUiNWY88",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 184.7844375,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.6039643883705139,
+          "windows": [
+            8,
+            64.75,
+            133.2
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Ninh Bình",
+      "title": "Tràng An – hành trình di sản",
+      "url": "https://www.youtube.com/watch?v=iCspAti-0T8",
+      "id": "iCspAti-0T8",
+      "primary": false,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 219.28925,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.17777535319328308,
+          "windows": [
+            8,
+            76.64999999999999,
+            157.68
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Thanh Hóa",
+      "title": "Pù Luông – thiên nhiên và bản làng",
+      "url": "https://www.youtube.com/watch?v=9vMcRg1TfAA",
+      "id": "9vMcRg1TfAA",
+      "primary": true,
+      "status": "vi_speech",
+      "result": "Có lời nói/thuyết minh tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Đã kiểm tra riêng bản gốc Việt. YouTube còn có bản lồng tiếng tự động Anh/Indonesia; lượt lấy audio mặc định chọn Indonesia. Ngôn ngữ phát có thể tùy cài đặt YouTube.",
+      "analysis": [
+        {
+          "language": "id",
+          "languageProbability": 0.9903141856193542,
+          "duration": 137.78725,
+          "speechDuration": 129.616,
+          "method": "transcript"
+        },
+        {
+          "language": "id",
+          "languageProbability": 0.9961113333702087,
+          "windows": [
+            8,
+            48.3,
+            99.36
+          ],
+          "method": "windows"
+        },
+        {
+          "method": "original_vi_audio_windows",
+          "language": "vi",
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "forcedLanguage": true
+        }
+      ]
+    },
+    {
+      "province": "Nghệ An",
+      "title": "Dân ca Nghệ Tĩnh – Đất nước lời ru",
+      "url": "https://www.youtube.com/watch?v=rGAH3d4baW8",
+      "id": "rGAH3d4baW8",
+      "primary": true,
+      "status": "vi_singing",
+      "result": "Có lời hát tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "",
+      "analysis": [
+        {
+          "language": "zh",
+          "languageProbability": 0.3890133202075958,
+          "duration": 312.9585625,
+          "speechDuration": 0.992,
+          "method": "transcript"
+        },
+        {
+          "language": "ru",
+          "languageProbability": 0.23458591103553772,
+          "windows": [
+            8,
+            109.55,
+            225.35999999999999
+          ],
+          "method": "windows"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 1,
+          "windows": [
+            8,
+            109.55,
+            225.35999999999999
+          ],
+          "method": "vi-windows"
+        }
+      ]
+    },
+    {
+      "province": "Nghệ An",
+      "title": "Cảnh đẹp Nghệ An",
+      "url": "https://www.youtube.com/watch?v=WNvaEIJDNQ0",
+      "id": "WNvaEIJDNQ0",
+      "primary": false,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "browser_audio_sample",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt. Phân tích bản ghi âm lấy mẫu từ trình phát, không phải toàn bộ video; thời gian phát có thể ngắt/đặt lại.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.2851879596710205,
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Hà Tĩnh",
+      "title": "Rừng xanh Vũ Quang",
+      "url": "https://www.youtube.com/watch?v=GxlXHs5edkM",
+      "id": "GxlXHs5edkM",
+      "primary": true,
+      "status": "vi_speech",
+      "result": "Có lời nói/thuyết minh tiếng Việt",
+      "coverage": "browser_audio_sample",
+      "note": "Phân tích bản ghi âm lấy mẫu từ trình phát, không phải toàn bộ video; thời gian phát có thể ngắt/đặt lại.",
+      "analysis": [
+        {
+          "language": "vi",
+          "languageProbability": 0.9834254384040833,
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Quảng Trị",
+      "title": "Khám phá Phong Nha – Kẻ Bàng",
+      "url": "https://www.youtube.com/watch?v=ABGZj11HsPU&t=7s",
+      "id": "ABGZj11HsPU",
+      "primary": true,
+      "status": "english",
+      "result": "Thuyết minh tiếng Anh",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.7463524341583252,
+          "duration": 156.223875,
+          "speechDuration": 108.416,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.9524579644203186,
+          "windows": [
+            8,
+            54.599999999999994,
+            112.32
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Quảng Trị",
+      "title": "Quảng Trị nhìn từ trên cao",
+      "url": "https://www.youtube.com/watch?v=od1RqQ8N4PI",
+      "id": "od1RqQ8N4PI",
+      "primary": false,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 179.5366875,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.39543965458869934,
+          "windows": [
+            8,
+            62.99999999999999,
+            129.6
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Huế",
+      "title": "Huế – góc nhìn cố đô",
+      "url": "https://www.youtube.com/watch?v=cmeaceiyjWg",
+      "id": "cmeaceiyjWg",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.6028013825416565,
+          "duration": 335.4355,
+          "speechDuration": 0.624,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.5154866576194763,
+          "windows": [
+            8,
+            117.24999999999999,
+            241.2
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Huế",
+      "title": "Cố đô Huế – vùng đất di sản",
+      "url": "https://www.youtube.com/watch?v=H9jnHww5fEs",
+      "id": "H9jnHww5fEs",
+      "primary": false,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "browser_audio_sample",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt. Phân tích bản ghi âm lấy mẫu từ trình phát, không phải toàn bộ video; thời gian phát có thể ngắt/đặt lại.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.35663703083992004,
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Đà Nẵng",
+      "title": "Phố cổ Hội An",
+      "url": "https://www.youtube.com/watch?v=9nYDcx31DlU",
+      "id": "9nYDcx31DlU",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 136.115375,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.37831538915634155,
+          "windows": [
+            8,
+            47.599999999999994,
+            97.92
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Đà Nẵng",
+      "title": "Đà Nẵng – thành phố biển",
+      "url": "https://www.youtube.com/watch?v=6FSqD_En0Xo",
+      "id": "6FSqD_En0Xo",
+      "primary": false,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "browser_audio_sample",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt. Phân tích bản ghi âm lấy mẫu từ trình phát, không phải toàn bộ video; thời gian phát có thể ngắt/đặt lại.",
+      "analysis": [
+        {
+          "language": "si",
+          "languageProbability": 0.2546667456626892,
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Quảng Ngãi",
+      "title": "Quảng Ngãi – thiên nhiên và cảnh sắc",
+      "url": "https://www.youtube.com/watch?v=Ja9lpbqKOrM",
+      "id": "Ja9lpbqKOrM",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 180.8834375,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.4264613389968872,
+          "windows": [
+            8,
+            63.349999999999994,
+            130.32
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Quảng Ngãi",
+      "title": "Đảo Lý Sơn",
+      "url": "https://www.youtube.com/watch?v=4Fbt_2EZs58",
+      "id": "4Fbt_2EZs58",
+      "primary": false,
+      "status": "english",
+      "result": "Lời hát tiếng Anh",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.883205771446228,
+          "duration": 49.179875,
+          "speechDuration": 10.24,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.6671522855758667,
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Gia Lai",
+      "title": "Cồng chiêng Tây Nguyên",
+      "url": "https://www.youtube.com/watch?v=TkCMSI5HTfM",
+      "id": "TkCMSI5HTfM",
+      "primary": true,
+      "status": "vi_speech",
+      "result": "Có lời nói/thuyết minh tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "",
+      "analysis": [
+        {
+          "language": "vi",
+          "languageProbability": 0.9914714694023132,
+          "duration": 146.6108125,
+          "speechDuration": 126.64,
+          "method": "transcript"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 0.9980966448783875,
+          "windows": [
+            8,
+            51.449999999999996,
+            105.83999999999999
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Gia Lai",
+      "title": "Chào mừng đến Gia Lai",
+      "url": "https://www.youtube.com/watch?v=xN2fHYQmDRU",
+      "id": "xN2fHYQmDRU",
+      "primary": false,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "browser_audio_sample",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt. Phân tích bản ghi âm lấy mẫu từ trình phát, không phải toàn bộ video; thời gian phát có thể ngắt/đặt lại.",
+      "analysis": [
+        {
+          "language": "ru",
+          "languageProbability": 0.23343634605407715,
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Khánh Hòa",
+      "title": "Khánh Hòa – sắc màu miền biển",
+      "url": "https://www.youtube.com/watch?v=szlnQZyYyi0",
+      "id": "szlnQZyYyi0",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 190.8680625,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "ru",
+          "languageProbability": 0.3675138056278229,
+          "windows": [
+            8,
+            66.85,
+            137.51999999999998
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Lâm Đồng",
+      "title": "Khám phá Lâm Đồng",
+      "url": "https://www.youtube.com/watch?v=gOf4x40azk8",
+      "id": "gOf4x40azk8",
+      "primary": true,
+      "status": "vi_speech",
+      "result": "Có lời nói/thuyết minh tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "",
+      "analysis": [
+        {
+          "language": "vi",
+          "languageProbability": 0.9955645799636841,
+          "duration": 282.076,
+          "speechDuration": 182.368,
+          "method": "transcript"
+        },
+        {
+          "language": "vi",
+          "languageProbability": 0.9970261454582214,
+          "windows": [
+            8,
+            98.69999999999999,
+            203.04
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Đắk Lắk",
+      "title": "Buôn Ma Thuột nhìn từ trên cao",
+      "url": "https://www.youtube.com/watch?v=RC9dJ5nJVhM",
+      "id": "RC9dJ5nJVhM",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5464643836021423,
+          "duration": 91.115125,
+          "speechDuration": 0.896,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.3442123830318451,
+          "windows": [
+            8,
+            31.849999999999998,
+            65.52
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "TP. Hồ Chí Minh",
+      "title": "Thành phố Hồ Chí Minh – nhịp sống đô thị",
+      "url": "https://www.youtube.com/watch?v=lDcho0_T1t4",
+      "id": "lDcho0_T1t4",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.4915405809879303,
+          "duration": 422.5103125,
+          "speechDuration": 0.784,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.6350693106651306,
+          "windows": [
+            8,
+            148.04999999999998,
+            304.56
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Đồng Nai",
+      "title": "Cảnh đẹp Đồng Nai",
+      "url": "https://www.youtube.com/watch?v=eeFqJtKcjO0",
+      "id": "eeFqJtKcjO0",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 306.549875,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.3254063129425049,
+          "windows": [
+            8,
+            107.44999999999999,
+            221.04
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Tây Ninh",
+      "title": "Núi Bà Đen khi lên đèn",
+      "url": "https://www.youtube.com/watch?v=1jsPaSMqrXI",
+      "id": "1jsPaSMqrXI",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 308.1288125,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.4207528829574585,
+          "windows": [
+            8,
+            107.8,
+            221.76
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Cần Thơ",
+      "title": "Cần Thơ – nhịp sống miền sông nước",
+      "url": "https://www.youtube.com/watch?v=NhJrf3F1hCI",
+      "id": "NhJrf3F1hCI",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 152.2300625,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "en",
+          "languageProbability": 0.44608837366104126,
+          "windows": [
+            8,
+            53.199999999999996,
+            109.44
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Vĩnh Long",
+      "title": "Vĩnh Long – hành trình sông nước",
+      "url": "https://www.youtube.com/watch?v=GrCP9IIuXCM",
+      "id": "GrCP9IIuXCM",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "en",
+          "languageProbability": 0.5889718532562256,
+          "duration": 461.1483125,
+          "speechDuration": 0.0,
+          "method": "transcript"
+        },
+        {
+          "language": "si",
+          "languageProbability": 0.28880587220191956,
+          "windows": [
+            8,
+            161.35,
+            331.92
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "Đồng Tháp",
+      "title": "Đồng Tháp – miền đất sen",
+      "url": "https://www.youtube.com/watch?v=dvwH3EyrbZs",
+      "id": "dvwH3EyrbZs",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "full_audio_vad_and_sample_windows",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt.",
+      "analysis": [
+        {
+          "language": "zh",
+          "languageProbability": 0.17181165516376495,
+          "duration": 228.9951875,
+          "speechDuration": 12.544,
+          "method": "transcript"
+        },
+        {
+          "language": "zh",
+          "languageProbability": 0.29544973373413086,
+          "windows": [
+            8,
+            80.14999999999999,
+            164.88
+          ],
+          "method": "windows"
+        }
+      ]
+    },
+    {
+      "province": "An Giang",
+      "title": "An Giang nhìn từ trên cao",
+      "url": "https://www.youtube.com/watch?v=_EFAsYxgTLY",
+      "id": "_EFAsYxgTLY",
+      "primary": true,
+      "status": "not_confirmed",
+      "result": "Chưa xác nhận có lời tiếng Việt",
+      "coverage": "browser_audio_sample",
+      "note": "Kết quả nhận dạng không có lời Việt đủ rõ; không đồng nghĩa toàn bộ video chắc chắn không có tiếng Việt. Phân tích bản ghi âm lấy mẫu từ trình phát, không phải toàn bộ video; thời gian phát có thể ngắt/đặt lại.",
+      "analysis": [
+        {
+          "language": "km",
+          "languageProbability": 0.46369725465774536,
+          "windows": [
+            2,
+            25,
+            45
+          ],
+          "method": "windows"
+        }
+      ]
+    }
+  ]
+}

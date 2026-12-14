@@ -15,6 +15,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.json': 'application/json; charset=utf-8',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
   '.mp3': 'audio/mpeg',
 };
 
@@ -31,4 +32,4 @@ createServer(async (req, res) => {
     res.writeHead(404);
     res.end('not found');
   }
-}).listen(4173, () => console.log('serving on http://localhost:4173'));
+}).listen(Number(process.env.PORT || 4173), () => console.log(`serving on http://localhost:${process.env.PORT || 4173}`));

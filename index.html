@@ -65,7 +65,6 @@
     <dialog id="roulette-dialog" class="roulette-dialog ui-layer" aria-label="Vòng quay tỉnh thành / 省市转盘"></dialog>
 
   <nav class="exploration-actions ui-layer" aria-label="Khám phá">
-    <button class="roulette-launch" id="roulette-launch" type="button" aria-haspopup="dialog" aria-controls="roulette-dialog" aria-expanded="false"><span aria-hidden="true">↻</span><span id="roulette-launch-label">Quay tiếp</span><kbd>S</kbd></button>
     <button class="quiz-launch" id="quiz-launch" type="button" aria-haspopup="dialog">✦ <span id="quiz-launch-label">Thử tài</span></button>
     <button class="finale-launch" id="finale-launch" type="button" aria-label="Mở trống đồng Đông Sơn"><span aria-hidden="true">◉</span><span id="finale-launch-label">Trống đồng</span></button>
   </nav>
@@ -136,28 +135,13 @@
         <p class="story-eyebrow" id="story-eyebrow"></p>
         <h2 id="story-title"></h2>
       </div>
-    <span class="story-status" id="story-status"></span>
     <section class="story-pane" id="culture-pane">
-      <div id="culture-cover"></div>
       <h3 id="culture-heading"></h3>
-      <p class="story-copy" id="culture-intro"></p>
-      <h4 id="culture-importance-heading"></h4>
-      <p class="story-copy" id="culture-significance"></p>
+      <div class="story-description" id="culture-description"></div>
       <div id="culture-media"></div>
-      <ul class="story-sources" id="culture-sources"></ul>
     </section>
     <section class="story-pane" id="cuisine-pane" hidden>
-      <div id="food-hero"></div>
-      <h3 id="cuisine-heading"></h3>
-      <p class="story-copy" id="cuisine-story"></p>
-      <h4 id="ingredients-heading"></h4>
-      <ul class="food-ingredients" id="food-ingredients"></ul>
-      <h4 id="preparation-heading"></h4>
-      <p class="story-copy" id="cuisine-preparation"></p>
-      <div id="cuisine-media"></div>
-      <h4 id="local-connection-heading"></h4>
-      <p class="story-copy" id="cuisine-local"></p>
-      <ul class="story-sources" id="cuisine-sources"></ul>
+      <div class="cuisine-items" id="cuisine-items"></div>
     </section>
     </div>
   </dialog>

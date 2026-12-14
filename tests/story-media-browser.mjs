@@ -1,121 +1,156 @@
-// Run with the static server active. Playwright is an optional authoring dependency.
-// PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs CHROME_BIN=/path/to/chrome node tests/story-media-browser.mjs
+// Start the static server first. Optional: PLAYWRIGHT_MODULE, CHROME_BIN, MEDIA_SCREENSHOTS.
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const browser = await chromium.launch({ headless: true, ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}), args: ['--enable-unsafe-swiftshader'] });
-const screenshots = process.env.MEDIA_SCREENSHOTS;
-if (screenshots) await mkdir(screenshots, { recursive: true });
-const errors = [], requests = [];
+const browser = await chromium.launch({ headless:true, ...(process.env.CHROME_BIN ? {executablePath:process.env.CHROME_BIN}:{}), args:['--enable-unsafe-swiftshader'] });
+if (process.env.MEDIA_SCREENSHOTS) await mkdir(process.env.MEDIA_SCREENSHOTS, {recursive:true});
 try {
-  for (const width of [1440, 390]) {
-    requests.length = 0;
-    const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 1000 }, reducedMotion: 'reduce', hasTouch: width === 390 });
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('request', request => { if (/youtube|youtu\.be|ytimg|googlevideo/.test(request.url())) requests.push(request.url()); });
-    page.on('response', response => { if (response.url().includes('youtube-nocookie.com/embed/')) console.log('YouTube embed HTTP status:', response.status()); });
-    page.on('requestfailed', request => { if (request.url().includes('youtube-nocookie.com/embed/')) console.log('YouTube embed network result:', request.failure()?.errorText); });
-    await page.goto(process.env.BASE_URL || 'http://localhost:4173', { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('#loader.done', { state: 'attached' });
-    for (const province of ['Bắc Ninh', 'Đắk Lắk']) {
-      await page.locator('.language-switch [data-language="vi"]').click();
-      const index = await page.evaluate(async name => (await import('./province-shapes.js')).PROVINCE_SHAPES.findIndex(p => p.name === name), province);
-      await page.locator(`[data-province-index="${index}"]`).dispatchEvent('click');
-      await page.waitForFunction(name => document.getElementById('card-name').textContent === name, province);
-      // Finish the existing map transition before using the keyboard shortcuts.
-      await page.locator('#back-button').waitFor({ state: 'visible' });
-      for (const kind of ['culture', 'cuisine']) {
-        await page.locator(kind === 'culture' ? '#explore-culture' : '#discover-cuisine').click();
-        for (const language of ['vi', 'zh']) {
-          await page.locator(`[data-story-language="${language}"]`).click();
-          const pane = page.locator(kind === 'culture' ? '#culture-pane' : '#cuisine-pane');
-          await pane.locator('.image-slot[data-state="ready"]').waitFor();
-          assert.equal(await pane.locator('.image-slot').count(), 1);
-          assert.equal(await pane.locator('.video-slot .media-video-activate:disabled').count(), 1);
-          assert.equal(await page.locator('iframe').count(), 0);
-          assert.ok((await pane.locator('.image-slot .media-slot-label').innerText()).startsWith(province));
-          assert.ok((await pane.locator('.media-field').first().innerText()).includes(`${kind}Image`));
-          const thumbnailURL = await page.locator(`${kind === 'culture' ? '#explore-culture' : '#discover-cuisine'} img`).getAttribute('src');
-          assert.equal(await pane.locator('.image-slot img').getAttribute('src'), thumbnailURL);
-          const dimensions = await page.evaluate(() => {
-            const scroll = document.querySelector('.story-scroll');
-            const dialog = document.getElementById('story-dialog').getBoundingClientRect();
-            return { client: scroll.clientWidth, scroll: scroll.scrollWidth, left: dialog.left, right: dialog.right, viewport: innerWidth };
-          });
-          assert.ok(dimensions.scroll <= dimensions.client + 1, `horizontal overflow: ${JSON.stringify(dimensions)}`);
-          assert.ok(dimensions.left >= 0 && dimensions.right <= dimensions.viewport);
-          await page.locator('.story-scroll').evaluate(el => el.scrollTop = 0);
-          if (screenshots) await page.screenshot({ path: `${screenshots}/${width}-${index}-${kind}-${language}-cover.png` });
-          await pane.locator('.video-slot').scrollIntoViewIfNeeded();
-          const ratio = await pane.locator('.video-stage').evaluate(el => el.clientWidth / el.clientHeight);
-          assert.ok(Math.abs(ratio - 16/9) < .02);
-          if (screenshots) await page.screenshot({ path: `${screenshots}/${width}-${index}-${kind}-${language}-video.png` });
-          // Toolbar remains available even at the bottom of long content.
-          assert.ok(await page.locator('#story-close').isVisible());
-          console.log(`Layout OK: ${width}px / ${province} / ${kind} / ${language}`);
-        }
-        await page.locator('#story-close').click();
+  for (const width of [1440,390]) {
+    const page = await browser.newPage({viewport:{width,height:width===390?844:1000},reducedMotion:'reduce'});
+    const errors=[], youtube=[];
+    page.on('pageerror', error=>errors.push(error.message));
+    // Exercise our lifecycle without relying on third-party availability or playback.
+    await page.route('https://www.youtube.com/iframe_api', async route => route.fulfill({contentType:'application/javascript',body:`window.YT={Player:class{constructor(frame,options){this.frame=frame;this.options=options;window.mediaTestPlayer=this;setTimeout(()=>options.events.onReady(),0)}destroy(){this.frame.remove();if(window.mediaTestPlayer===this)window.mediaTestPlayer=null}}};window.onYouTubeIframeAPIReady();`}));
+    await page.route('https://www.youtube-nocookie.com/**', async route=>{
+      youtube.push(route.request().url());
+      await route.fulfill({status:200,contentType:'text/html',body:'<p>Test player</p>'});
+    });
+    await page.goto(process.env.BASE_URL || 'http://localhost:4173', {waitUntil:'domcontentloaded'});
+    await page.locator('#loader.done').waitFor({state:'attached'});
+    await page.evaluate(async()=>{
+      const {PROVINCE_STORIES:stories}=await import('./province-stories.js');
+      const portrait='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="650"><rect width="400" height="650" fill="#537d70"/><text x="20" y="50" fill="white">Portrait fixture</text></svg>');
+      const landscape='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400"><rect width="900" height="400" fill="#8d7248"/><text x="20" y="50" fill="white">Landscape fixture</text></svg>');
+      const counts=[0,1,2,3,5];
+      window.mediaCases=Object.keys(stories).slice(0,5).map((name,index)=>({name,count:counts[index]}));
+      for(const {name,count} of window.mediaCases){
+        const entry=stories[name];
+        entry.cuisine.items=Array.from({length:count},(_,i)=>({
+          image:{url:count===5 && i===2?'./public/images/missing-test-image.png':i%2?landscape:portrait,alt:{vi:`Ảnh ${i}`,zh:`图片 ${i}`},attribution:i===0?'Test credit':'',source:i===0?'https://example.org/photo':'',license:i===0?'Test license':''},
+          title:i===1?undefined:{vi:`Món ${i}`,zh:`菜品 ${i}`},
+          description:i===1?undefined:{vi:`Mô tả ${i}.\n\n`+'Nội dung dài. '.repeat(i===3?160:35)+'\nDòng mới. <b>Văn bản</b>',zh:`说明 ${i}。\n\n`+'较长的说明。'.repeat(i===3?180:40)+'\n换行。 <b>文字</b>'}
+        }));
+        // Empty URLs must not offset parity; the two configured images in the 2-case remain adjacent rows.
+        entry.cuisine.items.splice(0,0,{image:{url:' '},title:{vi:'Must not render'}});
+        entry.cuisine.items.splice(2,0,{image:{url:''}});
+        entry.cuisine.image=entry.cuisine.items.find(pair=>pair.image.url.trim())?.image;
+        entry.culture.video={url:'https://youtu.be/M7lc1UVf-VE',title:{vi:'Tiêu đề văn hóa',zh:'文化标题'},description:{vi:'Đoạn một.\n\nĐoạn hai. <b>An toàn</b>',zh:'第一段。\n\n第二段。 <b>安全</b>'}};
       }
+    });
+    const cases=await page.evaluate(()=>window.mediaCases);
+    for(const {name,count} of cases){
+      await page.locator('.language-switch [data-language="vi"]').click();
+      const index=await page.evaluate(async name=>(await import('./province-shapes.js')).PROVINCE_SHAPES.findIndex(p=>p.name===name),name);
+      await page.locator(`[data-province-index="${index}"]`).dispatchEvent('click');
+      await page.waitForFunction(name=>document.getElementById('card-name').textContent===name,name);
+      await page.locator('#back-button').waitFor({state:'visible'});
+      if(count) assert.equal(await page.locator('#discover-cuisine img').getAttribute('src'),await page.evaluate(async name=>(await import('./province-stories.js')).PROVINCE_STORIES[name].cuisine.image.url,name));
+      await page.locator('#discover-cuisine').click();
+      for(const language of ['vi','zh']){
+        await page.locator(`[data-story-language="${language}"]`).click();
+        const pane=page.locator('#cuisine-pane');
+        assert.equal(await pane.locator('.cuisine-row').count(),count);
+        assert.equal(await pane.locator('.video-slot,iframe').count(),0);
+        assert.equal(await pane.locator('.cuisine-empty').count(),count?0:1);
+        assert.equal(await pane.locator('.media-slot-label,.media-field,.media-preview-notice').count(),0);
+        await page.waitForFunction(()=>[...document.querySelectorAll('#cuisine-items .image-slot')].every(el=>['ready','failed'].includes(el.dataset.state)));
+        const rows=await pane.locator('.cuisine-row').evaluateAll(rows=>rows.map(row=>{
+          const image=row.querySelector('.cuisine-image'),copy=row.querySelector('.cuisine-copy');
+          const a=image.getBoundingClientRect(),b=copy.getBoundingClientRect(),r=row.getBoundingClientRect();
+          const img=image.querySelector('img');
+          return {imageFirst:row.firstElementChild===image, ix:a.x,iy:a.y,ir:a.right,ib:a.bottom,tx:b.x,ty:b.y,right:r.right,top:r.top,bottom:r.bottom,ratio:img.naturalWidth?img.clientWidth/img.clientHeight:null,natural:img.naturalWidth/img.naturalHeight};
+        }));
+        for(const [i,row] of rows.entries()){
+          assert.ok(row.imageFirst,'Image always first in DOM');
+          if(width>600) assert.ok(i%2?row.tx<row.ix:row.ix<row.tx,`Desktop parity ${i}`);
+          else assert.ok(row.ib<=row.ty+.5,`Mobile image first ${i}`);
+          if(i) assert.ok(row.top>rows[i-1].bottom,'Rows must not interleave');
+          if(row.ratio) assert.ok(Math.abs(row.ratio-row.natural)<.02,'Uncropped natural ratio');
+        }
+        assert.equal(await pane.locator('.story-description b').count(),0,'Plain text, no HTML');
+        if(count>1){assert.equal(await pane.locator('.cuisine-copy').nth(1).locator('h3,p').count(),0,'No optional placeholders');}
+        if(count){
+          assert.equal(await pane.locator('.cuisine-image img').first().getAttribute('alt'),language==='vi'?'Ảnh 0':'图片 0');
+          assert.equal(await pane.locator('.story-description').first().locator('p').count(),2);
+          assert.ok((await pane.locator('.media-caption').first().innerText()).includes('Test credit · Test license'));
+          const trigger=pane.locator('.image-stage:enabled').first();
+          await trigger.click();
+          assert.ok(await page.locator('.image-viewer[open]').isVisible());
+          assert.equal(await page.locator('.image-viewer img').getAttribute('src'),await trigger.locator('img').getAttribute('src'));
+          await page.keyboard.press('Tab');
+          assert.ok(await page.evaluate(()=>document.querySelector('.image-viewer').contains(document.activeElement)),'Viewer traps focus');
+          await page.keyboard.press('Escape');
+          assert.equal(await page.locator('.image-viewer[open]').count(),0);
+          assert.ok(await page.locator('#story-dialog').evaluate(el=>el.open),'Escape closes only viewer');
+          assert.ok(await trigger.evaluate(el=>el===document.activeElement),'Focus returns to image');
+          assert.equal(await page.evaluate(()=>document.body.style.overflow),'hidden','Parent scroll lock preserved');
+          if(count===5){
+            assert.equal(await pane.locator('.image-slot[data-state="failed"]').count(),1);
+            assert.ok(await pane.locator('.cuisine-row').nth(2).locator('.cuisine-copy').innerText());
+            assert.equal(await pane.locator('.cuisine-row').nth(3).locator('[data-state="ready"]').count(),1,'Following row survives failed image');
+          }
+        }
+        const overflow=await page.locator('.story-scroll').evaluate(el=>el.scrollWidth>el.clientWidth+1);
+        assert.equal(overflow,false,'No horizontal modal overflow');
+        if(count===3 && process.env.MEDIA_SCREENSHOTS){
+          await page.locator('.story-scroll').evaluate(el=>el.scrollTop=0);
+          await page.screenshot({path:`${process.env.MEDIA_SCREENSHOTS}/${width}-${language}-cuisine.png`});
+        }
+      }
+      await page.locator('[data-story-kind="culture"]').click();
+      assert.equal(await page.locator('#culture-pane .image-slot').count(),0);
+      assert.equal(await page.locator('#culture-pane .video-slot').count(),1);
+      assert.equal(await page.locator('#culture-description p').count(),2);
+      assert.equal(await page.locator('#culture-heading').innerText(),'文化标题');
+      assert.equal(await page.locator('#culture-pane b').count(),0);
+      assert.equal(await page.locator('.media-slot-label,.media-field').count(),0);
+      await page.locator('#story-close').click();
       await page.locator('#back-button').click();
-      await page.waitForFunction(() => document.body.classList.contains('view-globe'));
+      await page.waitForFunction(()=>document.body.classList.contains('view-globe'));
+      console.log(`PASS ${width}px: ${count} pairs, both languages, layout, order, image ratios, optional text, viewer and scrolling.`);
     }
-    assert.equal(requests.length, 0, 'Empty video slots must not contact YouTube');
-    // All fault-injection changes below are in memory; reload restores the saved inventory.
-    const index = await page.evaluate(async () => (await import('./province-shapes.js')).PROVINCE_SHAPES.findIndex(p => p.name === 'Đắk Lắk'));
+    assert.equal(youtube.length,0,'No unactivated player requests');
+    // Culture fallback, invalid URL, activation, fallback, language/tab/close cleanup.
+    const name=cases[1].name;
+    const index=await page.evaluate(async name=>(await import('./province-shapes.js')).PROVINCE_SHAPES.findIndex(p=>p.name===name),name);
     await page.locator(`[data-province-index="${index}"]`).dispatchEvent('click');
-    await page.locator('#back-button').waitFor({ state: 'visible' });
-    await page.evaluate(async () => {
-      const item = (await import('./province-stories.js')).PROVINCE_STORIES['Đắk Lắk'].cuisine;
-      item.video.url = 'https://youtube.com.evil.example/watch?v=M7lc1UVf-VE';
-      item.image.url = './public/images/does-not-exist.png';
-    });
-    await page.locator('#discover-cuisine').click();
-    await page.locator('#cuisine-pane .image-slot[data-state="failed"]').waitFor();
-    assert.equal(await page.locator('#cuisine-pane .media-video-activate:disabled').count(), 1);
-    assert.equal(await page.locator('iframe').count(), 0);
-    assert.ok(await page.locator('#cuisine-pane .media-image-status').isVisible());
-    if (screenshots) await page.screenshot({ path: `${screenshots}/${width}-failed-image.png` });
-    await page.locator('#story-close').click();
-    await page.evaluate(async () => {
-      const item = (await import('./province-stories.js')).PROVINCE_STORIES['Đắk Lắk'].cuisine;
-      item.video.url = 'https://youtu.be/M7lc1UVf-VE?autoplay=1';
-      item.video.title = { vi: 'Video thử nghiệm', zh: '测试视频' };
-      item.image.url = './public/images/media-preview.png';
-      item.image.temporary = false;
-      item.image.attribution = 'Test credit';
-      item.additionalMedia = [
-        { ...item.image, type: 'image', section: 'story', temporary: true, slotLabel: 'Đắk Lắk / Cuisine / Gallery 01' },
-        { ...item.video, type: 'video', section: 'preparation', url: '', slotLabel: 'Đắk Lắk / Cuisine / Video 02' },
-      ];
-    });
-    await page.locator('#discover-cuisine').click();
-    await page.locator('#cuisine-pane .image-slot[data-state="ready"]').first().waitFor();
-    assert.equal(await page.locator('#food-hero .media-slot-label').count(), 0);
-    assert.equal(await page.locator('#food-hero .media-preview-notice').count(), 0);
-    assert.equal(await page.locator('#food-hero .media-caption').innerText(), 'Test credit');
-    assert.equal(await page.locator('#cuisine-story + .section-media .image-slot').count(), 1);
-    assert.equal(await page.locator('#cuisine-preparation + .section-media .video-slot').count(), 1);
-    assert.equal(await page.locator('iframe').count(), 0);
-    const before = requests.length;
-    await page.locator('#cuisine-media .media-video-activate').click();
-    const frame = page.locator('#cuisine-media iframe');
-    await frame.waitFor({ state: 'attached' });
-    assert.equal(await frame.getAttribute('src'), 'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE?autoplay=0&rel=0');
-    assert.ok(await frame.getAttribute('title'));
-    assert.notEqual(await frame.getAttribute('allowfullscreen'), null);
-    await page.waitForTimeout(3000);
-    assert.ok(requests.length > before, 'Activation must request the safe player');
-    console.log(`Embed request (${width}px):`, requests.slice(before, before + 2));
-    if (screenshots) await page.screenshot({ path: `${screenshots}/${width}-active-video.png` });
-    await page.locator('#cuisine-media .media-tools button').click();
-    assert.equal(await page.locator('iframe').count(), 0);
-    assert.equal(await page.locator('#cuisine-media .video-slot').getAttribute('data-state'), 'failed');
-    await page.locator('#story-close').click();
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    const savedURL = await page.evaluate(async () => (await import('./province-stories.js')).PROVINCE_STORIES['Đắk Lắk'].cuisine.video.url);
-    assert.equal(savedURL, '');
+    await page.locator('#back-button').waitFor({state:'visible'});
+    await page.evaluate(async name=>{
+      const item=(await import('./province-stories.js')).PROVINCE_STORIES[name].culture;
+      item.video.description={vi:'',zh:''}; item.intro={vi:'Fallback intro',zh:'后备介绍'};item.significance={vi:'Fallback significance',zh:'后备意义'};
+      item.video.url='https://youtube.com.evil.example/watch?v=M7lc1UVf-VE';
+    },name);
+    await page.locator('#explore-culture').click();
+    assert.equal(await page.locator('#culture-description p').count(),2);
+    assert.equal(await page.locator('#culture-media .media-video-activate:disabled').count(),1);
+    await page.evaluate(async name=>{(await import('./province-stories.js')).PROVINCE_STORIES[name].culture.video.url='https://youtu.be/M7lc1UVf-VE?autoplay=1';},name);
+    for(const action of ['failure','api-error','language','tab','close']){
+      await page.locator('[data-story-kind="cuisine"]').click();
+      await page.locator('[data-story-kind="culture"]').click();
+      await page.locator('#culture-media .media-video-activate').click();
+      await page.locator('#culture-media iframe').waitFor({state:'attached'});
+      const embed = new URL(await page.locator('iframe').getAttribute('src'));
+      assert.equal(embed.origin, 'https://www.youtube-nocookie.com');
+      assert.equal(embed.pathname, '/embed/M7lc1UVf-VE');
+      assert.equal(embed.searchParams.get('autoplay'), '0');
+      assert.equal(embed.searchParams.get('enablejsapi'), '1');
+      assert.equal(embed.searchParams.get('origin'), new URL(page.url()).origin);
+      if(action==='failure') await page.locator('#culture-media .media-tools button').click();
+      if(action==='api-error') {
+        await page.waitForFunction(()=>Boolean(window.mediaTestPlayer));
+        await page.evaluate(()=>window.mediaTestPlayer.options.events.onError({data:101}));
+        assert.equal(await page.locator('#culture-media .video-slot').getAttribute('data-error-code'),'101');
+        assert.equal(await page.locator('#culture-media .media-source').getAttribute('href'),'https://youtu.be/M7lc1UVf-VE?autoplay=1');
+      }
+      if(action==='language') await page.locator('[data-story-language="vi"]').click();
+      if(action==='tab') await page.locator('[data-story-kind="cuisine"]').click();
+      if(action==='close') await page.locator('#story-close').click();
+      // Native dialog close events are queued; wait for the existing close cleanup.
+      await page.waitForFunction(()=>!document.querySelector('#story-dialog iframe'));
+      assert.equal(await page.locator('iframe').count(),0,`${action} removes iframe`);
+    }
+    assert.deepEqual(errors,[]);
+    console.log(`PASS ${width}px: culture fallback, invalid URL, safe activated embed, failure fallback, language/tab/close player cleanup; no page errors.`);
     await page.close();
-    console.log(`PASS ${width}px: both provinces, entries and languages; thumbnail consistency; ratios; scrolling; no overflow or early video requests; invalid URL; broken image; real-image labels removed; additional section media; explicit safe embed; failure fallback; reload removes test data.`);
   }
-  assert.deepEqual(errors, []);
-} finally { await browser.close(); }
+} finally {await browser.close();}

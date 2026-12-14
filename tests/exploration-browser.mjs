@@ -65,8 +65,8 @@ for (const [name, [width, height, touch]] of selected) {
     await noOverlap('#card', '.exploration-actions');
     await shot('map');
     const distance = await page.evaluate(() => window.__dbg().cameraDistance);
-    assert.ok(await page.locator('#roulette-launch').isVisible());
-    await page.locator('#roulette-launch').click();
+    assert.equal(await page.locator('#roulette-launch').count(),0);
+    await page.keyboard.press('s');
     await page.locator('#roulette-result.is-visible').waitFor({ timeout: 20000 });
     assert.equal(await page.evaluate(() => window.__dbg().view), 'map');
     assert.ok(Math.abs(await page.evaluate(() => window.__dbg().cameraDistance) - distance) < .05, 'The camera must hold its distance during a map roulette spin');
@@ -103,14 +103,24 @@ for (const [name, [width, height, touch]] of selected) {
     await page.waitForFunction(frame => window.__dbg().frame > frame, before);
     await page.locator('#quiz-launch').click();
     assert.equal(await page.locator('.quiz-option').count(), 4);
-    await page.locator('[data-answer="B"]').click();
+    const wrong=await page.evaluate(async()=>{
+      const {PROVINCE_QUIZ}=await import('./data/province-quiz.js');
+      const id=document.getElementById('quiz-content').dataset.questionId;
+      const q=PROVINCE_QUIZ.find(q=>q.id===id);
+      return Object.keys(q.options).find(letter=>letter!==q.correctAnswer);
+    });
+    await page.locator(`[data-answer="${wrong}"]`).click();
     assert.equal(await page.locator('.quiz-feedback').getAttribute('data-correct'), 'false');
     assert.equal(await page.locator('.quiz-option.is-correct').count(), 1);
     assert.equal(await page.locator('.quiz-option.is-wrong').count(), 1);
     assert.ok((await page.locator('.quiz-feedback').innerText()).includes('正确答案'));
     await shot('quiz-correction-zh');
     await page.locator('[data-quiz-nav="next"]').click();
-    await page.locator('[data-answer="A"]').focus();
+    const right=await page.evaluate(async()=>{
+      const {PROVINCE_QUIZ}=await import('./data/province-quiz.js');
+      return PROVINCE_QUIZ.find(q=>q.id===document.getElementById('quiz-content').dataset.questionId).correctAnswer;
+    });
+    await page.locator(`[data-answer="${right}"]`).focus();
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('.quiz-feedback').getAttribute('data-correct'), 'true');
     assert.equal(await page.locator('.quiz-option:disabled').count(), 4);

@@ -1,156 +1,94 @@
-# Story / Culture and Cuisine media
+# Chỉnh sửa tư liệu cho MC
 
-Edit **[public/data/province-media.json](public/data/province-media.json)**. Its 34 province records feed the existing [province-stories.js](province-stories.js) content model. Keep the top-level province keys and `provinceId` values unchanged: they connect each record to the existing content and map. No story text is duplicated. Each record has:
+Chỉnh nội dung trong [public/data/province-media.json](public/data/province-media.json). Giữ nguyên các khóa tỉnh và `provinceId`; dữ liệu khớp với 34 tỉnh/thành của bản đồ.
 
-| Field | Renders in |
-|---|---|
-| `cultureImage` | Story cover at the top + Story card thumbnail |
-| `cultureVideo` | Story video after the existing significance text |
-| `cuisineImage` | Cuisine cover at the top + Cuisine card thumbnail |
-| `cuisineVideo` | Cuisine video after the existing preparation text |
-| `cultureMedia` / `cuisineMedia` | Optional additional media next to an existing text section |
+App giữ đúng **hai tab Văn hóa và Ẩm thực**:
 
-The bundled [media-preview.png](public/images/media-preview.png) is an abstract layout swatch, **not verified cultural or food photography**. Preview captions show `slotLabel` and the exact configuration path. The image's `temporary` flag alone controls those captions. Media configuration never changes an entry's text, references or verification status.
+- **Ẩm thực:** từng ảnh món ăn đi cùng tên món và lời dẫn riêng, lấy từ `cuisineItems`. Ảnh đầu tiên làm thumbnail cho thẻ Ẩm thực.
+- **Văn hóa có video:** lời dẫn ngắn đặt trước khung phát. Nếu có nhiều video, dùng bộ chọn để đổi video; mỗi lần chỉ có một khung phát.
+- **Văn hóa chưa có video:** hiển thị `cultureImages`, gồm ảnh cảnh sắc/văn hóa với lời dẫn riêng. Không thêm tab thứ ba. Ảnh văn hóa của các tỉnh đã có video vẫn được lưu để dùng về sau, nhưng không hiện thành bộ ảnh trong tab này.
 
-## Replace an image and remove its preview label
+## Tư liệu đã nhập
 
-1. Copy your actual photo into [public/images/](public/images/), for example `dak-lak-bun-do.webp`.
-2. In `dak-lak.cuisineImage`, edit these fields (merge into the existing object):
+Ngày 14/12/2026, đã tải 227 ảnh gốc từ thư mục Drive do nhóm cung cấp vào [public/images/provinces/](public/images/provinces/): 101 ảnh ẩm thực và 126 ảnh văn hóa/cảnh sắc. Mỗi ảnh được gắn đúng tỉnh theo thư mục gốc, có tên và lời dẫn Việt–Trung. Không gán tác giả hoặc giấy phép khi tư liệu không cung cấp thông tin này; `image.source` trỏ về ảnh gốc trên Drive. Giao diện giới thiệu không hiển thị nhãn tư liệu hoặc liên kết nguồn; metadata nguồn vẫn được giữ để biên tập.
 
-```json
-{
-  "url": "./public/images/dak-lak-bun-do.webp",
-  "alt": {
-    "vi": "Mô tả chính xác những gì xuất hiện trong ảnh của bạn",
-    "zh": "准确描述您照片中的实际内容"
-  },
-  "temporary": false
-}
-```
+39 liên kết YouTube được lấy từ cả văn bản, hyperlink và thẻ liên kết của ba Docs Ngọc Anh, Thảo Linh, Tuấn Anh. Các tỉnh Điện Biên, Lai Châu, Lạng Sơn, Cà Mau chưa có link trong Docs nên dùng bộ ảnh Văn hóa. Thư mục Hải Phòng chưa có ảnh; tab Ẩm thực hiển thị trạng thái trống. Huế chỉ có ảnh món ăn. Thumbnail Văn hóa Hải Phòng và Huế dùng ảnh poster từ chính video đang cấu hình, lưu local trong [public/images/video-thumbnails/](public/images/video-thumbnails/). Hai ảnh poster này bổ sung cho 227 ảnh gốc Drive.
 
-Describe the actual image in both languages. The URL is relative to the site root document, as shown above. Prefer WebP, PNG or JPEG, with enough resolution for the cover (roughly 960 px wide). Images crop to 8:5 with `object-fit: cover`; videos use 16:9.
+Nguồn từng tỉnh, toàn bộ liên kết video gốc, tiêu đề YouTube và kết quả kiểm tra phát local được ghi trong [data/media-import-report.json](data/media-import-report.json). Các kết quả kiểm tra là tại thời điểm chạy, không bảo đảm video của bên thứ ba luôn khả dụng.
 
-3. Add **actual** photographer/owner credit to `attribution`, actual permission or license text to `license`, and the original source's HTTP(S) URL to `source`. Leave unknown fields empty; do not copy invented/example credits. These fields appear below real panel images. `verified` remains a separate editorial record and does not control rendering; only change it after checking the media.
-4. Set `temporary: false` when replacing the swatch. This removes the development slot label, field path and preview notice from both the cover and its thumbnail. The `slotLabel` can stay in configuration for future editing. Do not label the bundled swatch as real photography.
-
-## Fill a YouTube slot
-
-In `dak-lak.cuisineVideo`, set `url`, and preferably a descriptive bilingual `title`:
+## Ảnh món ăn hoặc ảnh văn hóa
 
 ```json
 {
-  "url": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
-  "title": { "vi": "Tiêu đề video của bạn", "zh": "您的视频标题" }
-}
-```
-
-That URL illustrates accepted syntax only; it is not a cultural recommendation and is not saved in the inventory. Replace it with your own relevant video. `https://youtu.be/M7lc1UVf-VE` and `https://www.youtube.com/embed/M7lc1UVf-VE` also work. Use a full URL with an 11-character video ID. Arbitrary hosts, malformed IDs and unsafe schemes are rejected. The player URL is constructed from the validated ID on `www.youtube-nocookie.com`, with incoming playback parameters discarded and autoplay disabled.
-
-Leave `url: ""` to show the labelled play-icon placeholder. A configured video still waits for the visitor to select **Open video player** before creating an iframe or contacting YouTube. The visitor then starts playback using YouTube's controls. Fullscreen is supported. Invalid URLs show a message without creating a player. For network/embed failures there is a timeout fallback, source link and manual unavailable-player button; a cross-origin YouTube error page cannot always be detected automatically. Closing the panel, changing language or switching entries removes the iframe.
-
-## Add another image or video
-
-Append objects to that province's `cultureMedia` or `cuisineMedia` array. Give each a unique `slotLabel`. `type` selects `image` or `video`; `section` selects an existing text anchor. No extra editorial section is created.
-
-```json
-[
-  {
-    "type": "image",
-    "section": "intro",
-    "url": "./public/images/media-preview.png",
-    "alt": { "vi": "Ảnh xem trước tạm thời", "zh": "临时预览图片" },
-    "temporary": true,
-    "slotLabel": "Bắc Ninh / Story / Gallery 01",
-    "attribution": "",
-    "source": "",
-    "license": "",
-    "verified": false
+  "image": {
+    "url": "./public/images/provinces/ha-noi/pho.jpg",
+    "alt": { "vi": "Phở Hà Nội", "zh": "河内河粉" },
+    "source": "https://drive.google.com/file/d/FILE_ID/view"
   },
-  {
-    "type": "video",
-    "section": "significance",
-    "url": "",
-    "title": "",
-    "slotLabel": "Bắc Ninh / Story / Video 02",
-    "source": "",
-    "verified": false
+  "title": { "vi": "Phở Hà Nội", "zh": "河内河粉" },
+  "description": {
+    "vi": "Lời dẫn ngắn để MC giới thiệu ảnh này.",
+    "zh": "供主持人介绍这张图片的简短文字。"
   }
-]
+}
 ```
 
-Story anchors: `intro`, `significance`. Cuisine anchors: `story`, `ingredients`, `preparation`, `localConnection`. Use those Cuisine names when adding to `cuisineMedia`. Media renders immediately after the selected text, before the next section. Multiple objects at the same anchor keep array order. Unknown anchors/types are ignored. Arrays are initially empty because no gallery structure existed. Remove an additional object to remove that slot; keep the cover and optional video objects for the standard layout.
+Đặt đối tượng này vào `cuisineItems` nếu là món ăn, hoặc `cultureImages` nếu là cảnh sắc/văn hóa. Thêm, xóa, đổi thứ tự các phần tử để thay đổi bộ ảnh; không có giới hạn số ảnh mỗi tỉnh. Dùng mảng rỗng khi chưa có tư liệu. Những phần tử có `image.url` trống được bỏ qua.
 
-## Slot inventory
+Mỗi ảnh có lời dẫn riêng, ưu tiên một đến hai câu rõ ràng, phù hợp đọc thành tiếng. Tiêu đề là tùy chọn trong renderer. Có thể dùng `\n\n` để chia đoạn. Văn bản được hiển thị an toàn dưới dạng chữ, không diễn giải HTML. Luôn cung cấp `vi` và `zh`; thiếu bản Trung sẽ dùng bản Việt.
 
-All locations below are keys in **[public/data/province-media.json](public/data/province-media.json)**. Each row identifies one existing entry and its two slots. The card thumbnail reuses that entry's Cover; it is not a separate slot. Additional-media arrays start empty. Keep this table in sync if adding or renaming slots.
+Hàng ảnh và chữ so le trên desktop; mobile luôn đặt ảnh trước lời dẫn. Ảnh giữ đúng tỷ lệ, không cắt nội dung. Nhấp ảnh để phóng to; Escape đóng ảnh và trả về panel đang xem. Nếu ảnh lỗi, lời dẫn và các hàng còn lại vẫn hiển thị.
 
-| Province | Entry | Cover label → configuration key | Video label → configuration key |
-|---|---|---|---|
-| Hà Nội | Story: Múa rối nước | Hà Nội / Story / Cover → `ha-noi.cultureImage` | Hà Nội / Story / Video 01 → `ha-noi.cultureVideo` |
-| Hà Nội | Cuisine: Phở Hà Nội | Hà Nội / Cuisine / Cover → `ha-noi.cuisineImage` | Hà Nội / Cuisine / Video 01 → `ha-noi.cuisineVideo` |
-| Cao Bằng | Story: Hát Then và đàn tính | Cao Bằng / Story / Cover → `cao-bang.cultureImage` | Cao Bằng / Story / Video 01 → `cao-bang.cultureVideo` |
-| Cao Bằng | Cuisine: Bánh cuốn Cao Bằng | Cao Bằng / Cuisine / Cover → `cao-bang.cuisineImage` | Cao Bằng / Cuisine / Video 01 → `cao-bang.cuisineVideo` |
-| Tuyên Quang | Story: Văn hóa hoa tam giác mạch Hà Giang | Tuyên Quang / Story / Cover → `tuyen-quang.cultureImage` | Tuyên Quang / Story / Video 01 → `tuyen-quang.cultureVideo` |
-| Tuyên Quang | Cuisine: Thắng cố | Tuyên Quang / Cuisine / Cover → `tuyen-quang.cuisineImage` | Tuyên Quang / Cuisine / Video 01 → `tuyen-quang.cuisineVideo` |
-| Điện Biên | Story: Múa Xòe Thái | Điện Biên / Story / Cover → `dien-bien.cultureImage` | Điện Biên / Story / Video 01 → `dien-bien.cultureVideo` |
-| Điện Biên | Cuisine: Pa pỉnh tộp | Điện Biên / Cuisine / Cover → `dien-bien.cuisineImage` | Điện Biên / Cuisine / Video 01 → `dien-bien.cuisineVideo` |
-| Lai Châu | Story: Nghề dệt thổ cẩm truyền thống của người Thái | Lai Châu / Story / Cover → `lai-chau.cultureImage` | Lai Châu / Story / Video 01 → `lai-chau.cultureVideo` |
-| Lai Châu | Cuisine: Cơm lam | Lai Châu / Cuisine / Cover → `lai-chau.cuisineImage` | Lai Châu / Cuisine / Video 01 → `lai-chau.cuisineVideo` |
-| Sơn La | Story: Múa Xòe của dân tộc Thái | Sơn La / Story / Cover → `son-la.cultureImage` | Sơn La / Story / Video 01 → `son-la.cultureVideo` |
-| Sơn La | Cuisine: Pa pỉnh tộp | Sơn La / Cuisine / Cover → `son-la.cuisineImage` | Sơn La / Cuisine / Video 01 → `son-la.cuisineVideo` |
-| Lào Cai | Story: Chợ phiên Sa Pa và trang phục truyền thống | Lào Cai / Story / Cover → `lao-cai.cultureImage` | Lào Cai / Story / Video 01 → `lao-cai.cultureVideo` |
-| Lào Cai | Cuisine: Xôi ngũ sắc | Lào Cai / Cuisine / Cover → `lao-cai.cuisineImage` | Lào Cai / Cuisine / Video 01 → `lao-cai.cuisineVideo` |
-| Thái Nguyên | Story: Văn hóa trà Thái Nguyên | Thái Nguyên / Story / Cover → `thai-nguyen.cultureImage` | Thái Nguyên / Story / Video 01 → `thai-nguyen.cultureVideo` |
-| Thái Nguyên | Cuisine: Trà Thái Nguyên | Thái Nguyên / Cuisine / Cover → `thai-nguyen.cuisineImage` | Thái Nguyên / Cuisine / Video 01 → `thai-nguyen.cuisineVideo` |
-| Lạng Sơn | Story: Hát Then và đàn tính | Lạng Sơn / Story / Cover → `lang-son.cultureImage` | Lạng Sơn / Story / Video 01 → `lang-son.cultureVideo` |
-| Lạng Sơn | Cuisine: Vịt quay Lạng Sơn | Lạng Sơn / Cuisine / Cover → `lang-son.cuisineImage` | Lạng Sơn / Cuisine / Video 01 → `lang-son.cuisineVideo` |
-| Quảng Ninh | Story: Di sản Phật giáo Yên Tử | Quảng Ninh / Story / Cover → `quang-ninh.cultureImage` | Quảng Ninh / Story / Video 01 → `quang-ninh.cultureVideo` |
-| Quảng Ninh | Cuisine: Chả mực Hạ Long | Quảng Ninh / Cuisine / Cover → `quang-ninh.cuisineImage` | Quảng Ninh / Cuisine / Video 01 → `quang-ninh.cuisineVideo` |
-| Bắc Ninh | Story: Dân ca Quan họ | Bắc Ninh / Story / Cover → `bac-ninh.cultureImage` | Bắc Ninh / Story / Video 01 → `bac-ninh.cultureVideo` |
-| Bắc Ninh | Cuisine: Bánh phu thê | Bắc Ninh / Cuisine / Cover → `bac-ninh.cuisineImage` | Bắc Ninh / Cuisine / Video 01 → `bac-ninh.cuisineVideo` |
-| Phú Thọ | Story: Tín ngưỡng thờ cúng Hùng Vương và nghi lễ tổ tiên | Phú Thọ / Story / Cover → `phu-tho.cultureImage` | Phú Thọ / Story / Video 01 → `phu-tho.cultureVideo` |
-| Phú Thọ | Cuisine: Bánh tai | Phú Thọ / Cuisine / Cover → `phu-tho.cuisineImage` | Phú Thọ / Cuisine / Video 01 → `phu-tho.cuisineVideo` |
-| Hải Phòng | Story: Văn hóa đánh bắt cá và ven biển Cát Bà | Hải Phòng / Story / Cover → `hai-phong.cultureImage` | Hải Phòng / Story / Video 01 → `hai-phong.cultureVideo` |
-| Hải Phòng | Cuisine: Bánh đa cua | Hải Phòng / Cuisine / Cover → `hai-phong.cuisineImage` | Hải Phòng / Cuisine / Video 01 → `hai-phong.cuisineVideo` |
-| Hưng Yên | Story: Nghệ thuật Chèo truyền thống | Hưng Yên / Story / Cover → `hung-yen.cultureImage` | Hưng Yên / Story / Video 01 → `hung-yen.cultureVideo` |
-| Hưng Yên | Cuisine: Bánh cáy | Hưng Yên / Cuisine / Cover → `hung-yen.cuisineImage` | Hưng Yên / Cuisine / Video 01 → `hung-yen.cuisineVideo` |
-| Ninh Bình | Story: Di sản Tràng An và văn hóa sông nước | Ninh Bình / Story / Cover → `ninh-binh.cultureImage` | Ninh Bình / Story / Video 01 → `ninh-binh.cultureVideo` |
-| Ninh Bình | Cuisine: Thịt dê Ninh Bình | Ninh Bình / Cuisine / Cover → `ninh-binh.cuisineImage` | Ninh Bình / Cuisine / Video 01 → `ninh-binh.cuisineVideo` |
-| Thanh Hóa | Story: Di sản lịch sử Lam Kinh | Thanh Hóa / Story / Cover → `thanh-hoa.cultureImage` | Thanh Hóa / Story / Video 01 → `thanh-hoa.cultureVideo` |
-| Thanh Hóa | Cuisine: Nem chua Thanh Hóa | Thanh Hóa / Cuisine / Cover → `thanh-hoa.cuisineImage` | Thanh Hóa / Cuisine / Video 01 → `thanh-hoa.cuisineVideo` |
-| Nghệ An | Story: Dân ca Ví, Giặm | Nghệ An / Story / Cover → `nghe-an.cultureImage` | Nghệ An / Story / Video 01 → `nghe-an.cultureVideo` |
-| Nghệ An | Cuisine: Súp lươn Nghệ An | Nghệ An / Cuisine / Cover → `nghe-an.cuisineImage` | Nghệ An / Cuisine / Video 01 → `nghe-an.cuisineVideo` |
-| Hà Tĩnh | Story: Dân ca Ví, Giặm | Hà Tĩnh / Story / Cover → `ha-tinh.cultureImage` | Hà Tĩnh / Story / Video 01 → `ha-tinh.cultureVideo` |
-| Hà Tĩnh | Cuisine: Kẹo cu đơ | Hà Tĩnh / Cuisine / Cover → `ha-tinh.cuisineImage` | Hà Tĩnh / Cuisine / Video 01 → `ha-tinh.cuisineVideo` |
-| Quảng Trị | Story: Di sản hang động Phong Nha–Kẻ Bàng | Quảng Trị / Story / Cover → `quang-tri.cultureImage` | Quảng Trị / Story / Video 01 → `quang-tri.cultureVideo` |
-| Quảng Trị | Cuisine: Cháo bột Quảng Bình | Quảng Trị / Cuisine / Cover → `quang-tri.cuisineImage` | Quảng Trị / Cuisine / Video 01 → `quang-tri.cuisineVideo` |
-| Huế | Story: Nhã nhạc cung đình Huế | Huế / Story / Cover → `hue.cultureImage` | Huế / Story / Video 01 → `hue.cultureVideo` |
-| Huế | Cuisine: Bún bò Huế | Huế / Cuisine / Cover → `hue.cuisineImage` | Huế / Cuisine / Video 01 → `hue.cuisineVideo` |
-| Đà Nẵng | Story: Nghề làm đèn lồng và lễ hội đèn lồng Hội An | Đà Nẵng / Story / Cover → `da-nang.cultureImage` | Đà Nẵng / Story / Video 01 → `da-nang.cultureVideo` |
-| Đà Nẵng | Cuisine: Mì Quảng | Đà Nẵng / Cuisine / Cover → `da-nang.cuisineImage` | Đà Nẵng / Cuisine / Video 01 → `da-nang.cuisineVideo` |
-| Quảng Ngãi | Story: Không gian văn hóa cồng chiêng Tây Nguyên | Quảng Ngãi / Story / Cover → `quang-ngai.cultureImage` | Quảng Ngãi / Story / Video 01 → `quang-ngai.cultureVideo` |
-| Quảng Ngãi | Cuisine: Bún don | Quảng Ngãi / Cuisine / Cover → `quang-ngai.cuisineImage` | Quảng Ngãi / Cuisine / Video 01 → `quang-ngai.cuisineVideo` |
-| Gia Lai | Story: Không gian văn hóa cồng chiêng Tây Nguyên | Gia Lai / Story / Cover → `gia-lai.cultureImage` | Gia Lai / Story / Video 01 → `gia-lai.cultureVideo` |
-| Gia Lai | Cuisine: Phở khô Gia Lai | Gia Lai / Cuisine / Cover → `gia-lai.cuisineImage` | Gia Lai / Cuisine / Video 01 → `gia-lai.cuisineVideo` |
-| Khánh Hòa | Story: Lễ hội và di sản Kate của người Chăm | Khánh Hòa / Story / Cover → `khanh-hoa.cultureImage` | Khánh Hòa / Story / Video 01 → `khanh-hoa.cultureVideo` |
-| Khánh Hòa | Cuisine: Bún chả cá Nha Trang | Khánh Hòa / Cuisine / Cover → `khanh-hoa.cuisineImage` | Khánh Hòa / Cuisine / Video 01 → `khanh-hoa.cuisineVideo` |
-| Lâm Đồng | Story: Không gian văn hóa cồng chiêng Tây Nguyên | Lâm Đồng / Story / Cover → `lam-dong.cultureImage` | Lâm Đồng / Story / Video 01 → `lam-dong.cultureVideo` |
-| Lâm Đồng | Cuisine: Bánh căn Đà Lạt | Lâm Đồng / Cuisine / Cover → `lam-dong.cuisineImage` | Lâm Đồng / Cuisine / Video 01 → `lam-dong.cuisineVideo` |
-| Đắk Lắk | Story: Văn hóa nhà dài Ê Đê và trình diễn cồng chiêng | Đắk Lắk / Story / Cover → `dak-lak.cultureImage` | Đắk Lắk / Story / Video 01 → `dak-lak.cultureVideo` |
-| Đắk Lắk | Cuisine: Bún đỏ Buôn Ma Thuột | Đắk Lắk / Cuisine / Cover → `dak-lak.cuisineImage` | Đắk Lắk / Cuisine / Video 01 → `dak-lak.cuisineVideo` |
-| Thành phố Hồ Chí Minh | Story: Cải lương Nam Bộ | Thành phố Hồ Chí Minh / Story / Cover → `ho-chi-minh-city.cultureImage` | Thành phố Hồ Chí Minh / Story / Video 01 → `ho-chi-minh-city.cultureVideo` |
-| Thành phố Hồ Chí Minh | Cuisine: Cơm tấm | Thành phố Hồ Chí Minh / Cuisine / Cover → `ho-chi-minh-city.cuisineImage` | Thành phố Hồ Chí Minh / Cuisine / Video 01 → `ho-chi-minh-city.cuisineVideo` |
-| Đồng Nai | Story: Văn hóa miệt vườn Nam Bộ | Đồng Nai / Story / Cover → `dong-nai.cultureImage` | Đồng Nai / Story / Video 01 → `dong-nai.cultureVideo` |
-| Đồng Nai | Cuisine: Gỏi cá Biên Hòa | Đồng Nai / Cuisine / Cover → `dong-nai.cuisineImage` | Đồng Nai / Cuisine / Video 01 → `dong-nai.cuisineVideo` |
-| Tây Ninh | Story: Nghi lễ và kiến trúc tôn giáo Cao Đài | Tây Ninh / Story / Cover → `tay-ninh.cultureImage` | Tây Ninh / Story / Video 01 → `tay-ninh.cultureVideo` |
-| Tây Ninh | Cuisine: Bánh tráng phơi sương | Tây Ninh / Cuisine / Cover → `tay-ninh.cuisineImage` | Tây Ninh / Cuisine / Video 01 → `tay-ninh.cuisineVideo` |
-| Cần Thơ | Story: Chợ nổi Cái Răng | Cần Thơ / Story / Cover → `can-tho.cultureImage` | Cần Thơ / Story / Video 01 → `can-tho.cultureVideo` |
-| Cần Thơ | Cuisine: Bánh cống Sóc Trăng | Cần Thơ / Cuisine / Cover → `can-tho.cuisineImage` | Cần Thơ / Cuisine / Video 01 → `can-tho.cuisineVideo` |
-| Vĩnh Long | Story: Lễ hội Ok Om Bok của người Khmer | Vĩnh Long / Story / Cover → `vinh-long.cultureImage` | Vĩnh Long / Story / Video 01 → `vinh-long.cultureVideo` |
-| Vĩnh Long | Cuisine: Kẹo dừa Bến Tre | Vĩnh Long / Cuisine / Cover → `vinh-long.cuisineImage` | Vĩnh Long / Cuisine / Video 01 → `vinh-long.cuisineVideo` |
-| Đồng Tháp | Story: Làng hoa Sa Đéc | Đồng Tháp / Story / Cover → `dong-thap.cultureImage` | Đồng Tháp / Story / Video 01 → `dong-thap.cultureVideo` |
-| Đồng Tháp | Cuisine: Hủ tiếu Mỹ Tho | Đồng Tháp / Cuisine / Cover → `dong-thap.cuisineImage` | Đồng Tháp / Cuisine / Video 01 → `dong-thap.cuisineVideo` |
-| Cà Mau | Story: Nghệ thuật Đờn ca tài tử Nam Bộ | Cà Mau / Story / Cover → `ca-mau.cultureImage` | Cà Mau / Story / Video 01 → `ca-mau.cultureVideo` |
-| Cà Mau | Cuisine: Cua muối Rạch Gốc | Cà Mau / Cuisine / Cover → `ca-mau.cuisineImage` | Cà Mau / Cuisine / Video 01 → `ca-mau.cuisineVideo` |
-| An Giang | Story: Lễ hội đua bò Bảy Núi | An Giang / Story / Cover → `an-giang.cultureImage` | An Giang / Story / Video 01 → `an-giang.cultureVideo` |
-| An Giang | Cuisine: Bún cá Châu Đốc | An Giang / Cuisine / Cover → `an-giang.cuisineImage` | An Giang / Cuisine / Video 01 → `an-giang.cuisineVideo` |
+Đường dẫn tương đối tính từ trang HTML gốc. JPEG, PNG, WebP, AVIF được phục vụ trực tiếp. Có thể thêm `image.attribution` và `image.license` khi biết chính xác; chúng hiển thị dưới ảnh. `cultureImage` chỉ điều khiển thumbnail của thẻ Văn hóa, độc lập với khung video và bộ ảnh. Để URL trống khi không có ảnh phù hợp.
+
+## Video Văn hóa
+
+```json
+{
+  "cultureVideo": {
+    "url": "https://www.youtube.com/watch?v=VIDEO_ID",
+    "title": { "vi": "Tên video", "zh": "视频标题" },
+    "description": { "vi": "Lời dẫn trước khi xem.", "zh": "播放前的简短介绍。" },
+    "source": "https://www.youtube.com/watch?v=VIDEO_ID",
+    "documentSource": "https://docs.google.com/document/d/DOCUMENT_ID/edit",
+    "alternatives": [
+      {
+        "url": "https://youtu.be/ANOTHER_ID",
+        "title": { "vi": "Video thứ hai", "zh": "第二个视频" },
+        "description": { "vi": "Lời dẫn riêng của video thứ hai.", "zh": "第二个视频的介绍。" }
+      }
+    ]
+  }
+}
+```
+
+Thay ID mẫu bằng ID video thật có 11 ký tự. Hỗ trợ `watch`, `youtu.be`, `embed` và `shorts`. Có thể giữ mốc bắt đầu từ tài liệu, ví dụ `&t=189s`; app chỉ chuyển mốc thời gian hợp lệ vào trình phát, bỏ các tham số playlist, radio và autoplay từ link gốc. Riêng video Hà Tĩnh hiện mở từ đầu vì mốc nhúng 3:09 gây màn hình đen trong các lượt kiểm tra local; mốc gợi ý vẫn có trong lời dẫn và link nguồn. Video phụ cũng cần tiêu đề và lời dẫn riêng. Đặt `cultureVideo.url` rỗng, không có video phụ, để dùng ảnh thay thế.
+
+YouTube chỉ được kết nối sau khi nhấn **Mở trình phát video**; video không tự phát. Trình phát dùng `youtube-nocookie.com`, truyền origin/referrer của trang, cho phép toàn màn hình và phát trong trang trên mobile. SDK YouTube được tải khi kích hoạt để nhận sự kiện sẵn sàng, phát/dừng và lỗi nhúng. Khi video bị chặn hoặc không tải được, app hiện liên kết **Mở trên YouTube** để xem trực tiếp. Đổi video, đổi ngôn ngữ, chuyển tab hay đóng panel đều hủy player cũ để âm thanh không tiếp tục chạy.
+
+## Chạy và kiểm tra
+
+```bash
+node serve.mjs
+node tests/story-media.mjs
+```
+
+Mặc định mở http://localhost:4173. Có thể dùng `PORT=4174 node serve.mjs` khi một phiên khác đã dùng cổng mặc định.
+
+Với Playwright/Chromium đã cài:
+
+```bash
+node tests/story-media-browser.mjs
+node tests/province-media-browser.mjs
+LIVE_VIDEO=1 node tests/province-media-browser.mjs
+```
+
+`PLAYWRIGHT_MODULE`, `CHROME_BIN`, `BASE_URL`, `MEDIA_SCREENSHOTS` cho phép dùng trình duyệt/server có sẵn. Dùng `MEDIA_PROVINCES=ha-tinh MEDIA_VIEWPORT=desktop` để chỉ kiểm tra một tỉnh khi cần thử lại video. Test thông thường kiểm tra 34 tỉnh, hai ngôn ngữ, đúng hai tab, toàn bộ 227 ảnh, bố cục desktop/mobile, phóng ảnh và vòng đời player. `LIVE_VIDEO=1` kiểm tra thật cả 39 video qua giao diện app, chờ trạng thái phát và thời gian video tăng; cần mạng và có thể mất vài phút. Kết quả mặc định ghi ra `/tmp/vietnam-app-playback.json`; dùng `VIDEO_RESULTS` để đổi nơi lưu.
+
+## Câu hỏi ABCD
+
+[data/province-quiz.js](data/province-quiz.js) chứa 39 câu hỏi Việt–Trung cho đủ 34 tỉnh/thành, chuyển từ ba Docs nhóm cung cấp. Câu Sơn La dạng hỏi sở thích được thay bằng câu dễ về bê chao Mộc Châu. Mỗi câu có `id` riêng, bốn lựa chọn A/B/C/D và `correctAnswer`; `source` lưu tên Docs, câu gốc và ghi chú biên tập. Không dùng chung ID giữa hai câu của cùng tỉnh.
+
+Chạy `node tests/province-quiz.mjs` để kiểm tra dữ liệu; `node tests/province-quiz-browser.mjs` kiểm tra đáp án, tiến trình, hai ngôn ngữ và phím S trên desktop/mobile.
+
+Kết quả rà soát ngôn ngữ âm thanh nằm trong [VIDEO-AUDIO-AUDIT.md](VIDEO-AUDIO-AUDIT.md); báo cáo chỉ thống kê, không thay cấu hình video.

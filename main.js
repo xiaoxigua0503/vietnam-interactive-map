@@ -8,7 +8,7 @@ import { createFilm } from './film1975.js';
 import { PROVINCE_QUIZ } from './data/province-quiz.js';
 import { createFinale, prepareFinale, FINALE_MUSIC_URL } from './finale.js';
 import { openModal, setupModal } from './modal-ui.js';
-import { renderImageSlot, renderEntryMedia } from './story-media.js';
+import { renderImageSlot, renderCulture, renderCuisineItems } from './story-media.js';
 import { createExplorationSky, createGlobeAtmosphere } from './exploration-sky.js';
 
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -410,12 +410,14 @@ const pageText = {
     wheelTitle: '选择一处目的地',
     wheelKicker: '你的越南之旅',
     wheelHelp: '选择省份 · 用 ← → 切换 · 或让转盘带你出发。',
-    journeyProgress: '已由转盘发现的省市', continueJourney: '继续探索',
+    journeyProgress: '已由转盘发现的省市',
     journeyComplete: '已探索全部 34 个省市！', resetJourney: '重置转盘', confirmReset: '重置转盘并清除已探索的 34 省市进度？',
     finaleLabel: '铜鼓终章', finaleLaunch: '打开东山铜鼓终章',
+    cuisineEmpty: '活动资料中暂无美食图片。', viewImage: '查看完整图片', closeImage: '关闭图片', imageTitle: '美食图片',
+    imageEmpty: '活动资料中暂无图片。', chooseVideo: '选择介绍视频', cultureImagesEmpty: '活动资料中暂无文化图片。', cultureImagesTitle: '文化图片',
     storyTab: '文化', cuisineTab: '美食', storyNavigation: '省市内容', explorationActions: '探索',
     quizLabel: '小测验', quizTitle: '你有多了解越南？', quizKicker: 'CHẠM VIỆT · 地理小测验', quizClose: '关闭测验',
-    quizUnlocked: '省市问题已解锁', quizEmptyTitle: '下一站，等你发现', quizEmptyCopy: '转动转盘，解锁目的地的问题，再回来试一试。', quizStart: '转动转盘，解锁问题',
+    quizUnlocked: '省市已解锁', quizQuestions: '道题', quizEmptyTitle: '下一站，等你发现', quizEmptyCopy: '转动转盘，解锁目的地的问题，再回来试一试。', quizStart: '转动转盘，解锁问题',
     quizCorrect: '答对了！', quizCorrection: '正确答案', quizPrevious: '← 上一题', quizNext: '下一题 →',
     spin: '随机选择', spinShort: '出发',
     back: '返回地球',
@@ -427,7 +429,7 @@ const pageText = {
     importance: '文化传承与地方意义', sourceReview: '编辑内容待来源核验', partialReview: '已找到参考来源；故事和媒体仍待核验',
     culturePending: '此文化主题来自初始编辑清单。来源核验及故事撰写尚在进行中。',
     significancePending: '完成来源核验后，我们会在这里介绍它与地方文化传承的联系。',
-    mediaLoading: '正在加载媒体…', imageFailed: '图片暂时无法加载。您仍可查看下方内容和来源。', videoFailed: '视频暂时无法播放，请打开来源查看。', mediaSource: '查看媒体来源', videoUnavailable: '视频无法播放？',
+    mediaLoading: '正在加载媒体…', imageFailed: '图片暂时无法加载。您仍可查看下方内容和来源。', videoFailed: '视频暂时无法播放，请打开来源查看。', openYouTube: '在 YouTube 中打开', videoUnavailable: '视频无法播放？',
     temporaryPreview: '临时预览 · 非已核验的文化或美食摄影',
     emptyVideo: '视频位置已预留 · 尚未设置 YouTube 链接', invalidVideo: 'YouTube 链接无效 · 请检查媒体配置', activateVideo: '打开视频播放器', videoTitle: 'YouTube 视频',
     videoPending: '此条目目前还没有通过编号、时长、相关性和嵌入检查的视频，正在等待核验。',
@@ -450,12 +452,14 @@ const pageText = {
     wheelTitle: 'Chọn một điểm chạm',
     wheelKicker: 'HÀNH TRÌNH CỦA BẠN',
     wheelHelp: 'Chọn tên tỉnh · dùng phím ← → · hoặc để vòng quay dẫn lối.',
-    journeyProgress: 'Tỉnh thành đã khám phá qua vòng quay', continueJourney: 'Quay tiếp',
+    journeyProgress: 'Tỉnh thành đã khám phá qua vòng quay',
     journeyComplete: 'Đã khám phá đủ 34 tỉnh thành!', resetJourney: 'Reset vòng quay', confirmReset: 'Đặt lại vòng quay và xóa tiến trình 34 tỉnh thành đã khám phá?',
     finaleLabel: 'Trống đồng', finaleLaunch: 'Mở trống đồng Đông Sơn',
+    cuisineEmpty: 'Chưa có ảnh ẩm thực trong tư liệu chương trình.', viewImage: 'Xem ảnh đầy đủ', closeImage: 'Đóng ảnh', imageTitle: 'Hình ảnh ẩm thực',
+    imageEmpty: 'Chưa có ảnh trong tư liệu chương trình.', chooseVideo: 'Chọn video giới thiệu', cultureImagesEmpty: 'Chưa có ảnh văn hóa trong tư liệu chương trình.', cultureImagesTitle: 'Hình ảnh văn hóa',
     storyTab: 'Văn hóa', cuisineTab: 'Ẩm thực', storyNavigation: 'Nội dung tỉnh', explorationActions: 'Khám phá',
     quizLabel: 'Thử tài', quizTitle: 'Bạn hiểu Việt Nam đến đâu?', quizKicker: 'CHẠM VIỆT · THỬ TÀI ĐỊA LÝ', quizClose: 'Đóng thử tài',
-    quizUnlocked: 'tỉnh đã mở khóa câu hỏi', quizEmptyTitle: 'Một điểm chạm, một điều mới', quizEmptyCopy: 'Để vòng quay dẫn bạn đến một tỉnh thành, rồi trở lại đây thử tài nhé.', quizStart: 'Quay để mở câu hỏi',
+    quizUnlocked: 'tỉnh đã mở khóa', quizQuestions: 'câu hỏi', quizEmptyTitle: 'Một điểm chạm, một điều mới', quizEmptyCopy: 'Để vòng quay dẫn bạn đến một tỉnh thành, rồi trở lại đây thử tài nhé.', quizStart: 'Quay để mở câu hỏi',
     quizCorrect: 'Chính xác!', quizCorrection: 'Đáp án đúng', quizPrevious: '← Trước', quizNext: 'Tiếp →',
     spin: 'Quay chọn ngẫu nhiên', spinShort: 'Quay',
     back: 'Về quả địa cầu',
@@ -467,7 +471,7 @@ const pageText = {
     importance: 'Di sản và ý nghĩa với địa phương', sourceReview: 'Nội dung chờ xác minh nguồn', partialReview: 'Đã tìm thấy nguồn tham khảo; nội dung và tư liệu vẫn cần kiểm chứng',
     culturePending: 'Chủ đề này thuộc danh sách biên tập ban đầu. Phần xác minh nguồn và biên soạn câu chuyện đang được thực hiện.',
     significancePending: 'Mối liên hệ với di sản địa phương sẽ được bổ sung sau khi hoàn tất xác minh nguồn.',
-    mediaLoading: 'Đang tải nội dung…', imageFailed: 'Không tải được ảnh. Bạn vẫn có thể xem nội dung và nguồn bên dưới.', videoFailed: 'Không thể phát video lúc này. Vui lòng mở nguồn để xem.', mediaSource: 'Xem nguồn nội dung', videoUnavailable: 'Không xem được video?',
+    mediaLoading: 'Đang tải nội dung…', imageFailed: 'Không tải được ảnh. Bạn vẫn có thể xem nội dung và nguồn bên dưới.', videoFailed: 'Không thể phát video lúc này. Vui lòng mở nguồn để xem.', openYouTube: 'Mở trên YouTube', videoUnavailable: 'Không xem được video?',
     temporaryPreview: 'Xem trước tạm thời · Chưa phải ảnh văn hóa / ẩm thực đã xác minh',
     emptyVideo: 'Vị trí video · Chưa có liên kết YouTube', invalidVideo: 'Liên kết YouTube không hợp lệ · Kiểm tra cấu hình', activateVideo: 'Mở trình phát video', videoTitle: 'Video YouTube',
     videoPending: 'Mục này chưa có video được kiểm tra ID, thời lượng, mức độ liên quan và khả năng nhúng; đang chờ xác minh.',
@@ -573,7 +577,6 @@ function updateWheelLabels() {
   progress.setAttribute('aria-label', pageText[language].journeyProgress);
   progress.setAttribute('aria-valuenow', String(count));
   progress.style.setProperty('--journey-progress', count / PROVINCE_SHAPES.length);
-  document.getElementById('roulette-launch').disabled = rouletteSequenceActive;
 }
 
 function saveVisitedProvinces() {
@@ -612,7 +615,7 @@ let effectsEnabled = true;
 let musicStartedByUser = false;
 const musicPauseReasons = new Set();
 // The MP3 is served from the project's public folder; URL handles its Vietnamese filename safely.
-const BACKGROUND_MUSIC_URL = new URL('./public/THÊU HOA DỆT GẤM.mp3', import.meta.url).href;
+const BACKGROUND_MUSIC_URL = new URL('./public/bgmusic.mp3', import.meta.url).href;
 const backgroundMusic = new Audio();
 backgroundMusic.loop = true;
 backgroundMusic.preload = 'auto';
@@ -783,7 +786,7 @@ function renderQuiz() {
   document.getElementById('quiz-kicker').textContent = text.quizKicker;
   document.getElementById('quiz-close').setAttribute('aria-label', text.quizClose);
   const unlocked = PROVINCE_QUIZ.filter((item) => unlockedProvinceIds.has(item.provinceId));
-  quizProgress.textContent = `${unlocked.length} / ${PROVINCE_QUIZ.length} ${text.quizUnlocked}`;
+  quizProgress.textContent = `${unlockedProvinceIds.size} / ${PROVINCE_SHAPES.length} ${text.quizUnlocked} · ${unlocked.length} ${text.quizQuestions}`;
   quizDialog.dataset.state = unlocked.length ? 'questions' : 'empty';
   if (!unlocked.length) {
     quizContent.innerHTML = `<div class="quiz-empty"><span class="quiz-empty-mark" aria-hidden="true">✧</span><h3>${text.quizEmptyTitle}</h3><p>${text.quizEmptyCopy}</p><button class="quiz-start" type="button">${text.quizStart}<span aria-hidden="true">↗</span></button></div>`;
@@ -793,19 +796,21 @@ function renderQuiz() {
   quizIndex = Math.min(quizIndex, unlocked.length - 1);
   const item = unlocked[quizIndex];
   const name = CULTURAL_CONTENT[item.provinceId]?.name[language] ?? item.provinceId;
-  const submitted = quizAnswers.has(item.provinceId);
-  const correctAnswer = quizAnswers.get(item.provinceId) === item.correctAnswer;
-  const newQuestion = quizContent.dataset.provinceId !== item.provinceId;
+  const questionId = item.id || item.provinceId;
+  const submitted = quizAnswers.has(questionId);
+  const correctAnswer = quizAnswers.get(questionId) === item.correctAnswer;
+  const newQuestion = quizContent.dataset.questionId !== questionId;
+  quizContent.dataset.questionId = questionId;
   quizContent.dataset.provinceId = item.provinceId;
   quizContent.classList.toggle('is-new-question', newQuestion);
   quizContent.innerHTML = `<article class="quiz-question"><p class="quiz-province">${escapeQuizText(name)}</p><h3>${escapeQuizText(quizText(item.question))}</h3><div class="quiz-options">${Object.entries(item.options).map(([letter, value]) => {
     const correct = submitted && letter === item.correctAnswer;
-    const wrong = submitted && quizAnswers.get(item.provinceId) === letter && !correct;
+    const wrong = submitted && quizAnswers.get(questionId) === letter && !correct;
     return `<button type="button" class="quiz-option${correct ? ' is-correct' : ''}${wrong ? ' is-wrong' : ''}" data-answer="${escapeQuizText(letter)}" ${submitted ? 'disabled' : ''}><b>${escapeQuizText(letter)}</b><span>${escapeQuizText(quizText(value))}</span>${correct || wrong ? `<i aria-hidden="true">${correct ? '✓' : '×'}</i>` : ''}</button>`;
   }).join('')}</div>${submitted ? `<p class="quiz-feedback" tabindex="-1" data-correct="${correctAnswer}"><span class="quiz-feedback-mark" aria-hidden="true">${correctAnswer ? '✓' : '↗'}</span>${correctAnswer ? text.quizCorrect : `${text.quizCorrection}: ${escapeQuizText(item.correctAnswer)} · ${escapeQuizText(quizText(item.options[item.correctAnswer]))}`}</p>` : ''}<nav class="quiz-nav">${quizIndex ? `<button type="button" data-quiz-nav="prev">${text.quizPrevious}</button>` : '<span></span>'}${quizIndex < unlocked.length - 1 ? `<button type="button" data-quiz-nav="next">${text.quizNext}</button>` : ''}</nav></article>`;
   quizContent.querySelectorAll('[data-answer]').forEach((button) => button.addEventListener('click', () => {
     const answer = button.dataset.answer;
-    quizAnswers.set(item.provinceId, answer);
+    quizAnswers.set(questionId, answer);
     void playSfx(answer === item.correctAnswer ? 'quizCorrect' : 'quizWrong');
     renderQuiz();
     // Keep the keyboard reading position after the answered buttons are disabled.
@@ -889,7 +894,7 @@ function showCard(p) {
   for (const [kind, id, label] of [['culture', 'explore-culture', copy.exploreCulture], ['cuisine', 'discover-cuisine', copy.cuisine]]) {
     const button = document.getElementById(id), item = PROVINCE_STORIES[p.name][kind];
     button.replaceChildren();
-    cardMedia.push(renderImageSlot(item.image, { host: button, field: `${item.mediaConfigPath}.${item.mediaPrefix}Image`, text: copy, language, compact: true }));
+    cardMedia.push(renderImageSlot(item.image, { host: button, field: `${item.mediaConfigPath}.${kind === 'cuisine' ? 'cuisineItems[0].image' : 'cultureImage'}`, text: copy, language, compact: true }));
     const title = document.createElement('span'); title.className = 'story-action-title'; title.textContent = label; button.append(title);
   }
   cleanCardMedia = () => cardMedia.forEach(clean => clean());
@@ -909,20 +914,6 @@ let cleanStoryMedia = () => {};
 const culturePane = document.getElementById('culture-pane');
 const cuisinePane = document.getElementById('cuisine-pane');
 
-function fillStorySources(listId, references) {
-  const list = document.getElementById(listId);
-  list.replaceChildren();
-  for (const reference of references) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = reference.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    link.textContent = reference.title; item.appendChild(link); list.appendChild(item);
-  }
-  if (!references.length) {
-    const item = document.createElement('li'); item.textContent = pageText[language].sourcePending; list.appendChild(item);
-  }
-}
-
 function openProvinceStory(kind) {
   if (!currentProvince) return;
   const record = PROVINCE_STORIES[storyDialog.open ? storyDialog.dataset.provinceId : currentProvince.name];
@@ -938,8 +929,6 @@ function openProvinceStory(kind) {
   cuisinePane.hidden = isCulture;
   document.getElementById('story-eyebrow').textContent = isCulture ? text.cultureStory : text.foodStory;
   document.getElementById('story-title').textContent = `${record.names[language]} · ${isCulture ? text.cultureStory : text.foodStory}`;
-  document.getElementById('story-status').textContent = item.status === 'needs-review'
-    ? text.sourceReview : text.partialReview;
   document.getElementById('story-close').setAttribute('aria-label', text.closeStory);
   for (const button of document.querySelectorAll('[data-story-kind]')) {
     button.setAttribute('aria-pressed', String(button.dataset.storyKind === kind));
@@ -948,32 +937,13 @@ function openProvinceStory(kind) {
   document.querySelector('.story-switch').setAttribute('aria-label', text.storyNavigation);
 
   if (isCulture) {
-    document.getElementById('culture-heading').textContent = item.title[language];
-    document.getElementById('culture-intro').textContent = item.intro?.[language] || text.culturePending;
-    document.getElementById('culture-importance-heading').textContent = text.importance;
-    document.getElementById('culture-significance').textContent = item.significance?.[language] || text.significancePending;
-    cleanStoryMedia = renderEntryMedia(item, { cover: document.getElementById('culture-cover'), video: document.getElementById('culture-media'), text, language,
-      sections: { intro: document.getElementById('culture-intro'), significance: document.getElementById('culture-significance') } });
-    fillStorySources('culture-sources', item.references);
+    cleanStoryMedia = renderCulture(item, {
+      heading: document.getElementById('culture-heading'),
+      video: document.getElementById('culture-media'),
+      description: document.getElementById('culture-description'), text, language,
+    });
   } else {
-    cleanStoryMedia = renderEntryMedia(item, { cover: document.getElementById('food-hero'), video: document.getElementById('cuisine-media'), text, language,
-      sections: { story: document.getElementById('cuisine-story'), ingredients: document.getElementById('food-ingredients'), preparation: document.getElementById('cuisine-preparation'), localConnection: document.getElementById('cuisine-local') } });
-    document.getElementById('cuisine-heading').textContent = `${item.name[language]} (${item.name.en})`;
-    document.getElementById('cuisine-story').textContent = item.story?.[language] || text.cuisinePending;
-    document.getElementById('ingredients-heading').textContent = text.ingredientsPending;
-    const ingredients = document.getElementById('food-ingredients');
-    ingredients.replaceChildren();
-    for (const ingredient of item.ingredients ?? []) {
-      const li = document.createElement('li'); li.textContent = ingredient[language] ?? ingredient.vi; ingredients.appendChild(li);
-    }
-    if (!ingredients.childElementCount) {
-      const li = document.createElement('li'); li.textContent = text.ingredientsPending; ingredients.appendChild(li);
-    }
-    document.getElementById('preparation-heading').textContent = text.preparationPending;
-    document.getElementById('cuisine-preparation').textContent = item.preparation?.[language] || text.cuisinePending;
-    document.getElementById('local-connection-heading').textContent = text.localPending;
-    document.getElementById('cuisine-local').textContent = item.localConnection?.[language] || text.cuisinePending;
-    fillStorySources('cuisine-sources', item.references);
+    cleanStoryMedia = renderCuisineItems(item.items, { host: document.getElementById('cuisine-items'), text, language });
   }
   if (!storyDialog.open) {
     setMusicPauseReason('story-modal', true);
@@ -1014,7 +984,6 @@ function setLanguage(nextLanguage) {
   document.getElementById('music-label').textContent = pageText[language].music;
   document.getElementById('sfx-label').textContent = pageText[language].sfx;
   document.querySelector('.exploration-actions').setAttribute('aria-label', pageText[language].explorationActions);
-  document.getElementById('roulette-launch-label').textContent = pageText[language].continueJourney;
   document.getElementById('quiz-launch-label').textContent = pageText[language].quizLabel;
   document.getElementById('finale-launch-label').textContent = pageText[language].finaleLabel;
   document.getElementById('finale-launch').setAttribute('aria-label', pageText[language].finaleLaunch);
@@ -1380,10 +1349,9 @@ const rouletteDialog = document.getElementById('roulette-dialog'); setupModal(ro
 const wheelPanel = document.getElementById('wheel-panel');
 const wheelHome = document.createComment('wheel home'); wheelPanel.before(wheelHome);
 let cancelRoulette = null, cancelShortcutPreparation = null;
-function closeRouletteShortcut() { cancelShortcutPreparation?.(); cancelShortcutPreparation=null; cancelRoulette?.(); shortcutSpinPending = false; document.body.classList.remove('roulette-shortcut-open'); document.getElementById('roulette-launch').setAttribute('aria-expanded', 'false'); if (rouletteDialog.open) rouletteDialog.close(); }
-rouletteDialog.addEventListener('close', () => { if(rouletteDialog.open)return; cancelShortcutPreparation?.(); cancelShortcutPreparation=null; cancelRoulette?.(); shortcutSpinPending = false; document.body.classList.remove('roulette-shortcut-open'); document.getElementById('roulette-launch').setAttribute('aria-expanded', 'false'); wheelHome.after(wheelPanel); });
+function closeRouletteShortcut() { cancelShortcutPreparation?.(); cancelShortcutPreparation=null; cancelRoulette?.(); shortcutSpinPending = false; document.body.classList.remove('roulette-shortcut-open'); if (rouletteDialog.open) rouletteDialog.close(); }
+rouletteDialog.addEventListener('close', () => { if(rouletteDialog.open)return; cancelShortcutPreparation?.(); cancelShortcutPreparation=null; cancelRoulette?.(); shortcutSpinPending = false; document.body.classList.remove('roulette-shortcut-open'); wheelHome.after(wheelPanel); });
 document.getElementById('wheel-close').addEventListener('click', closeRouletteShortcut);
-document.getElementById('roulette-launch').addEventListener('click', openRouletteShortcut);
 let shortcutSpinPending = false;
 function openRouletteShortcut() {
   if (document.body.classList.contains('finale-active') || demoMode || filmMode || rouletteSequenceActive || shortcutSpinPending) return;
@@ -1392,7 +1360,6 @@ function openRouletteShortcut() {
   if (quizDialog.open) quizDialog.close();
   if (storyDialog.open) storyDialog.close();
   document.body.classList.add('roulette-shortcut-open');
-  document.getElementById('roulette-launch').setAttribute('aria-expanded', 'true');
   rouletteDialog.appendChild(wheelPanel); openModal(rouletteDialog);
   shortcutSpinPending = true;
   let restoreControls = null;
@@ -1445,6 +1412,7 @@ addEventListener('keydown', (e) => {
   const isEditable = target instanceof HTMLElement
     && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
   const key = e.key.toLowerCase();
+  if (document.querySelector('.image-viewer[open]')) return;
   if (!isEditable && e.key.toLowerCase() === 's') {
     e.preventDefault();
     openRouletteShortcut();

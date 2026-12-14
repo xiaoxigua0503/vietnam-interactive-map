@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-const source = await readFile(new URL('../story-media.js', import.meta.url), 'utf8');
-const { parseYouTubeId } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const { parseYouTubeId, configuredCuisineItems, youTubeStartSeconds } = await import('../story-media.js');
 const id = 'M7lc1UVf-VE';
 for (const url of [
   `https://www.youtube.com/watch?v=${id}&t=12`, `https://m.youtube.com/watch?v=${id}`,
-  `https://youtu.be/${id}?si=example`, `https://www.youtube.com/embed/${id}`,
+  `https://youtu.be/${id}?si=example`, `https://www.youtube.com/embed/${id}`, `https://www.youtube.com/shorts/${id}`,
   `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`,
 ]) assert.equal(parseYouTubeId(url), id, url);
 for (const url of ['', null, 'not a URL', id, 'javascript:alert(1)',
@@ -22,27 +21,39 @@ globalThis.fetch = originalFetch;
 const { PROVINCE_SHAPES } = await import('../province-shapes.js');
 assert.equal(Object.keys(inventory).length, 34);
 assert.deepEqual(Object.keys(PROVINCE_STORIES).sort(), PROVINCE_SHAPES.map(p => p.name).sort());
-const labels = new Set();
 for (const [province, entry] of Object.entries(PROVINCE_STORIES)) {
+  const row = Object.values(inventory).find(row => row.provinceId === province);
   assert.equal(entry.provinceId, province);
   assert.equal(entry.verificationStatus, 'needs-review');
-  for (const kind of ['culture', 'cuisine']) {
-    const item = entry[kind];
-    const row = Object.values(inventory).find(row => row.provinceId === province);
-    assert.strictEqual(item.image, row[`${kind}Image`]);
-    assert.strictEqual(item.video, row[`${kind}Video`]);
-    assert.equal(item.image.temporary, true);
-    assert.equal(item.image.verified, false);
-    assert.equal(item.video.url, '', `${province} test URL must not be saved`);
-    assert.equal(item.image.source, ''); assert.equal(item.image.license, ''); assert.equal(item.image.attribution, '');
-    assert.ok(item.image.alt.vi && item.image.alt.zh);
-    const asset = new URL(`../${item.image.url}`, import.meta.url);
-    assert.ok((await readFile(asset)).length > 0);
-    for (const slot of [item.image, item.video]) {
-      assert.ok(slot.slotLabel.includes(row.provinceName));
-      assert.ok(!labels.has(slot.slotLabel), `Duplicate slot: ${slot.slotLabel}`); labels.add(slot.slotLabel);
-    }
+  assert.strictEqual(entry.culture.image, row.cultureImage);
+  assert.strictEqual(entry.culture.video, row.cultureVideo);
+  assert.ok(row.cultureVideo.title.vi && row.cultureVideo.title.zh);
+  assert.ok(row.cultureVideo.description.vi && row.cultureVideo.description.zh);
+  assert.strictEqual(entry.culture.images, row.cultureImages);
+  assert.strictEqual(entry.cuisine.items, row.cuisineItems);
+  assert.strictEqual(entry.cuisine.image, configuredCuisineItems(row.cuisineItems)[0]?.image);
+  assert.deepEqual(Object.keys(row).sort(), ['provinceId', 'cultureImage', 'cultureVideo', 'cuisineItems', 'cultureImages'].sort());
+  assert.equal(new Set(row.cuisineItems.map(pair => pair.image.url)).size, row.cuisineItems.length);
+  if (row.cultureVideo.url) assert.ok(parseYouTubeId(row.cultureVideo.url));
+  if (row.cultureImage.url) assert.ok((await readFile(new URL(`../${row.cultureImage.url}`, import.meta.url))).length);
+  for (const pair of [...row.cuisineItems, ...row.cultureImages]) {
+    assert.ok((await readFile(new URL(`../${pair.image.url}`, import.meta.url))).length);
+    assert.ok(pair.title.vi && pair.title.zh && pair.description.vi && pair.description.zh);
+    assert.ok(pair.image.alt.vi && pair.image.alt.zh && pair.image.source.startsWith('https://drive.google.com/file/d/'));
   }
 }
-assert.equal(labels.size, 136);
-console.log('PASS: YouTube URL validation; all 34 provinces / 68 entries / 136 unique slots; bundled images; empty video URLs; no invented image credits; verification unchanged.');
+assert.deepEqual(configuredCuisineItems([null, {}, {image:{url:''}}, {image:{url:'  '}}, {image:{url:'ok'}}]), [{image:{url:'ok'}}]);
+const report = JSON.parse(await readFile(new URL('../data/media-import-report.json', import.meta.url)));
+const allImages = Object.values(inventory).flatMap(row => [...row.cuisineItems, ...row.cultureImages]);
+assert.equal(allImages.length, 227);
+assert.equal(new Set(allImages.map(item => item.image.url)).size, 227);
+assert.equal(Object.values(inventory).flatMap(row => row.cuisineItems).length, 101);
+assert.deepEqual(Object.values(inventory).filter(row => !row.cultureVideo.url).map(row => row.provinceId).sort(), ['Điện Biên', 'Lai Châu', 'Lạng Sơn', 'Cà Mau'].sort());
+assert.equal(inventory['hai-phong'].cuisineItems.length, 0);
+const videos = Object.values(inventory).flatMap(row => row.cultureVideo.url ? [row.cultureVideo, ...(row.cultureVideo.alternatives || [])] : []);
+assert.equal(videos.length, 39);
+assert.deepEqual(videos.map(v => parseYouTubeId(v.url)).sort(), report.provinces.flatMap(p => p.videos.map(v => v.id)).sort(), 'Every video comes from the supplied Docs, including rich-link chips');
+for (const video of videos) assert.ok(video.title.vi && video.title.zh && video.description.vi && video.description.zh && video.documentSource);
+for (const [value, expected] of [['189s',189], ['1m20s',80], ['20',20], ['invalid',0]]) assert.equal(youTubeStartSeconds(`https://youtu.be/${id}?t=${value}`), expected);
+assert.equal(youTubeStartSeconds('not a url'), 0);
+console.log('PASS: YouTube validation; 34 province mappings; bilingual culture titles; current schema without legacy fields or duplicate images; 227 bundled photos with bilingual MC copy; 39 source video mappings; four photo fallbacks; timestamps; empty URL filtering.');
