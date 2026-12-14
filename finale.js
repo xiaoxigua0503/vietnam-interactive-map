@@ -4,7 +4,7 @@ import { createCosmicDrumFace, createCosmicBackdrop, warmFinaleArtwork } from '.
 import { afterPaint, yieldToBrowser } from './finale-preparation.js';
 import { lockPageScroll } from './modal-ui.js';
 
-export const FINALE_MUSIC_URL = '/public/finale.mp3';
+export const FINALE_MUSIC_URL = new URL('./public/finale.mp3', import.meta.url).href;
 
 const lowPowerDevice = () => innerWidth < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4) || navigator.hardwareConcurrency <= 4;
 // One bounded runtime cache: inactive visits have no render loop and retain no host.
