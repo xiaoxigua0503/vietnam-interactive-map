@@ -1,0 +1,2099 @@
+{
+  "checkedAt": "2026-12-18T17:02:27.310340+00:00",
+  "concept": {
+    "vi": "34 miền — Một dải ngân hà",
+    "zh": "34片风土，一道星河",
+    "tagline": {
+      "vi": "Chạm một miền, sáng một vì sao.",
+      "zh": "触碰一方风土，点亮一颗星辰。"
+    }
+  },
+  "implementationFiles": [
+    "index.html",
+    "main.js",
+    "galaxy-world.js",
+    "diorama-stage.js",
+    "journey-transition.js",
+    "landmarks.js",
+    "style.css",
+    "README.md",
+    "tests/galaxy-browser.mjs",
+    "tests/galaxy-lifecycle-browser.mjs",
+    "tests/province-navigation-browser.mjs",
+    "tests/province-scene-browser.mjs",
+    "tests/province-media-browser.mjs",
+    "tests/province-quiz-browser.mjs",
+    "tests/exploration-browser.mjs"
+  ],
+  "architecture": {
+    "galaxy": "34 deterministic destinations in three nongeographic spiral arms; depth/parallax; procedural jade/bronze nebula; distant dust, selective labels, local-photo preview, native 44px star buttons and full destination dialog. Only the last three journey legs are connected, very faintly; unchanged progress reuses the existing path geometry.",
+    "transition": "One existing renderer/RAF; 2.4-second continuous camera curve, selected-star attraction, reused camera-local bronze stream, landmark/plinth reveal; reversed 1.8-second return and visited-star pulse. Reduced motion shortens transitions and disables the stream/idle.",
+    "diorama": "Original models uniformly normalized from their own bounds, centered on a layered bronze/jade stage with instanced engraving, textured surface, shadow and subtle ground light. No terrain or silhouette geometry is built.",
+    "idle": "Delta-time camera orbit around diorama bounds center, about 80.6 seconds/revolution; input stops immediately, resumes after 5 seconds with a 1.4-second ramp. Reading/list dialogs, roulette, hidden document, finale and reduced motion suspend idle.",
+    "progress": "Existing persisted cham-viet-visited-province-ids Set shared by star/list trips, roulette exclusions and quiz unlocks. Repeated visits cannot duplicate counts; Back preserves progress; native full-journey reset clears the same source.",
+    "resources": "One exploration renderer/RAF. Three-landmark LRU; generated geometry and unique animation material clones are disposed, shared cached palette materials retained."
+  },
+  "verification": {
+    "environment": "Real headless Chromium/Three.js/WebGL via SwiftShader on local static servers. Native image decoding and audio play/decode delegated to the browser; no fake player, image or scene.",
+    "scenes": {
+      "desktop": {
+        "viewport": [
+          1440,
+          900
+        ],
+        "count": 34,
+        "results": [
+          {
+            "width": 1440,
+            "province": "An Giang",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                9.801599731396673,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 5,
+            "memory": {
+              "geometries": 85,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Bắc Ninh",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                8.130114217361246,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 0,
+            "memory": {
+              "geometries": 100,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Cà Mau",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                7.611036956214194,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 116,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Cần Thơ",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                5.436785107341552,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 9,
+            "memory": {
+              "geometries": 121,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Cao Bằng",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                8.32764126339182,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 6,
+            "memory": {
+              "geometries": 127,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Đà Nẵng",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                10.119843214927148,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 119,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Đắk Lắk",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                11.895693669255618,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 5,
+            "memory": {
+              "geometries": 119,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Điện Biên",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -7.783767693698856,
+                -0.96,
+                -7.783767693698856
+              ],
+              "max": [
+                7.783767693698856,
+                16.4724,
+                7.783767693698856
+              ]
+            },
+            "animatedComponents": 2,
+            "memory": {
+              "geometries": 113,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Đồng Nai",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.03256385154393,
+                -0.96,
+                -9.03256385154393
+              ],
+              "max": [
+                9.03256385154393,
+                16.4724,
+                9.03256385154393
+              ]
+            },
+            "animatedComponents": 2,
+            "memory": {
+              "geometries": 110,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Đồng Tháp",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                6.822541933114213,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 19,
+            "memory": {
+              "geometries": 121,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Gia Lai",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -6.828906945540913,
+                -0.96,
+                -6.828906945540913
+              ],
+              "max": [
+                6.828906945540913,
+                16.472400000000004,
+                6.828906945540913
+              ]
+            },
+            "animatedComponents": 0,
+            "memory": {
+              "geometries": 126,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Hà Nội",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                16.059641338675263,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 129,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Hà Tĩnh",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -8.257851239669423,
+                -0.96,
+                -8.257851239669423
+              ],
+              "max": [
+                8.257851239669423,
+                16.472400000000004,
+                8.257851239669423
+              ]
+            },
+            "animatedComponents": 2,
+            "memory": {
+              "geometries": 115,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Hải Phòng",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                15.444017253640338,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 118,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Huế",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                13.236692179176847,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 117,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Hưng Yên",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                11.440348621499803,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 120,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Khánh Hòa",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                14.5138142877907,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 10,
+            "memory": {
+              "geometries": 140,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Lai Châu",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                12.865065066598827,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 2,
+            "memory": {
+              "geometries": 139,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Lâm Đồng",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.689253132110132,
+                -0.96,
+                -9.689253132110132
+              ],
+              "max": [
+                9.689253132110132,
+                16.4724,
+                9.689253132110132
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 142,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Lạng Sơn",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.74,
+                -0.96,
+                -9.74
+              ],
+              "max": [
+                9.74,
+                15.628398685639757,
+                9.74
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 121,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Lào Cai",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -7.507693452305264,
+                -0.96,
+                -7.507693452305264
+              ],
+              "max": [
+                7.507693452305264,
+                16.472400000000004,
+                7.507693452305264
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 122,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Nghệ An",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                6.219019013172662,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 0,
+            "memory": {
+              "geometries": 128,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Ninh Bình",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                8.583691912131709,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 133,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Phú Thọ",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                12.837642055071694,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 2,
+            "memory": {
+              "geometries": 143,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Quảng Ngãi",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                5.083800066161157,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 139,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Quảng Ninh",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                8.525530426689581,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 142,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Quảng Trị",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                8.79952714492142,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 144,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Sơn La",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                5.868606217938205,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 144,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Tây Ninh",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                9.414558558741943,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 143,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Thái Nguyên",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                6.786109640703199,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 0,
+            "memory": {
+              "geometries": 148,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Thanh Hóa",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                9.304611762378897,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 0,
+            "memory": {
+              "geometries": 146,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "TP. Hồ Chí Minh",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -6.6,
+                -0.96,
+                -6.6
+              ],
+              "max": [
+                6.6,
+                16.4724,
+                6.6
+              ]
+            },
+            "animatedComponents": 8,
+            "memory": {
+              "geometries": 151,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Tuyên Quang",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                11.647021621812778,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 153,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1440,
+            "province": "Vĩnh Long",
+            "viewport": {
+              "left": 390,
+              "top": 112.890625,
+              "right": 1386,
+              "bottom": 760
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                7.908787425743257,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 169,
+              "textures": 3
+            }
+          }
+        ]
+      },
+      "mobile": {
+        "viewport": [
+          390,
+          844
+        ],
+        "count": 34,
+        "results": [
+          {
+            "width": 390,
+            "province": "An Giang",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                9.801599731396673,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 5,
+            "memory": {
+              "geometries": 85,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Bắc Ninh",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                8.130114217361246,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 0,
+            "memory": {
+              "geometries": 100,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Cà Mau",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                7.611036956214194,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 116,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Cần Thơ",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                5.432963296955191,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 9,
+            "memory": {
+              "geometries": 121,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Cao Bằng",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                8.32764126339182,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 6,
+            "memory": {
+              "geometries": 127,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Đà Nẵng",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                10.119843214927148,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 119,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Đắk Lắk",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                11.895693669255618,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 5,
+            "memory": {
+              "geometries": 119,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Điện Biên",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -7.783767693698856,
+                -0.96,
+                -7.783767693698856
+              ],
+              "max": [
+                7.783767693698856,
+                16.4724,
+                7.783767693698856
+              ]
+            },
+            "animatedComponents": 2,
+            "memory": {
+              "geometries": 113,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Đồng Nai",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.03256385154393,
+                -0.96,
+                -9.03256385154393
+              ],
+              "max": [
+                9.03256385154393,
+                16.4724,
+                9.03256385154393
+              ]
+            },
+            "animatedComponents": 2,
+            "memory": {
+              "geometries": 110,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Đồng Tháp",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                6.796882736135317,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 19,
+            "memory": {
+              "geometries": 121,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Gia Lai",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -6.828906945540913,
+                -0.96,
+                -6.828906945540913
+              ],
+              "max": [
+                6.828906945540913,
+                16.472400000000004,
+                6.828906945540913
+              ]
+            },
+            "animatedComponents": 0,
+            "memory": {
+              "geometries": 126,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Hà Nội",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                16.059641338675263,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 129,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Hà Tĩnh",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -8.257851239669423,
+                -0.96,
+                -8.257851239669423
+              ],
+              "max": [
+                8.257851239669423,
+                16.472400000000004,
+                8.257851239669423
+              ]
+            },
+            "animatedComponents": 2,
+            "memory": {
+              "geometries": 115,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Hải Phòng",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                15.444017253640338,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 118,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Huế",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                13.236692179176847,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 117,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Hưng Yên",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                11.440348621499803,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 120,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Khánh Hòa",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                14.5138142877907,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 10,
+            "memory": {
+              "geometries": 140,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Lai Châu",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                12.865065066598827,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 2,
+            "memory": {
+              "geometries": 139,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Lâm Đồng",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.689253132110132,
+                -0.96,
+                -9.689253132110132
+              ],
+              "max": [
+                9.689253132110132,
+                16.4724,
+                9.689253132110132
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 142,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Lạng Sơn",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.74,
+                -0.96,
+                -9.74
+              ],
+              "max": [
+                9.74,
+                15.628398685639757,
+                9.74
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 121,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Lào Cai",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -7.507693452305264,
+                -0.96,
+                -7.507693452305264
+              ],
+              "max": [
+                7.507693452305264,
+                16.472400000000004,
+                7.507693452305264
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 122,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Nghệ An",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                6.219019013172662,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 0,
+            "memory": {
+              "geometries": 128,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Ninh Bình",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                8.583691912131709,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 133,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Phú Thọ",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                12.837642055071694,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 2,
+            "memory": {
+              "geometries": 143,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Quảng Ngãi",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                5.083800066161157,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 137,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Quảng Ninh",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                8.525530426689581,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 140,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Quảng Trị",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                8.79952714492142,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 144,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Sơn La",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                5.870976715169895,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 144,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Tây Ninh",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                9.414558558741943,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 141,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Thái Nguyên",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                6.786109640703199,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 0,
+            "memory": {
+              "geometries": 146,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Thanh Hóa",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                9.304611762378897,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 0,
+            "memory": {
+              "geometries": 146,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "TP. Hồ Chí Minh",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -6.6,
+                -0.96,
+                -6.6
+              ],
+              "max": [
+                6.6,
+                16.4724,
+                6.6
+              ]
+            },
+            "animatedComponents": 8,
+            "memory": {
+              "geometries": 149,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Tuyên Quang",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                11.647021621812778,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 151,
+              "textures": 3
+            }
+          },
+          {
+            "width": 390,
+            "province": "Vĩnh Long",
+            "viewport": {
+              "left": 24,
+              "top": 137,
+              "right": 366,
+              "bottom": 397
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                7.908787425743257,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 169,
+              "textures": 3
+            }
+          }
+        ]
+      },
+      "presentation": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "count": 3,
+        "results": [
+          {
+            "width": 1920,
+            "province": "Hà Nội",
+            "viewport": {
+              "left": 475,
+              "top": 112.890625,
+              "right": 1866,
+              "bottom": 940
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                16.059641338675263,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 68,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1920,
+            "province": "Huế",
+            "viewport": {
+              "left": 475,
+              "top": 112.890625,
+              "right": 1866,
+              "bottom": 940
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                13.236692179176847,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 1,
+            "memory": {
+              "geometries": 82,
+              "textures": 3
+            }
+          },
+          {
+            "width": 1920,
+            "province": "Quảng Ninh",
+            "viewport": {
+              "left": 475,
+              "top": 112.890625,
+              "right": 1866,
+              "bottom": 940
+            },
+            "bounds": {
+              "min": [
+                -9.739999999999998,
+                -0.96,
+                -9.739999999999998
+              ],
+              "max": [
+                9.739999999999998,
+                8.525530426689581,
+                9.739999999999998
+              ]
+            },
+            "animatedComponents": 3,
+            "memory": {
+              "geometries": 96,
+              "textures": 3
+            }
+          }
+        ]
+      }
+    },
+    "originalAnimation": {
+      "movingModels": 29,
+      "staticModelsUnchanged": [
+        "Bắc Ninh",
+        "Gia Lai",
+        "Nghệ An",
+        "Thái Nguyên",
+        "Thanh Hóa"
+      ],
+      "checked": "All 34 original models build, grow, fit and isolate. Actual original animated child transforms/materials advance for all 29 models with animation annotations. The other five models were already static."
+    },
+    "navigation": "Native star click, arrow-key focus/preview, complete accessible list, three actual roulette selections, exclusions, shared journey/quiz unlocks, drag/wheel pause, modal pause, reduced motion, Back/Escape, reload and native reset.",
+    "media": {
+      "provincesPerViewport": 34,
+      "viewports": [
+        [
+          1440,
+          1000
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "languages": [
+        "vi",
+        "zh"
+      ],
+      "culturePhotos": 128,
+      "cuisinePhotos": 103,
+      "decodedLocalPhotos": 231,
+      "checked": "Actual Culture/Cuisine modals, captions/alt/order, natural image ratios, alternating desktop/image-first mobile, thumbnails, full-image viewer; zero YouTube requests/player."
+    },
+    "regression": "Existing exploration browser test passes roulette, progress, C/F/S, both quiz outcomes, VI/ZH, render pause/resume, live reduced motion, actual finale completion/exit and focus return. Data tests and original finale one-shot scheduling tests pass.",
+    "lifecycleAndAudio": {
+      "audio": [
+        {
+          "name": "bgmusic.mp3",
+          "duration": 278.99733333333336,
+          "channels": 2
+        },
+        {
+          "name": "quizmusic.mp3",
+          "duration": 40,
+          "channels": 2
+        },
+        {
+          "name": "finale.mp3",
+          "duration": 40.608291666666666,
+          "channels": 2
+        }
+      ],
+      "samples": [
+        {
+          "cycle": 0,
+          "memory": {
+            "geometries": 97,
+            "textures": 3
+          },
+          "calls": 26
+        },
+        {
+          "cycle": 1,
+          "memory": {
+            "geometries": 99,
+            "textures": 3
+          },
+          "calls": 26
+        },
+        {
+          "cycle": 2,
+          "memory": {
+            "geometries": 99,
+            "textures": 3
+          },
+          "calls": 26
+        },
+        {
+          "cycle": 3,
+          "memory": {
+            "geometries": 99,
+            "textures": 3
+          },
+          "calls": 26
+        }
+      ],
+      "base": "http://localhost:4174/vietnam-interactive-map/"
+    },
+    "touch": "390×844 mobile context with native touch taps: destination star, Culture, 中文, full-image viewer and Back; no errors.",
+    "pagesPrefix": "Actual module loading, navigation, 12 stage trips and all three audio tracks checked on http://localhost:4174/vietnam-interactive-map/. Local mounted-prefix server, not live hosting.",
+    "errors": "No page errors or local HTTP failures in scene/navigation/lifecycle checks; no page/console errors in final desktop/mobile visual captures.",
+    "finale": "finale.js, finale-drum.js and finale-cosmos.js have no changes against HEAD. No assembly timing, particles, pulse or soundtrack assets were modified."
+  },
+  "visualReview": {
+    "checked": "Opened actual desktop, mobile and 1920×1080 screenshots, including galaxy, real mid-transition, Hanoi, Hue, Da Nang and Quang Ninh. Improved the initial undersized diorama framing, centered original models, added textured/engraved plinth layers, kept the nebula visible behind the stage at lower intensity, and adjusted Chinese headline sizing. Full-journey review exposed excessive line crossings; limited the path to the last four stars and lowered its opacity. Verified the corrected full-journey Chinese overview.",
+    "screenshots": [
+      "/tmp/cham-galaxy-shots/galaxy-final-1920.png",
+      "/tmp/cham-galaxy-shots/galaxy-final-390.png",
+      "/tmp/cham-galaxy-shots/galaxy-zh-390.png",
+      "/tmp/cham-galaxy-shots/transition-1440.png",
+      "/tmp/cham-galaxy-shots/diorama-1440-11.png",
+      "/tmp/cham-galaxy-shots/diorama-1440-14.png",
+      "/tmp/cham-galaxy-shots/diorama-1440-5.png",
+      "/tmp/cham-galaxy-shots/diorama-1440-25.png",
+      "/tmp/cham-galaxy-shots/galaxy-visited-final-1440.png"
+    ]
+  },
+  "content": "Culture/Cuisine data and local photographs from the previous request were reused. No newly generated images or replacement cultural claims. Specific source-photo gaps remain documented in culture-gallery-audit.json; its earlier terrain-scene verification is historical and superseded by this galaxy report.",
+  "limitations": [
+    "No physical projector, phone/tablet or Safari check.",
+    "Viewport and animation tests use software WebGL; real hardware frame rate has not been measured.",
+    "Native audio decoding/play state verified; no human speaker listening test.",
+    "Document-hidden pause reviewed in the existing visibility lifecycle, not separately simulated in browser automation.",
+    "No push, deployment or live GitHub Pages verification."
+  ]
+}

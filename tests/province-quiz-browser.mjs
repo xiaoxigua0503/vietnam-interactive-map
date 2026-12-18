@@ -11,7 +11,7 @@ try{
   await page.addInitScript(names=>sessionStorage.setItem('cham-viet-visited-province-ids',JSON.stringify(names)),PROVINCE_SHAPES.map(p=>p.name));
   await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#loader.done').waitFor({state:'attached'});
   await page.locator(`.language-switch [data-language="${language}"]`).click();
-  assert.equal(await page.locator('#roulette-launch,#story-status').count(),0);
+  assert.equal(await page.locator('#story-status').count(),0);
   await page.locator('#quiz-launch').click();
   assert.ok((await page.locator('#quiz-progress').innerText()).includes('34 / 34'));
   assert.ok((await page.locator('#quiz-progress').innerText()).includes('39'));
@@ -40,6 +40,6 @@ try{
  assert.equal(await page.locator('.wheel-segment.is-visited').count(),1);
  await page.keyboard.press('s');await page.locator('#roulette-dialog[open]').waitFor();await page.locator('#roulette-dialog').waitFor({state:'hidden',timeout:20000});
  assert.equal(await page.locator('.wheel-segment.is-visited').count(),2);
- assert.equal(await page.locator('#roulette-launch').count(),0);
- assert.deepEqual(errors,[]);await page.close();console.log('PASS: S still spins from globe and map without a visible continuation button.');
+ assert.equal(await page.locator('#roulette-launch').count(),1);
+ assert.deepEqual(errors,[]);await page.close();console.log('PASS: S and the visible roulette action retain journey progress in galaxy/diorama.');
 }finally{await browser.close()}

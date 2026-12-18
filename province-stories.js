@@ -190,9 +190,9 @@ export const PROVINCE_STORIES = Object.fromEntries(Object.entries(drafts).map(([
     names: CULTURAL_CONTENT[provinceId].name,
     verificationStatus: 'needs-review',
     culture: {
-      title: { vi: cultureVi, zh: cultureZh }, intro: facts.culture?.intro ?? null,
+      title: media.cultureTitle ?? { vi: cultureVi, zh: cultureZh }, intro: media.cultureIntro ?? null,
       significance: facts.culture?.significance ?? null,
-      image: media.cultureImage, video: media.cultureVideo, images: media.cultureImages ?? [],
+      image: media.cultureImages?.[0]?.image, video: media.cultureVideo, images: media.cultureImages ?? [],
       mediaConfigPath: media.configPath,
       references: media.cultureVideo?.documentSource ? [{ title: 'Tư liệu chương trình · 活动资料', url: media.cultureVideo.documentSource }] : references.culture ?? [],
       status: facts.culture ? 'text-source-checked-video-pending' : references.culture ? 'source-found-story-review-pending' : 'needs-review',

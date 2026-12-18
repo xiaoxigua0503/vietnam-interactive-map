@@ -65,7 +65,7 @@ for (const [name, [width, height, touch]] of selected) {
     await noOverlap('#card', '.exploration-actions');
     await shot('map');
     const distance = await page.evaluate(() => window.__dbg().cameraDistance);
-    assert.equal(await page.locator('#roulette-launch').count(),0);
+    assert.equal(await page.locator('#roulette-launch').count(),1);
     await page.keyboard.press('s');
     await page.locator('#roulette-result.is-visible').waitFor({ timeout: 20000 });
     assert.equal(await page.evaluate(() => window.__dbg().view), 'map');
@@ -135,16 +135,17 @@ for (const [name, [width, height, touch]] of selected) {
     const angle = await page.evaluate(() => window.__dbg().globeAngle);
     await page.waitForTimeout(300);
     assert.equal(await page.evaluate(() => window.__dbg().globeAngle), angle);
-    const firstSegment = page.locator('[data-province-index="0"]');
+    const firstSegment = page.locator('[data-destination-index="0"]');
     await firstSegment.focus(); await page.keyboard.press('ArrowRight');
-    assert.equal(await page.evaluate(() => document.activeElement.dataset.provinceIndex), '1');
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.destinationIndex), '1');
     await page.keyboard.press('Enter');
     await page.locator('#back-button').waitFor({ state: 'visible' });
     assert.equal(await page.evaluate(() => window.__dbg().selected), 1);
+    const visitsBeforeSpin=await page.locator('.destination-star.is-visited').count();
     await page.keyboard.press('s');
     await page.locator('#roulette-dialog[open]').waitFor();
     await page.locator('#roulette-dialog').waitFor({ state: 'hidden', timeout: 15000 });
-    assert.equal(await page.locator('.wheel-segment.is-visited').count(), 3);
+    assert.equal(await page.locator('.wheel-segment.is-visited').count(), visitsBeforeSpin+1);
     // Finale uses its original renderer/assembly/pulse; main scene stays paused.
     if (name === 'desktop') await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.locator('#finale-launch').click();

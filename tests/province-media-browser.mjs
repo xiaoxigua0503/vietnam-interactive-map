@@ -1,5 +1,4 @@
-// Real imported media through the app. LIVE_VIDEO=1 also plays every supplied
-// YouTube video and records player state/time; normal runs stay offline to YouTube.
+// Real local images, decoded and rendered in both languages on desktop/mobile.
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -19,14 +18,14 @@ try {
     await page.goto(process.env.BASE_URL || 'http://localhost:4173', { waitUntil:'domcontentloaded' });
     await page.locator('#loader.done').waitFor({ state:'attached' });
     assert.equal(await page.locator('[data-story-kind]').count(),2,'Keep exactly the original two tabs');
-    assert.equal(await page.locator('#roulette-launch, #story-status, #culture-sources').count(),0,'Removed presentation/source UI and continuation button');
+    assert.equal(await page.locator('#story-status, #culture-sources').count(),0,'Removed presentation/source UI and continuation button');
     let readyThumbnails=0;
     const images = Object.values(inventory).flatMap(row => [...row.cuisineItems,...row.cultureImages].map(pair => pair.image.url));
     const broken = await page.evaluate(async urls => {
       const result = await Promise.all(urls.map(url => new Promise(resolve => { const image = new Image(); image.onload=()=>resolve(image.naturalWidth ? null : url); image.onerror=()=>resolve(url); image.src=url; })));
       return result.filter(Boolean);
     },images);
-    assert.deepEqual(broken,[],'All 227 downloaded images must decode in the browser');
+    assert.deepEqual(broken,[],'All configured local images must decode in the browser');
     for (const [key,row] of entries) {
       const index=PROVINCE_SHAPES.findIndex(p=>p.name===row.provinceId);
       await page.locator(`[data-province-index="${index}"]`).dispatchEvent('click');
@@ -54,54 +53,36 @@ try {
         assert.equal(await page.locator('#cuisine-pane .story-copy').first().innerText(),row.cuisineItems[0].description.vi);
       }
       await page.locator('[data-story-kind="culture"]').click();
-      if(row.cultureVideo.url) {
-        assert.equal(await page.locator('#culture-media .video-slot').count(),1);
-        assert.equal(await page.locator('#culture-media .cuisine-row').count(),0,'Video provinces do not show the photo gallery');
-        assert.equal(await page.locator('#culture-media iframe').count(),0,'No iframe before activation');
-        const choices=[row.cultureVideo,...(row.cultureVideo.alternatives || [])];
-        for(let i=0;i<choices.length;i++) {
-          if(i) await page.locator('.culture-video-select').selectOption(String(i));
-          assert.equal(await page.locator('#culture-heading').innerText(),choices[i].title.vi);
-          assert.equal(await page.locator('#culture-description').innerText(),choices[i].description.vi);
-          if(process.env.LIVE_VIDEO && width===1440) {
-            await page.locator('.media-video-activate').click();
-            const frame=page.frameLocator('#culture-media iframe');
-            try {
-              await page.waitForFunction(()=>['ready','failed'].includes(document.querySelector('#culture-media .video-slot')?.dataset.state),null,{timeout:35000});
-              if(await page.locator('#culture-media iframe').count()) {
-                // Keep the automated audit silent and allow the API fallback
-                // to play when a seeking player has no visible poster button.
-                await frame.locator('video').evaluate(video=>video.muted=true);
-                const play=frame.locator('.ytp-large-play-button');
-                if(await play.isVisible()) await play.click({timeout:10000});
-                else await frame.locator('#movie_player').evaluate(p=>p.playVideo());
-                await page.waitForFunction(()=>document.querySelector('#culture-media .video-slot')?.dataset.state==='playing',null,{timeout:30000});
-                await frame.locator('video').evaluate(video=>new Promise((resolve,reject)=>{const initial=video.currentTime;const timer=setTimeout(()=>{clearInterval(tick);reject(Error('Playback time did not advance'))},20000);const tick=setInterval(()=>{if(video.currentTime>initial+.25){clearTimeout(timer);clearInterval(tick);resolve()}},100)}));
-                const state=await frame.locator('video').evaluate(video=>({time:video.currentTime,paused:video.paused,readyState:video.readyState}));
-                playback.push({province:row.provinceId,url:choices[i].url,played:!state.paused&&state.time>0,...state});
-              } else playback.push({province:row.provinceId,url:choices[i].url,played:false,error:await page.locator('#culture-media').innerText()});
-            } catch(error) {
-              let state;
-              if(await page.locator('#culture-media iframe').count()) state=await frame.locator('body').evaluate(body=>{
-                const video=body.querySelector('video'),player=body.querySelector('#movie_player');
-                return {time:video?.currentTime,duration:video?.duration,paused:video?.paused,readyState:video?.readyState,playerState:player?.getPlayerState?.(),playability:player?.getPlayerResponse?.()?.playabilityStatus};
-              }).catch(()=>null);
-              playback.push({province:row.provinceId,url:choices[i].url,played:false,error:error.message.slice(0,300),state});
-            }
-          }
-        }
-      } else {
-        assert.equal(await page.locator('#culture-media .video-slot, #culture-media iframe').count(),0);
+      assert.equal(await page.locator('#culture-media .video-slot, #culture-media iframe, .culture-video-select, .media-video-activate').count(),0);
+      for (const language of ['vi', 'zh']) {
+        await page.locator(`[data-story-language="${language}"]`).click();
+        assert.equal(await page.locator('#culture-heading').innerText(),row.cultureTitle[language]);
+        assert.equal(await page.locator('#culture-description').innerText(),row.cultureIntro[language]);
         assert.equal(await page.locator('#culture-media .cuisine-row').count(),row.cultureImages.length);
         await page.waitForFunction(()=>[...document.querySelectorAll('#culture-media .image-slot')].every(el=>el.dataset.state==='ready'));
+        const records = await page.locator('#culture-media .cuisine-row').evaluateAll(rows=>rows.map(row=>{
+          const img=row.querySelector('img'),a=row.querySelector('.cuisine-image').getBoundingClientRect(),b=row.querySelector('.cuisine-copy').getBoundingClientRect();
+          return {src:img.getAttribute('src'),alt:img.alt,title:row.querySelector('h3').textContent,description:row.querySelector('.story-description').innerText,
+            ratio:img.clientWidth/img.clientHeight,natural:img.naturalWidth/img.naturalHeight,ix:a.x,iy:a.bottom,tx:b.x,ty:b.y};
+        }));
+        for (const [i,record] of records.entries()) {
+          const item=row.cultureImages[i];
+          assert.equal(record.src,item.image.url);assert.equal(record.alt,item.image.alt[language]);
+          assert.equal(record.title,item.title[language]);assert.equal(record.description,item.description[language]);
+          assert.ok(Math.abs(record.ratio-record.natural)<.02,'Natural image ratio');
+          assert.ok(width===390 ? record.iy<=record.ty+1 : i%2 ? record.tx<record.ix : record.ix<record.tx,'Gallery row order');
+        }
         await page.locator('#culture-media .image-stage').first().click();
         assert.ok(await page.locator('.image-viewer[open]').isVisible());
+        await page.locator('.image-viewer img').evaluate(img=>img.decode());
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('.image-viewer[open]').count(),0);
+        if(process.env.MEDIA_SCREENSHOTS && ['ha-noi','hue','hai-phong','khanh-hoa'].includes(key)) {
+          await mkdir(process.env.MEDIA_SCREENSHOTS,{recursive:true});
+          await page.locator('.story-scroll').evaluate(el=>el.scrollTop=0);
+          await page.screenshot({path:`${process.env.MEDIA_SCREENSHOTS}/culture-${width}-${key}-${language}.png`});
+        }
       }
-      await page.locator('[data-story-language="zh"]').click();
-      assert.equal(await page.locator('#culture-heading').innerText(),row.cultureVideo.title.zh);
-      assert.equal(await page.locator('#culture-description').innerText(),row.cultureVideo.description.zh);
       await page.locator('[data-story-kind="cuisine"]').click();
       if(row.cuisineItems.length) assert.equal(await page.locator('#cuisine-pane .story-copy').first().innerText(),row.cuisineItems[0].description.zh);
       await page.waitForFunction(()=>[...document.querySelectorAll('#cuisine-pane .image-slot')].every(el=>el.dataset.state==='ready'));
@@ -117,17 +98,9 @@ try {
       await page.waitForFunction(()=>document.body.classList.contains('view-globe'));
       console.log(`Checked ${width}px: ${row.provinceId}`);
     }
-    if(!process.env.LIVE_VIDEO || width===390) assert.equal(requests.length,0,'YouTube stays untouched before activation');
+    assert.equal(requests.length,0,'Culture never contacts YouTube');
     assert.deepEqual(errors,[]);
-    console.log(`PASS ${width}px: ${entries.length} provinces, 227 decoded photos, food rows / culture photo fallbacks, ${readyThumbnails} rendered local thumbnails, two tabs, all video choices, bilingual MC copy, modal cleanup and layout.`);
+    console.log(`PASS ${width}px: ${entries.length} provinces, 231 decoded photos, 128 Culture rows and bilingual captions, ${readyThumbnails} local thumbnails, image viewer and no YouTube requests.`);
     await page.close();
   }
-} finally {
-  if(process.env.LIVE_VIDEO) await writeFile(process.env.VIDEO_RESULTS || '/tmp/vietnam-app-playback.json',JSON.stringify(playback,null,2));
-  await browser.close();
-}
-if(process.env.LIVE_VIDEO) {
-  console.log(`LIVE playback: ${playback.filter(r=>r.played).length}/${playback.length}.`);
-  assert.equal(playback.length,entries.reduce((count,[,row])=>count+(row.cultureVideo.url?1+(row.cultureVideo.alternatives?.length||0):0),0));
-  assert.equal(playback.filter(r=>!r.played).length,0,JSON.stringify(playback.filter(r=>!r.played)));
-}
+} finally { await browser.close(); }

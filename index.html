@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chạm Việt — Khám phá văn hóa Việt Nam</title>
+  <title>Chạm Việt — 34 miền, một dải ngân hà</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1420'/%3E%3Cpath fill='%23FFCD00' d='M32 12l4.7 14.4h15.1l-12.2 8.9 4.6 14.4L32 40.8l-12.2 8.9 4.6-14.4-12.2-8.9h15.1z'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,9 +22,9 @@
   <header class="masthead ui-layer">
     <span class="brand-mark"><img src="./public/images/logo.png" alt="Chạm Việt" /></span>
     <div>
-      <p class="eyebrow" id="eyebrow">BẢN ĐỒ VĂN HÓA · VIỆT NAM</p>
+      <p class="eyebrow" id="eyebrow">TINH HÀ VĂN HÓA · VIỆT NAM</p>
       <h1>Chạm Việt</h1>
-      <p class="sub" id="tagline">Chạm vào một dải non sông</p>
+      <p class="sub" id="tagline">Chạm một miền, sáng một vì sao.</p>
     </div>
   </header>
 
@@ -34,6 +34,20 @@
     <button type="button" data-language="zh" aria-pressed="false">中文</button>
   </nav>
 
+  <div id="galaxy-stars" class="galaxy-stars" role="group" aria-label="34 điểm đến / 34个目的地"></div>
+  <article id="star-preview" class="star-preview" hidden><img alt="" /><div><strong></strong><span></span></div></article>
+  <section class="galaxy-intro ui-layer" aria-labelledby="galaxy-title">
+    <p class="galaxy-overline">CHẠM VIỆT · 2026</p>
+    <h2 id="galaxy-title">34 miền<span>Một dải ngân hà</span></h2>
+    <p id="galaxy-copy">Mỗi miền đất, một ký ức. Mỗi điểm chạm, một vì sao trong tinh hà văn hóa Việt Nam.</p>
+    <p id="galaxy-progress" role="status" aria-live="polite">Đã chạm 00 / 34 miền</p>
+  </section>
+  <p id="diorama-progress" class="ui-layer"></p>
+  <div id="journey-title" aria-live="polite"><span>CHẠM VIỆT</span><strong id="journey-name"></strong></div>
+  <dialog id="destinations-dialog" class="destinations-dialog ui-layer" aria-labelledby="destination-title">
+    <header><div><p>CHẠM VIỆT</p><h2 id="destination-title">Bạn muốn chạm miền nào?</h2></div><button id="destinations-close" class="story-close" type="button" aria-label="Đóng / 关闭">×</button></header>
+    <div id="destination-list"></div>
+  </dialog>
   <section class="wheel-panel ui-layer" id="wheel-panel" aria-label="Vòng quay tỉnh thành">
     <button class="wheel-close story-close" id="wheel-close" data-modal-close type="button" aria-label="Đóng / 关闭">×</button>
     <div class="panel-scroll wheel-scroll" tabindex="0" role="region" aria-labelledby="wheel-title">
@@ -65,6 +79,8 @@
     <dialog id="roulette-dialog" class="roulette-dialog ui-layer" aria-label="Vòng quay tỉnh thành / 省市转盘"></dialog>
 
   <nav class="exploration-actions ui-layer" aria-label="Khám phá">
+    <button id="destinations-launch" type="button" aria-haspopup="dialog"><span aria-hidden="true">⌑</span><span id="destinations-label">34 điểm đến</span></button>
+    <button id="roulette-launch" type="button" aria-haspopup="dialog"><span aria-hidden="true">↻</span><span id="roulette-label">Để tinh hà dẫn lối</span></button>
     <button class="quiz-launch" id="quiz-launch" type="button" aria-haspopup="dialog">✦ <span id="quiz-launch-label">Thử tài</span></button>
     <button class="finale-launch" id="finale-launch" type="button" aria-label="Mở trống đồng Đông Sơn"><span aria-hidden="true">◉</span><span id="finale-launch-label">Trống đồng</span></button>
   </nav>
@@ -80,7 +96,7 @@
 
   <button class="back-button ui-layer" id="back-button" type="button" hidden>
     <span aria-hidden="true">←</span>
-    <span id="back-label">Về quả địa cầu</span>
+    <span id="back-label">Về tinh hà</span>
   </button>
 
   <section class="audio-controls ui-layer" aria-label="Điều khiển âm thanh">
@@ -148,23 +164,7 @@
 
   <p class="hint ui-layer" id="hint">Rê chuột để khám phá · kéo để xoay · lăn để thu phóng · chạm vào tỉnh để xem</p>
 
-  <!-- Giao diện phim 55 ngày đêm (?film=1975) -->
-  <div id="film-ui" hidden>
-    <div class="film-date"><span id="film-date-text"></span></div>
-    <p class="film-caption" id="film-caption"></p>
-    <div class="film-title" id="film-title">
-      <p class="film-title-eyebrow">Mùa Xuân 1975</p>
-      <h2>55 NGÀY ĐÊM</h2>
-    </div>
-    <div class="film-end" id="film-end">
-      <h2>NON SÔNG LIỀN MỘT DẢI</h2>
-      <p>30 · 4 · 1975</p>
-    </div>
-    <p class="film-note">Bản đồ theo địa giới 2025 · Cờ Giải phóng: nửa đỏ – nửa xanh, sao vàng · Thống nhất về mặt nhà nước: 2/7/1976</p>
-    <div class="film-fade" id="film-fade"></div>
-  </div>
-
-  <div class="loader" id="loader"><span>Đang dựng non sông…</span></div>
+  <div class="loader" id="loader"><span>Đang thắp sáng tinh hà…</span></div>
 
   <script type="module" src="main.js"></script>
 </body>

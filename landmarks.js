@@ -16,6 +16,7 @@ function mat(color, opts = {}) {
       ...(opts.emissive ? { emissive: opts.emissive, emissiveIntensity: opts.ei ?? 0.6 } : {}),
       ...(opts.transparent ? { transparent: true, opacity: opts.opacity ?? 0.5 } : {}),
     });
+    m.userData.sharedLandmark = true;
     matCache.set(key, m);
   }
   return m;
@@ -50,6 +51,7 @@ const sph = (g, r, c, x, y, z, o = {}) =>
 function anim(o, spec) {
   if (spec.type === 'pulse') {
     o.material = o.material.clone();
+    o.material.userData.sharedLandmark = false;
     spec.base = o.material.emissiveIntensity;
   }
   spec.basePos = o.position.clone();
@@ -69,7 +71,7 @@ export function animateLandmark(root, t) {
       case 'bob':      o.position.y = a.basePos.y + s * a.amp; break;
       case 'sway':     o.rotation.z = a.baseRot.z + s * a.amp; break;
       case 'swayX':    o.rotation.x = a.baseRot.x + s * a.amp; break;
-      case 'spin':     o.rotation.y += a.speed * 0.016; break;
+      case 'spin':     o.rotation.y = a.baseRot.y + t * a.speed; break;
       case 'drift':    o.position.x = a.basePos.x + s * a.amp;
                        o.position.y = a.basePos.y + Math.sin(t * a.speed * 0.7 + a.phase) * a.amp * 0.4; break;
       case 'breathe':  o.scale.copy(a.baseScale).multiplyScalar(1 + s * a.amp); break;
@@ -789,3 +791,10 @@ export const LANDMARKS = {
   'An Giang':        { title: 'Miếu Bà Chúa Xứ', desc: 'Điểm hành hương linh thiêng dưới chân núi Sam', build: angiang },
   'Cà Mau':          { title: 'Đất Mũi', desc: 'Nơi con tàu Tổ quốc hướng ra biển — cực Nam đất nước', build: camau },
 };
+
+// Only generated resources are disposed; cached palette materials remain reusable.
+export function disposeLandmark(root) {
+  const geometries=new Set(),materials=new Set();
+  root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m&&!m.userData.sharedLandmark)materials.add(m);});
+  for(const g of geometries)g.dispose();for(const m of materials)m.dispose();
+}

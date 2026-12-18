@@ -2,19 +2,9 @@
 
 Chỉnh nội dung trong [public/data/province-media.json](public/data/province-media.json). Giữ nguyên các khóa tỉnh và `provinceId`; dữ liệu khớp với 34 tỉnh/thành của bản đồ.
 
-App giữ đúng **hai tab Văn hóa và Ẩm thực**:
+App giữ đúng **hai tab Văn hóa và Ẩm thực**. Cả hai đều dùng danh sách ảnh + tiêu đề + lời dẫn Việt–Trung. `cultureImages` luôn điều khiển gallery Văn hóa; `cuisineItems` điều khiển Ẩm thực. `cultureTitle` và `cultureIntro` là tiêu đề và giới thiệu chung, xuất hiện một lần phía trên bộ ảnh. Ảnh đầu tiên của mỗi mảng làm thumbnail tương ứng.
 
-- **Ẩm thực:** từng ảnh món ăn đi cùng tên món và lời dẫn riêng, lấy từ `cuisineItems`. Ảnh đầu tiên làm thumbnail cho thẻ Ẩm thực.
-- **Văn hóa có video:** lời dẫn ngắn đặt trước khung phát. Nếu có nhiều video, dùng bộ chọn để đổi video; mỗi lần chỉ có một khung phát.
-- **Văn hóa chưa có video:** hiển thị `cultureImages`, gồm ảnh cảnh sắc/văn hóa với lời dẫn riêng. Không thêm tab thứ ba. Ảnh văn hóa của các tỉnh đã có video vẫn được lưu để dùng về sau, nhưng không hiện thành bộ ảnh trong tab này.
-
-## Tư liệu đã nhập
-
-Ngày 14/12/2026, đã tải 227 ảnh gốc từ thư mục Drive do nhóm cung cấp vào [public/images/provinces/](public/images/provinces/): 101 ảnh ẩm thực và 126 ảnh văn hóa/cảnh sắc. Mỗi ảnh được gắn đúng tỉnh theo thư mục gốc, có tên và lời dẫn Việt–Trung. Không gán tác giả hoặc giấy phép khi tư liệu không cung cấp thông tin này; `image.source` trỏ về ảnh gốc trên Drive. Giao diện giới thiệu không hiển thị nhãn tư liệu hoặc liên kết nguồn; metadata nguồn vẫn được giữ để biên tập.
-
-39 liên kết YouTube được lấy từ cả văn bản, hyperlink và thẻ liên kết của ba Docs Ngọc Anh, Thảo Linh, Tuấn Anh. Các tỉnh Điện Biên, Lai Châu, Lạng Sơn, Cà Mau chưa có link trong Docs nên dùng bộ ảnh Văn hóa. Thư mục Hải Phòng chưa có ảnh; tab Ẩm thực hiển thị trạng thái trống. Huế chỉ có ảnh món ăn. Thumbnail Văn hóa Hải Phòng và Huế dùng ảnh poster từ chính video đang cấu hình, lưu local trong [public/images/video-thumbnails/](public/images/video-thumbnails/). Hai ảnh poster này bổ sung cho 227 ảnh gốc Drive.
-
-Nguồn từng tỉnh, toàn bộ liên kết video gốc, tiêu đề YouTube và kết quả kiểm tra phát local được ghi trong [data/media-import-report.json](data/media-import-report.json). Các kết quả kiểm tra là tại thời điểm chạy, không bảo đảm video của bên thứ ba luôn khả dụng.
+Ngày 18/12/2026 đã đối chiếu lại 34 thư mục Drive và ba Docs, thêm đúng năm ảnh mới của Hải Phòng và Huế. Hiện cấu hình dùng 128 ảnh Văn hóa, 103 ảnh Ẩm thực. Ảnh “nhã nhạc Đồng Nai” chưa xác định được địa điểm được giữ trên đĩa nhưng loại khỏi gallery. Xem [báo cáo nguồn và các phần còn thiếu](data/culture-gallery-audit.json). Không dùng poster YouTube cho bất kỳ thẻ Văn hóa nào.
 
 ## Ảnh món ăn hoặc ảnh văn hóa
 
@@ -39,32 +29,11 @@ Mỗi ảnh có lời dẫn riêng, ưu tiên một đến hai câu rõ ràng, p
 
 Hàng ảnh và chữ so le trên desktop; mobile luôn đặt ảnh trước lời dẫn. Ảnh giữ đúng tỷ lệ, không cắt nội dung. Nhấp ảnh để phóng to; Escape đóng ảnh và trả về panel đang xem. Nếu ảnh lỗi, lời dẫn và các hàng còn lại vẫn hiển thị.
 
-Đường dẫn tương đối tính từ trang HTML gốc. JPEG, PNG, WebP, AVIF được phục vụ trực tiếp. Có thể thêm `image.attribution` và `image.license` khi biết chính xác; chúng hiển thị dưới ảnh. `cultureImage` chỉ điều khiển thumbnail của thẻ Văn hóa, độc lập với khung video và bộ ảnh. Để URL trống khi không có ảnh phù hợp.
+Đường dẫn tương đối tính từ trang HTML gốc. JPEG, PNG, WebP, AVIF được phục vụ trực tiếp. Có thể thêm `image.attribution` và `image.license` khi biết chính xác; chúng hiển thị dưới ảnh. Thumbnail Văn hóa luôn lấy ảnh đầu tiên từ `cultureImages`; `cultureImage` trong JSON chỉ là bản tương thích cho công cụ biên tập cũ. Để URL trống khi không có ảnh phù hợp.
 
-## Video Văn hóa
+## Metadata video cũ
 
-```json
-{
-  "cultureVideo": {
-    "url": "https://www.youtube.com/watch?v=VIDEO_ID",
-    "title": { "vi": "Tên video", "zh": "视频标题" },
-    "description": { "vi": "Lời dẫn trước khi xem.", "zh": "播放前的简短介绍。" },
-    "source": "https://www.youtube.com/watch?v=VIDEO_ID",
-    "documentSource": "https://docs.google.com/document/d/DOCUMENT_ID/edit",
-    "alternatives": [
-      {
-        "url": "https://youtu.be/ANOTHER_ID",
-        "title": { "vi": "Video thứ hai", "zh": "第二个视频" },
-        "description": { "vi": "Lời dẫn riêng của video thứ hai.", "zh": "第二个视频的介绍。" }
-      }
-    ]
-  }
-}
-```
-
-Thay ID mẫu bằng ID video thật có 11 ký tự. Hỗ trợ `watch`, `youtu.be`, `embed` và `shorts`. Có thể giữ mốc bắt đầu từ tài liệu, ví dụ `&t=189s`; app chỉ chuyển mốc thời gian hợp lệ vào trình phát, bỏ các tham số playlist, radio và autoplay từ link gốc. Riêng video Hà Tĩnh hiện mở từ đầu vì mốc nhúng 3:09 gây màn hình đen trong các lượt kiểm tra local; mốc gợi ý vẫn có trong lời dẫn và link nguồn. Video phụ cũng cần tiêu đề và lời dẫn riêng. Đặt `cultureVideo.url` rỗng, không có video phụ, để dùng ảnh thay thế.
-
-YouTube chỉ được kết nối sau khi nhấn **Mở trình phát video**; video không tự phát. Trình phát dùng `youtube-nocookie.com`, truyền origin/referrer của trang, cho phép toàn màn hình và phát trong trang trên mobile. SDK YouTube được tải khi kích hoạt để nhận sự kiện sẵn sàng, phát/dừng và lỗi nhúng. Khi video bị chặn hoặc không tải được, app hiện liên kết **Mở trên YouTube** để xem trực tiếp. Đổi video, đổi ngôn ngữ, chuyển tab hay đóng panel đều hủy player cũ để âm thanh không tiếp tục chạy.
+`cultureVideo` được giữ để truy xuất nguồn lịch sử, không dùng trong renderer. Không có player, bộ chọn hoặc request tới YouTube trong Culture. Thêm ảnh vào `cultureImages` thay vì chỉnh video. Mỗi ảnh phải có `image.source`, `image.driveFileId`, `documentSource` và đủ cặp `vi`/`zh`; không lấy giới thiệu tỉnh làm caption ảnh.
 
 ## Chạy và kiểm tra
 
@@ -80,10 +49,10 @@ Với Playwright/Chromium đã cài:
 ```bash
 node tests/story-media-browser.mjs
 node tests/province-media-browser.mjs
-LIVE_VIDEO=1 node tests/province-media-browser.mjs
+node tests/province-scene-browser.mjs
 ```
 
-`PLAYWRIGHT_MODULE`, `CHROME_BIN`, `BASE_URL`, `MEDIA_SCREENSHOTS` cho phép dùng trình duyệt/server có sẵn. Dùng `MEDIA_PROVINCES=ha-tinh MEDIA_VIEWPORT=desktop` để chỉ kiểm tra một tỉnh khi cần thử lại video. Test thông thường kiểm tra 34 tỉnh, hai ngôn ngữ, đúng hai tab, toàn bộ 227 ảnh, bố cục desktop/mobile, phóng ảnh và vòng đời player. `LIVE_VIDEO=1` kiểm tra thật cả 39 video qua giao diện app, chờ trạng thái phát và thời gian video tăng; cần mạng và có thể mất vài phút. Kết quả mặc định ghi ra `/tmp/vietnam-app-playback.json`; dùng `VIDEO_RESULTS` để đổi nơi lưu.
+`PLAYWRIGHT_MODULE`, `CHROME_BIN`, `BASE_URL`, `MEDIA_SCREENSHOTS` cho phép dùng trình duyệt/server có sẵn. `MEDIA_PROVINCES=hai-phong MEDIA_VIEWPORT=desktop` giới hạn lượt chạy. Kiểm tra thực tế decode ảnh, cả hai ngôn ngữ, modal, tỷ lệ tự nhiên và bố cục cho 34 tỉnh. `tests/province-scene-browser.mjs` kiểm tra khung hình, các polygon rời, landmark và idle bằng cảnh WebGL thật.
 
 ## Câu hỏi ABCD
 

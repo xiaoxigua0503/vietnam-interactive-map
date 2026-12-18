@@ -9,12 +9,7 @@ try {
     const page = await browser.newPage({viewport:{width,height:width===390?844:1000},reducedMotion:'reduce'});
     const errors=[], youtube=[];
     page.on('pageerror', error=>errors.push(error.message));
-    // Exercise our lifecycle without relying on third-party availability or playback.
-    await page.route('https://www.youtube.com/iframe_api', async route => route.fulfill({contentType:'application/javascript',body:`window.YT={Player:class{constructor(frame,options){this.frame=frame;this.options=options;window.mediaTestPlayer=this;setTimeout(()=>options.events.onReady(),0)}destroy(){this.frame.remove();if(window.mediaTestPlayer===this)window.mediaTestPlayer=null}}};window.onYouTubeIframeAPIReady();`}));
-    await page.route('https://www.youtube-nocookie.com/**', async route=>{
-      youtube.push(route.request().url());
-      await route.fulfill({status:200,contentType:'text/html',body:'<p>Test player</p>'});
-    });
+    page.on('request', request => { if (/youtube|ytimg/i.test(request.url())) youtube.push(request.url()); });
     await page.goto(process.env.BASE_URL || 'http://localhost:4173', {waitUntil:'domcontentloaded'});
     await page.locator('#loader.done').waitFor({state:'attached'});
     await page.evaluate(async()=>{
@@ -98,59 +93,17 @@ try {
         }
       }
       await page.locator('[data-story-kind="culture"]').click();
-      assert.equal(await page.locator('#culture-pane .image-slot').count(),0);
-      assert.equal(await page.locator('#culture-pane .video-slot').count(),1);
-      assert.equal(await page.locator('#culture-description p').count(),2);
-      assert.equal(await page.locator('#culture-heading').innerText(),'文化标题');
-      assert.equal(await page.locator('#culture-pane b').count(),0);
-      assert.equal(await page.locator('.media-slot-label,.media-field').count(),0);
+      assert.ok(await page.locator('#culture-pane .image-slot').count()>0);
+      assert.equal(await page.locator('#culture-pane .video-slot, #culture-pane iframe, .culture-video-select').count(),0);
+      assert.notEqual(await page.locator('#culture-heading').innerText(),'文化标题','Archived video title cannot override the gallery');
       await page.locator('#story-close').click();
       await page.locator('#back-button').click();
       await page.waitForFunction(()=>document.body.classList.contains('view-globe'));
       console.log(`PASS ${width}px: ${count} pairs, both languages, layout, order, image ratios, optional text, viewer and scrolling.`);
     }
     assert.equal(youtube.length,0,'No unactivated player requests');
-    // Culture fallback, invalid URL, activation, fallback, language/tab/close cleanup.
-    const name=cases[1].name;
-    const index=await page.evaluate(async name=>(await import('./province-shapes.js')).PROVINCE_SHAPES.findIndex(p=>p.name===name),name);
-    await page.locator(`[data-province-index="${index}"]`).dispatchEvent('click');
-    await page.locator('#back-button').waitFor({state:'visible'});
-    await page.evaluate(async name=>{
-      const item=(await import('./province-stories.js')).PROVINCE_STORIES[name].culture;
-      item.video.description={vi:'',zh:''}; item.intro={vi:'Fallback intro',zh:'后备介绍'};item.significance={vi:'Fallback significance',zh:'后备意义'};
-      item.video.url='https://youtube.com.evil.example/watch?v=M7lc1UVf-VE';
-    },name);
-    await page.locator('#explore-culture').click();
-    assert.equal(await page.locator('#culture-description p').count(),2);
-    assert.equal(await page.locator('#culture-media .media-video-activate:disabled').count(),1);
-    await page.evaluate(async name=>{(await import('./province-stories.js')).PROVINCE_STORIES[name].culture.video.url='https://youtu.be/M7lc1UVf-VE?autoplay=1';},name);
-    for(const action of ['failure','api-error','language','tab','close']){
-      await page.locator('[data-story-kind="cuisine"]').click();
-      await page.locator('[data-story-kind="culture"]').click();
-      await page.locator('#culture-media .media-video-activate').click();
-      await page.locator('#culture-media iframe').waitFor({state:'attached'});
-      const embed = new URL(await page.locator('iframe').getAttribute('src'));
-      assert.equal(embed.origin, 'https://www.youtube-nocookie.com');
-      assert.equal(embed.pathname, '/embed/M7lc1UVf-VE');
-      assert.equal(embed.searchParams.get('autoplay'), '0');
-      assert.equal(embed.searchParams.get('enablejsapi'), '1');
-      assert.equal(embed.searchParams.get('origin'), new URL(page.url()).origin);
-      if(action==='failure') await page.locator('#culture-media .media-tools button').click();
-      if(action==='api-error') {
-        await page.waitForFunction(()=>Boolean(window.mediaTestPlayer));
-        await page.evaluate(()=>window.mediaTestPlayer.options.events.onError({data:101}));
-        assert.equal(await page.locator('#culture-media .video-slot').getAttribute('data-error-code'),'101');
-        assert.equal(await page.locator('#culture-media .media-source').getAttribute('href'),'https://youtu.be/M7lc1UVf-VE?autoplay=1');
-      }
-      if(action==='language') await page.locator('[data-story-language="vi"]').click();
-      if(action==='tab') await page.locator('[data-story-kind="cuisine"]').click();
-      if(action==='close') await page.locator('#story-close').click();
-      // Native dialog close events are queued; wait for the existing close cleanup.
-      await page.waitForFunction(()=>!document.querySelector('#story-dialog iframe'));
-      assert.equal(await page.locator('iframe').count(),0,`${action} removes iframe`);
-    }
     assert.deepEqual(errors,[]);
-    console.log(`PASS ${width}px: culture fallback, invalid URL, safe activated embed, failure fallback, language/tab/close player cleanup; no page errors.`);
+    assert.equal(youtube.length,0,'Archived video metadata never creates requests');
     await page.close();
   }
 } finally {await browser.close();}

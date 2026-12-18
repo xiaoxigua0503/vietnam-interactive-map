@@ -29,32 +29,6 @@ export function youTubeStartSeconds(value) {
   return match ? Math.min(Number(match[1] || 0) * 3600 + Number(match[2] || 0) * 60 + Number(match[3] || 0), 86400) : 0;
 }
 
-// Load the official SDK only after the presenter activates a video. The API's
-// onError event detects disabled embedding, removed videos and player errors.
-let youTubeAPI;
-function loadYouTubeAPI() {
-  if (window.YT?.Player) return Promise.resolve(window.YT);
-  if (youTubeAPI) return youTubeAPI;
-  youTubeAPI = new Promise((resolve, reject) => {
-    const previous = window.onYouTubeIframeAPIReady;
-    const script = document.createElement('script');
-    const timeout = setTimeout(() => finish(new Error('YouTube API timeout')), 20000);
-    function finish(error) {
-      clearTimeout(timeout);
-      script.onerror = null;
-      if (window.onYouTubeIframeAPIReady === ready) window.onYouTubeIframeAPIReady = previous;
-      if (error) { script.remove(); reject(error); }
-      else resolve(window.YT);
-    }
-    function ready() { finish(); if (typeof previous === 'function') previous(); }
-    window.onYouTubeIframeAPIReady = ready;
-    script.src = 'https://www.youtube.com/iframe_api';
-    script.onerror = () => finish(new Error('YouTube API unavailable'));
-    document.head.append(script);
-  }).catch(error => { youTubeAPI = null; throw error; });
-  return youTubeAPI;
-}
-
 function node(tag, className, content) {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -92,62 +66,6 @@ export function renderImageSlot(slot, { host, field, text, language, compact = f
   return () => { active = false; img.onload = img.onerror = null; img.removeAttribute('src'); figure.remove(); };
 }
 
-export function renderVideoSlot(slot, { host, field, text, language }) {
-  const figure = node('figure', 'media-slot video-slot'); figure.dataset.mediaField = field;
-  const stage = node('div', 'media-stage video-stage');
-  const id = parseYouTubeId(slot?.url);
-  const button = node('button', 'media-video-activate'); button.type = 'button';
-  const icon = node('span', 'media-play-icon', '▶'); icon.setAttribute('aria-hidden', 'true');
-  const title = localized(slot?.title, language) || text.videoTitle;
-  const configured = typeof slot?.url === 'string' && slot.url.trim();
-  button.append(icon, node('strong', '', title), node('span', '', id ? text.activateVideo : configured ? text.invalidVideo : text.emptyVideo));
-  button.disabled = !id; button.setAttribute('aria-label', `${text.activateVideo}: ${title}`);
-  if (!id) button.removeAttribute('aria-label');
-  stage.append(button); figure.append(stage); host.append(figure);
-  let active = true, frame, timer, player, failed = false;
-  const tools = node('div', 'media-tools');
-  const fallback = (code) => {
-    if (!active || failed) return;
-    failed = true;
-    clearTimeout(timer);
-    if (player) { player.destroy(); player = null; }
-    if (frame) { frame.onload = frame.onerror = null; frame.remove(); }
-    tools.remove();
-    stage.replaceChildren(node('p', 'media-video-error', text.videoFailed)); figure.dataset.state = 'failed';
-    if (typeof code === 'number') figure.dataset.errorCode = String(code);
-    const link = node('a', 'media-source', text.openYouTube);
-    link.href = slot.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; stage.append(link);
-  };
-  button.addEventListener('click', () => {
-    if (!active || !id || frame) return;
-    figure.dataset.state = 'loading';
-    const status = node('span', 'media-video-loading', text.mediaLoading); status.setAttribute('role', 'status');
-    frame = node('iframe'); frame.title = title;
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.onload = () => { if (!active || failed) return; status.remove(); if (figure.dataset.state === 'loading') figure.dataset.state = 'loaded'; };
-    frame.onerror = () => fallback();
-    // Only this explicit activation creates a frame or contacts YouTube. Incoming
-    // URL parameters never pass through to the player; playback requires Play.
-    const params = new URLSearchParams({ autoplay: '0', rel: '0', playsinline: '1', enablejsapi: '1', origin: location.origin });
-    const start = youTubeStartSeconds(slot.url);
-    if (start) params.set('start', String(start));
-    frame.src = `https://www.youtube-nocookie.com/embed/${id}?${params}`;
-    stage.replaceChildren(frame, status);
-    const unavailable = node('button', '', text.videoUnavailable); unavailable.type = 'button'; unavailable.addEventListener('click', () => fallback()); tools.append(unavailable); figure.append(tools);
-    timer = setTimeout(() => fallback(), 30000);
-    loadYouTubeAPI().then(api => {
-      if (!active || failed) return;
-      player = new api.Player(frame, { events: {
-        onReady: () => { if (!active || failed) return; clearTimeout(timer); status.remove(); figure.dataset.state = 'ready'; },
-        onStateChange: event => { if (!active || failed) return; if (event.data === 1) figure.dataset.state = 'playing'; else if (event.data === 2) figure.dataset.state = 'paused'; },
-        onError: event => fallback(event.data),
-      } });
-    }).catch(() => fallback());
-  });
-  return () => { active = false; clearTimeout(timer); if (player) player.destroy(); if (frame) { frame.onload = frame.onerror = null; frame.remove(); } figure.remove(); };
-}
-
 // Paragraphs are always plain text, including strings that resemble HTML.
 export function renderParagraphs(host, value) {
   host.replaceChildren();
@@ -157,39 +75,23 @@ export function renderParagraphs(host, value) {
 }
 
 export function renderCulture(item, { heading, video, description, text, language }) {
-  let cleanup = () => {};
-  const choices = [item.video, ...(item.video?.alternatives || [])].filter(slot => parseYouTubeId(slot?.url));
-  const select = choices.length > 1 ? node('select', 'culture-video-select') : null;
-  if (select) {
-    select.setAttribute('aria-label', text.chooseVideo);
-    choices.forEach((slot, i) => { const option = node('option', '', localized(slot.title, language)); option.value = String(i); select.append(option); });
-    select.addEventListener('change', () => render(choices[Number(select.value)]));
-  }
-  function render(slot) {
-    cleanup(); video.replaceChildren();
-    heading.textContent = localized(slot?.title, language) || localized(item.title, language);
-    const copy = localized(slot?.description, language);
-    const fallback = [localized(item.intro, language), localized(item.significance, language)].filter(Boolean).join('\n\n');
-    renderParagraphs(description, copy.trim() ? copy : fallback || text.culturePending);
-    if (choices.length || slot?.url?.trim()) {
-      if (select) video.append(select);
-      cleanup = renderVideoSlot(slot, { host: video, field: 'cultureVideo', text, language });
-    } else {
-      // Only provinces without a supplied video use photos in the Culture tab.
-      cleanup = renderCuisineItems(item.images, { host: video, text: { ...text, cuisineEmpty: text.cultureImagesEmpty, imageTitle: text.cultureImagesTitle }, language });
-    }
-  }
-  render(choices[0] || item.video);
-  return () => { cleanup(); video.replaceChildren(); description.replaceChildren(); };
+  heading.textContent = localized(item.title, language);
+  renderParagraphs(description, localized(item.intro, language));
+  const cleanup = renderCuisineItems(item.images, {
+    host: video, field: 'cultureImages',
+    text: { ...text, cuisineEmpty: text.cultureImagesEmpty, imageTitle: text.cultureImagesTitle }, language,
+  });
+  return () => { cleanup(); description.replaceChildren(); };
 }
 
 export function configuredCuisineItems(items) {
   return (Array.isArray(items) ? items : []).filter(item => typeof item?.image?.url === 'string' && item.image.url.trim());
 }
 
-export function renderCuisineItems(items, { host, text, language }) {
+export function renderCuisineItems(items, { host, text, language, field = 'cuisineItems' }) {
   const pairs = configuredCuisineItems(items);
   host.replaceChildren();
+  host.classList.add('cuisine-items');
   if (!pairs.length) {
     host.append(node('p', 'cuisine-empty story-copy', text.cuisineEmpty));
     return () => host.replaceChildren();
@@ -217,7 +119,7 @@ export function renderCuisineItems(items, { host, text, language }) {
     const row = node('article', 'cuisine-row');
     // Always image first in reading order; CSS alone changes desktop placement.
     const imageHost = node('div', 'cuisine-image'); row.append(imageHost);
-    cleanups.push(renderImageSlot(item.image, { host: imageHost, field: `cuisineItems[${index}].image`, text, language, onView }));
+    cleanups.push(renderImageSlot(item.image, { host: imageHost, field: `${field}[${index}].image`, text, language, onView }));
     const copy = node('div', 'cuisine-copy');
     const title = localized(item.title, language);
     if (title.trim()) copy.append(node('h3', '', title));

@@ -57,7 +57,7 @@ export function createFinale({ reducedMotion, onExit, onStartAudio, onStopAudio,
   const replay = host.querySelector('.finale-replay');
   const title = host.querySelector('.finale-title');
   const credit = document.createElement('div'); credit.className = 'finale-credit';
-  credit.innerHTML = '<a href="https://commons.wikimedia.org/wiki/File:Trong_Dong_Ngoc_Lu.svg" target="_blank" rel="noopener">Ngọc Lũ artwork · Ebaychatter0</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · adapted';
+  credit.innerHTML = '<a href="https://commons.wikimedia.org/wiki/File:Trong_Dong_Ngoc_Lu.svg" target="_blank" rel="noopener"></a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener"></a> ';
   host.appendChild(credit);
   replay.disabled = true;
   // Keep keyboard navigation inside the overlay; restore existing inert state on exit.

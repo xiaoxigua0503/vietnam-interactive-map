@@ -1015,7 +1015,7 @@ body.roulette-shortcut-open .roulette-dialog .wheel-panel { display:flex; flex-d
   .story-action:hover,.story-action:hover .media-thumbnail img,.quiz-option:hover:not(:disabled) { transform:none; }
 }
 
-/* Each cuisine pair is a complete row; natural image ratios preserve the photo. */
+/* Culture and cuisine share complete alternating rows with uncropped photos. */
 .cuisine-items { display:flex; flex-direction:column; gap:clamp(26px,4vw,42px); min-width:0; }
 .cuisine-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(20px,3vw,32px); align-items:center; min-width:0; }
 .cuisine-row > * { min-width:0; }
@@ -1037,3 +1037,86 @@ body.roulette-shortcut-open .roulette-dialog .wheel-panel { display:flex; flex-d
   .cuisine-row { grid-template-columns:minmax(0,1fr); gap:16px; }
   .cuisine-row:nth-child(even) .cuisine-image,.cuisine-row:nth-child(even) .cuisine-copy { grid-column:auto; grid-row:auto; }
 }
+
+/* 34 miền — Một dải ngân hà. Shared modal typography/media remain intact. */
+:root { --galaxy-gold:#d9bb83; --galaxy-jade:#98bfb0; }
+body.galaxy-experience { background:#050d16; color:#f2ead9; }
+.galaxy-experience .eyebrow {color:var(--galaxy-gold);font-size:9px;letter-spacing:.24em;}
+.galaxy-experience .brand-mark {width:54px;height:54px;flex-basis:54px;border-color:#ae8f5666;background:#14232b;border-radius:50%;box-shadow:none;}
+.galaxy-experience .masthead h1 {font-size:29px;letter-spacing:-.06em;}
+.galaxy-experience .masthead .sub {font-size:10px;color:#a6b8b8;max-width:330px;}
+.galaxy-experience .masthead {top:32px;left:44px;}
+.galaxy-experience .language-switch {top:33px;right:44px;background:#0a1823b3;border-color:#b7985d38;}
+.galaxy-experience .language-switch button[aria-pressed="true"] {background:#aa8a5330;color:#f0d3a0;}
+.galaxy-experience .wheel-panel {display:none;}
+.galaxy-experience .roulette-dialog .wheel-panel {display:flex;}
+.galaxy-intro {position:fixed;left:56px;bottom:170px;width:292px;z-index:3;pointer-events:none;transition:opacity .6s,transform .8s;}
+.galaxy-overline {font-size:9px;letter-spacing:.32em;color:#b89c6c;margin-bottom:22px;}
+#galaxy-title {font-family:Georgia,'Noto Serif SC',serif;font-weight:400;line-height:1.02;font-size:clamp(56px,6.4vw,96px);letter-spacing:-.055em;color:#f4ead7;}
+#galaxy-title span {display:block;font-family:'Be Vietnam Pro',sans-serif;font-size:clamp(19px,2vw,27px);font-weight:400;line-height:1.4;letter-spacing:-.035em;margin-top:13px;color:#d7c5a0;}
+#galaxy-copy {font-size:12px;line-height:1.9;color:#a2b5b4;margin-top:23px;max-width:275px;}
+#galaxy-progress {font-size:11px;letter-spacing:.06em;color:#d6b984;margin-top:30px;padding-top:17px;border-top:1px solid #b69a633b;width:max-content;}
+.view-map .galaxy-intro,.view-leaving .galaxy-intro {opacity:0;transform:translateY(20px);visibility:hidden;}
+.galaxy-stars {position:fixed;inset:0;z-index:2;pointer-events:none;}
+.destination-star {position:absolute;left:0;top:0;width:44px;height:44px;background:transparent;border:0;border-radius:50%;pointer-events:auto;cursor:pointer;outline:none;}
+.destination-star:focus-visible {outline:1px solid #dac08a;outline-offset:1px;background:#b4974920;}
+.destination-star:hover {background:radial-gradient(circle,#f3d39412,transparent 65%);}
+.star-preview {position:fixed;z-index:6;width:220px;pointer-events:none;background:linear-gradient(120deg,#14282cf2,#07131bed);border:1px solid #b7985d55;border-radius:3px 17px 17px 17px;box-shadow:0 14px 55px #0008;overflow:hidden;}
+.star-preview img {width:100%;height:115px;object-fit:cover;opacity:.9;display:block;}
+.star-preview div {padding:13px 16px 15px;}.star-preview strong {display:block;font-size:16px;font-weight:600;color:#eedbb8;}.star-preview span {display:block;margin-top:7px;font-size:9px;color:#9bb8af;letter-spacing:.08em;}
+.galaxy-experience .exploration-actions {top:auto;bottom:34px;right:44px;left:auto;transform:none;flex-direction:row;gap:9px;}
+.galaxy-experience .exploration-actions > button {position:static!important;background:#0b1b25bd;border:1px solid #9c88533d;border-radius:30px;min-height:46px;padding:12px 17px;color:#c9c6ae;font-size:11px;box-shadow:none;backdrop-filter:blur(8px);}
+.galaxy-experience .exploration-actions > button:hover {border-color:#d2af73;color:#f1d4a2;background:#1c3031;}
+.galaxy-experience #roulette-launch {border-color:#cda96a88;color:#edce97;background:linear-gradient(120deg,#76603b30,#2b444238);}
+.galaxy-experience .audio-controls {bottom:26px;left:45px;right:auto;top:auto;width:230px;background:transparent;border:0;border-radius:0;padding:5px 0;backdrop-filter:none;}
+.galaxy-experience .audio-toggle {font-size:9px;color:#b6c9bd;min-height:25px;}
+.galaxy-experience .audio-row {grid-template-columns:70px 1fr;}
+.galaxy-experience .audio-row input {height:16px;}
+.galaxy-experience .audio-row + .audio-row {margin-top:3px;}
+.galaxy-experience .hint {bottom:110px;font-size:9px;letter-spacing:.1em;color:#6d8b8e;left:auto;right:45px;transform:none;max-width:600px;text-align:right;}
+.galaxy-experience .card {left:44px;bottom:137px;width:322px;max-height:calc(100dvh - 280px);border:1px solid #b69b6340;background:linear-gradient(135deg,#10262bdd,#07131dcc);border-radius:4px 24px 24px 24px;box-shadow:none;backdrop-filter:blur(14px);padding:5px;}
+.galaxy-experience .card .panel-scroll {max-height:calc(100dvh - 300px);padding:22px;}
+.galaxy-experience .card-type {background:none;padding:0;color:#a8bcb0;letter-spacing:.16em;font-size:8px;}
+.galaxy-experience .card-name {color:#eed8ad;font-family:Georgia,'Noto Serif SC',serif;font-weight:400;font-size:36px;line-height:1.12;margin-top:12px;}
+.galaxy-experience .card-desc {font-size:11px;line-height:1.9;color:#a5b7b4;}
+.galaxy-experience .culture-highlight {background:transparent;border:0;border-top:1px solid #9c88532c;border-radius:0;padding:16px 0 0;margin-top:18px;}
+.galaxy-experience .card-highlight-title {font-size:12px;}
+.galaxy-experience .card-highlight-desc {font-size:10px;line-height:1.8;}
+.galaxy-experience .culture-label {font-size:8px;color:#a0bdac;letter-spacing:.14em;}
+.galaxy-experience .map-link {display:none;}
+.galaxy-experience .card-actions {gap:10px;}
+.galaxy-experience .story-action {border-color:#8e8a554d;border-radius:3px 13px 13px 13px;background:#112a2e;}
+.galaxy-experience .story-action .media-thumbnail {height:68px;}
+.galaxy-experience .story-action > span:last-child {font-size:9px;padding:10px 8px;}
+.galaxy-experience .back-button {top:114px;left:44px;font-size:10px;border-color:#b89c6b50;color:#d8c195;background:#10232a9c;min-height:40px;}
+.galaxy-experience.view-travelling::after {display:none;}
+#journey-title {position:fixed;z-index:7;pointer-events:none;left:50%;top:26%;transform:translate(-50%,-50%);text-align:center;opacity:0;transition:opacity .25s;}
+#journey-title > span {display:block;font-size:8px;letter-spacing:.5em;color:#b9a47d;margin-bottom:14px;}
+#journey-title strong {display:block;font-family:Georgia,'Noto Serif SC',serif;font-weight:400;font-size:clamp(30px,4.5vw,64px);color:#edddbb;letter-spacing:-.04em;text-shadow:0 4px 30px #000;}
+.view-travelling #journey-title {animation:journey-name 2.4s both;}
+@keyframes journey-name {0%{opacity:0;filter:blur(5px);transform:translate(-50%,-40%);}18%,65%{opacity:1;filter:blur(0);transform:translate(-50%,-50%);}100%{opacity:0;filter:blur(0);transform:translate(-50%,-60%);}}
+.destinations-dialog {margin:auto;width:min(680px,calc(100vw - 28px));max-height:calc(100dvh - 40px);padding:28px;background:#0b1c25;border:1px solid #9d84594f;border-radius:6px 26px 26px 26px;color:#e9dbbf;}
+.destinations-dialog::backdrop {background:#020812d9;backdrop-filter:blur(10px);}
+.destinations-dialog header {display:flex;justify-content:space-between;gap:16px;margin-bottom:22px;}.destinations-dialog header p {font-size:8px;letter-spacing:.3em;color:#b2986c;margin-bottom:9px;}.destinations-dialog h2 {font-size:23px;font-weight:400;}
+#destination-list {display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px;max-height:65dvh;overflow:auto;}
+#destination-list button {text-align:left;min-height:44px;border:0;border-bottom:1px solid #8d805329;background:transparent;color:#adc0b5;font:inherit;font-size:11px;cursor:pointer;padding:10px 0;}
+#destination-list button:hover,#destination-list button:focus-visible {color:#f2d19a;background:#c0a16c0c;outline:1px solid #b0986455;}
+@media(min-width:1700px){.galaxy-intro{left:5vw;width:330px;bottom:22vh;}.galaxy-experience .card{width:355px;left:5vw;}.galaxy-experience .masthead{left:5vw;}.galaxy-experience .audio-controls{left:5vw;}}
+@media(max-width:700px){
+ .galaxy-experience .masthead{top:21px;left:20px;gap:10px;max-width:calc(100vw - 115px);}.galaxy-experience .brand-mark{width:39px;height:39px;flex-basis:39px;}.galaxy-experience .masthead h1{font-size:23px;}.galaxy-experience .masthead .eyebrow{font-size:6px;letter-spacing:.15em;}.galaxy-experience .masthead .sub{display:none;}.galaxy-experience .language-switch{top:21px;right:17px;}
+ .galaxy-intro{left:24px;bottom:186px;width:calc(100vw - 48px);}.galaxy-overline{margin-bottom:11px;font-size:7px;}.galaxy-intro #galaxy-title{font-size:58px;}.galaxy-intro #galaxy-title span{font-size:22px;margin-top:7px;}#galaxy-copy{font-size:10px;margin-top:13px;max-width:310px;line-height:1.7;}#galaxy-progress{font-size:9px;margin-top:15px;padding-top:11px;}
+ .galaxy-experience .exploration-actions{bottom:84px;left:20px;right:20px;display:grid;grid-template-columns:1fr 1fr;gap:7px;}.galaxy-experience .exploration-actions>button{min-height:39px;padding:8px 9px;font-size:9px;justify-content:center;}.galaxy-experience #roulette-launch{grid-column:2;grid-row:1;}
+ .galaxy-experience .audio-controls{bottom:15px;left:25px;right:auto;top:auto;width:150px;}.galaxy-experience .audio-row{grid-template-columns:59px 1fr;}.galaxy-experience .audio-toggle{font-size:8px;min-height:20px;}.galaxy-experience .hint{display:none;}
+ .galaxy-experience .card{left:17px;right:17px;bottom:184px;width:auto;max-height:245px;border-radius:3px 18px 18px 18px;}.galaxy-experience .card .panel-scroll{max-height:233px;padding:16px;}.galaxy-experience .card-name{font-size:28px;margin-top:8px;}.galaxy-experience .card-desc{font-size:10px;line-height:1.7;margin-top:7px;}.galaxy-experience .culture-highlight{display:none;}.galaxy-experience .card-actions{margin-top:13px;}.galaxy-experience .story-action .media-thumbnail{height:50px;}.galaxy-experience .story-action>span:last-child{padding:8px 7px;font-size:9px;}.galaxy-experience .back-button{top:85px;left:20px;min-height:36px;padding:7px 11px;max-width:none;}
+ #journey-title{top:30%;width:90vw;}#destination-list{grid-template-columns:repeat(2,1fr);}.destinations-dialog{padding:22px;}.destinations-dialog h2{font-size:19px;}.star-preview{width:185px;}.star-preview img{height:90px;}.star-preview div{padding:10px 13px;}.star-preview strong{font-size:13px;}
+}
+@media(max-height:650px) and (min-width:701px){.galaxy-intro{bottom:130px;}.galaxy-overline{display:none;}.galaxy-intro #galaxy-title{font-size:58px;}#galaxy-copy{margin-top:14px;}#galaxy-progress{margin-top:15px;}.galaxy-experience .card{bottom:110px;max-height:calc(100dvh - 250px);}.galaxy-experience .card .panel-scroll{max-height:calc(100dvh - 270px);}.galaxy-experience .culture-highlight{display:none;}.galaxy-experience .hint{display:none;}}
+@media(prefers-reduced-motion:reduce){.view-travelling #journey-title{animation:none;opacity:0;} .galaxy-intro{transition:none;}}
+.galaxy-experience .card-actions {display:grid;grid-template-columns:1fr 1fr;}
+#diorama-progress {position:fixed;right:46px;top:100px;color:#baa67c;font-size:9px;letter-spacing:.12em;z-index:3;opacity:0;pointer-events:none;transition:opacity .4s;}
+.view-map #diorama-progress {opacity:1;}
+.view-travelling .card {opacity:0;transform:translateY(10px);pointer-events:none;}
+@media(max-width:700px){#diorama-progress{right:20px;top:98px;font-size:8px;letter-spacing:.02em;}}
+html[lang="zh-CN"] .galaxy-intro #galaxy-title {font-family:Georgia,'Noto Serif SC',serif;font-size:63px;letter-spacing:0;line-height:1.2;}
+@media(max-width:700px){html[lang="zh-CN"] .galaxy-intro #galaxy-title{font-size:46px;}}
+@media(max-height:480px) and (min-width:701px){.galaxy-intro #galaxy-copy,.galaxy-intro #galaxy-progress{display:none;}}
