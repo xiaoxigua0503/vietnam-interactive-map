@@ -1,3 +1,24 @@
+/* Self-hosted Noto Serif, SIL OFL 1.1. Latin and Vietnamese share one typeface.
+   Source: https://fonts.google.com/noto/specimen/Noto+Serif */
+@font-face {
+  font-family: 'ChamViet Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(./public/fonts/noto-serif/noto-serif-vietnamese-400.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'ChamViet Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(./public/fonts/noto-serif/noto-serif-latin-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ── Đêm trên biển Đông ───────────────────────────────────────
    nền đêm   #0A1420   xanh đêm sâu
    biển      #0E2233
@@ -1052,8 +1073,8 @@ body.galaxy-experience { background:#050d16; color:#f2ead9; }
 .galaxy-experience .roulette-dialog .wheel-panel {display:flex;}
 .galaxy-intro {position:fixed;left:56px;bottom:170px;width:292px;z-index:3;pointer-events:none;transition:opacity .6s,transform .8s;}
 .galaxy-overline {font-size:9px;letter-spacing:.32em;color:#b89c6c;margin-bottom:22px;}
-#galaxy-title {font-family:Georgia,'Noto Serif SC',serif;font-weight:400;line-height:1.02;font-size:clamp(56px,6.4vw,96px);letter-spacing:-.055em;color:#f4ead7;}
-#galaxy-title span {display:block;font-family:'Be Vietnam Pro',sans-serif;font-size:clamp(19px,2vw,27px);font-weight:400;line-height:1.4;letter-spacing:-.035em;margin-top:13px;color:#d7c5a0;}
+#galaxy-title {font-family:'ChamViet Serif',Georgia,serif;white-space:nowrap;font-weight:400;line-height:1.02;font-size:clamp(56px,6.4vw,96px);letter-spacing:-.055em;color:#f4ead7;}
+#galaxy-title span {display:block;white-space:normal;font-family:'Be Vietnam Pro',sans-serif;font-size:clamp(19px,2vw,27px);font-weight:400;line-height:1.4;letter-spacing:-.035em;margin-top:13px;color:#d7c5a0;}
 #galaxy-copy {font-size:12px;line-height:1.9;color:#a2b5b4;margin-top:23px;max-width:275px;}
 #galaxy-progress {font-size:11px;letter-spacing:.06em;color:#d6b984;margin-top:30px;padding-top:17px;border-top:1px solid #b69a633b;width:max-content;}
 .view-map .galaxy-intro,.view-leaving .galaxy-intro {opacity:0;transform:translateY(20px);visibility:hidden;}
